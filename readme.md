@@ -91,8 +91,3 @@ The Wiki also contains a 'Tinkerers corner' section with useful hardware and rep
 📬 Pull requests, improvements and feedback in general are always appreciated!
 
 _Thank you for using this integration, and for your feedback! 😊_
-
----
-
-<sub>* Active installations: Analytics numbers are based on HA Analytics opt-in users,<br/>
-estimated to represent less than ¼ of all active HA installations. Click the badge for more info.</sub>
