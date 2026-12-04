@@ -8,7 +8,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import slugify
-from .device_info import build_device_info, build_entity_id
+from .device_info import build_device_info, build_entity_id, get_fan_type
 from .constants import (
     DOMAIN,
     SENSOR_ENTITIES,
@@ -209,6 +209,7 @@ class HeliosConfigurationSensor(SensorEntity):
                 CONF_DEVICE_MODEL,
                 CUSTOM_MODEL,
             ),
+            "fan_type": get_fan_type(self._entry),
             "house_area": self._as_float_or_none(
                 self._get_entry_value(CONF_HOUSE_AREA)
             ),

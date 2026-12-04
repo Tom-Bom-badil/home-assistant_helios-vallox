@@ -26,12 +26,14 @@
         "data": {
           "airflow_per_mode": "Luftmengde per viftetrinn (m³/h)",
           "power_per_mode": "Strømforbruk per viftetrinn (W)",
-          "heating_power": "For-/ettervarmeeffekt (W)"
+          "heating_power": "For-/ettervarmeeffekt (W)",
+          "fan_type": "Viftemotortype"
         },
         "data_description": {
           "airflow_per_mode": "Nøyaktig 8 heltallsverdier separert med komma, én per viftetrinn (1–8), f.eks. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Nøyaktig 8 heltallsverdier separert med komma, én per viftetrinn (1–8), f.eks. '10,18,25,34,50,75,117,185'.",
-          "heating_power": "Effekten til forvarmer- eller ettervarmerelementet i watt."
+          "heating_power": "Effekten til forvarmer- eller ettervarmerelementet i watt.",
+          "fan_type": "AC: DC-viftenes spenningsinnstillinger har ingen effekt; estimatene bruker tabellverdiene direkte. DC: estimatene skaleres med den laveste av tilluft- og avtrekksviftens spenningsinnstillinger."
         }
       },
       "house": {
@@ -75,7 +77,9 @@
           "heating_power": "For-/ettervarmeeffekt (W)",
           "house_area": "Boareal (m²)",
           "house_volume": "Bygningsvolum (m³)",
-          "isolation_factor": "Isolasjonsfaktor"
+          "isolation_factor": "Isolasjonsfaktor",
+          "device_model": "Enhetsmodell",
+          "fan_type": "Viftemotortype"
         },
         "data_description": {
           "airflow_per_mode": "Nøyaktig 8 heltallsverdier separert med komma, én per viftetrinn (1–8), f.eks. '60,90,120,150,180,210,240,270'.",
@@ -83,7 +87,9 @@
           "heating_power": "Effekten til forvarmer- eller ettervarmerelementet i watt.",
           "house_area": "Oppvarmet boareal i kvadratmeter.",
           "house_volume": "Bygningens totale luftvolum i kubikkmeter, f.eks. areal × romhøyde.",
-          "isolation_factor": "Isolasjonskvalitet: 0,3 = godt isolert, 0,4 = standard, 0,5 = dårlig isolert."
+          "isolation_factor": "Isolasjonskvalitet: 0,3 = godt isolert, 0,4 = standard, 0,5 = dårlig isolert.",
+          "device_model": "Bytte av modell oppdaterer kun enhetsinformasjonen. Luftmengde- og effekttabellene beholdes slik de ble angitt.",
+          "fan_type": "AC: DC-viftenes spenningsinnstillinger har ingen effekt; estimatene bruker tabellverdiene direkte. DC: estimatene skaleres med den laveste av tilluft- og avtrekksviftens spenningsinnstillinger."
         }
       }
     },
@@ -204,6 +210,11 @@
     "button": {
       "reset_service_reminder": {"name": "Tilbakestill servicepåminnelse"},
       "softboost_start_stop": {"name": "Start/stopp Softboost"}
+    }
+  },
+  "selector": {
+    "fan_type": {
+      "options": {"dc": "DC (skaleres med viftespenningsinnstillinger)", "ac": "AC (spenningsinnstillinger har ingen effekt)"}
     }
   }
 }

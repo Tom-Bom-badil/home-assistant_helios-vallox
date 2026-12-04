@@ -4,7 +4,9 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from .constants import (
     CONF_DEVICE_MODEL,
     CONF_ENTITY_PREFIX,
+    CONF_FAN_TYPE,
     CUSTOM_MODEL,
+    DEFAULT_FAN_TYPE,
     DEFAULT_ENTITY_PREFIX,
     DOMAIN,
 )
@@ -34,9 +36,19 @@ def build_entity_id(entity_domain: str, entry: ConfigEntry, entity_key: str) -> 
     return f"{entity_domain}.{build_suggested_object_id(entry, entity_key)}"
 
 
+def get_entry_value(entry: ConfigEntry, key: str, default=None):
+    """Return an option value first, then the config data value."""
+    return entry.options.get(key, entry.data.get(key, default))
+
+
+def get_fan_type(entry: ConfigEntry) -> str:
+    """Return the configured fan motor type (entries without one are DC)."""
+    return get_entry_value(entry, CONF_FAN_TYPE) or DEFAULT_FAN_TYPE
+
+
 def build_device_info(entry: ConfigEntry) -> DeviceInfo:
     """Build device info for one configured ventilation unit."""
-    model = entry.data.get(CONF_DEVICE_MODEL, CUSTOM_MODEL)
+    model = get_entry_value(entry, CONF_DEVICE_MODEL, CUSTOM_MODEL)
     return DeviceInfo(
         identifiers={(DOMAIN, entry.entry_id)},
         manufacturer="Helios/Vallox",

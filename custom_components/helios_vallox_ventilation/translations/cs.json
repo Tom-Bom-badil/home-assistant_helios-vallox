@@ -26,12 +26,14 @@
         "data": {
           "airflow_per_mode": "Průtok vzduchu pro každý stupeň ventilátoru (m³/h)",
           "power_per_mode": "Příkon pro každý stupeň ventilátoru (W)",
-          "heating_power": "Výkon předehřevu/dohřevu (W)"
+          "heating_power": "Výkon předehřevu/dohřevu (W)",
+          "fan_type": "Typ motoru ventilátoru"
         },
         "data_description": {
           "airflow_per_mode": "Přesně 8 celočíselných hodnot oddělených čárkami, jedna pro každý stupeň ventilátoru (1–8), např. „60,90,120,150,180,210,240,270“.",
           "power_per_mode": "Přesně 8 celočíselných hodnot oddělených čárkami, jedna pro každý stupeň ventilátoru (1–8), např. „10,18,25,34,50,75,117,185“.",
-          "heating_power": "Výkon předehřívacího nebo dohřívacího tělesa ve wattech."
+          "heating_power": "Výkon předehřívacího nebo dohřívacího tělesa ve wattech.",
+          "fan_type": "AC: nastavení DC napětí ventilátorů nemá žádný vliv; odhady používají přímo hodnoty z tabulky. DC: odhady se škálují nižším z nastavení napětí přívodního/odvodního ventilátoru."
         }
       },
       "house": {
@@ -75,7 +77,9 @@
           "heating_power": "Výkon předehřevu/dohřevu (W)",
           "house_area": "Obytná plocha (m²)",
           "house_volume": "Objem budovy (m³)",
-          "isolation_factor": "Faktor izolace"
+          "isolation_factor": "Faktor izolace",
+          "device_model": "Model zařízení",
+          "fan_type": "Typ motoru ventilátoru"
         },
         "data_description": {
           "airflow_per_mode": "Přesně 8 celočíselných hodnot oddělených čárkami, jedna pro každý stupeň ventilátoru (1–8), např. „60,90,120,150,180,210,240,270“.",
@@ -83,7 +87,9 @@
           "heating_power": "Výkon předehřívacího nebo dohřívacího tělesa ve wattech.",
           "house_area": "Celková vytápěná obytná plocha v metrech čtverečních.",
           "house_volume": "Celkový objem vzduchu v budově v metrech krychlových, např. plocha × výška místnosti.",
-          "isolation_factor": "Faktor kvality tepelné izolace budovy: 0,3 = dobře izolovaná, 0,4 = standardní, 0,5 = špatně izolovaná."
+          "isolation_factor": "Faktor kvality tepelné izolace budovy: 0,3 = dobře izolovaná, 0,4 = standardní, 0,5 = špatně izolovaná.",
+          "device_model": "Změna modelu aktualizuje pouze informace o zařízení. Tabulky průtoku vzduchu a výkonu zůstanou tak, jak byly zadány.",
+          "fan_type": "AC: nastavení DC napětí ventilátorů nemá žádný vliv; odhady používají přímo hodnoty z tabulky. DC: odhady se škálují nižším z nastavení napětí přívodního/odvodního ventilátoru."
         }
       }
     },
@@ -204,6 +210,11 @@
     "button": {
       "reset_service_reminder": {"name": "Resetovat upozornění na filtr"},
       "softboost_start_stop": {"name": "Spustit/zastavit Softboost"}
+    }
+  },
+  "selector": {
+    "fan_type": {
+      "options": {"dc": "DC (škálováno napětím ventilátorů)", "ac": "AC (nastavení napětí nemá vliv)"}
     }
   }
 }

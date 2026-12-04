@@ -26,12 +26,14 @@
         "data": {
           "airflow_per_mode": "Luftflöde per fläkthastighet (m³/h)",
           "power_per_mode": "Effektförbrukning per fläkthastighet (W)",
-          "heating_power": "För-/eftervärmningseffekt (W)"
+          "heating_power": "För-/eftervärmningseffekt (W)",
+          "fan_type": "Fläktmotortyp"
         },
         "data_description": {
           "airflow_per_mode": "Exakt 8 heltalsvärden separerade med kommatecken, ett per fläkthastighet (1–8), t.ex. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Exakt 8 heltalsvärden separerade med kommatecken, ett per fläkthastighet (1–8), t.ex. '10,18,25,34,50,75,117,185'.",
-          "heating_power": "Effekten för förvärmnings- eller eftervärmningselementet i watt."
+          "heating_power": "Effekten för förvärmnings- eller eftervärmningselementet i watt.",
+          "fan_type": "AC: DC-fläktarnas spänningsinställningar har ingen effekt; uppskattningarna använder tabellvärdena direkt. DC: uppskattningarna skalas med den lägre av till- och frånluftsfläktens spänningsinställningar."
         }
       },
       "house": {
@@ -75,7 +77,9 @@
           "heating_power": "För-/eftervärmningseffekt (W)",
           "house_area": "Boyta (m²)",
           "house_volume": "Byggnadsvolym (m³)",
-          "isolation_factor": "Isoleringsfaktor"
+          "isolation_factor": "Isoleringsfaktor",
+          "device_model": "Enhetsmodell",
+          "fan_type": "Fläktmotortyp"
         },
         "data_description": {
           "airflow_per_mode": "Exakt 8 heltalsvärden separerade med kommatecken, ett per fläkthastighet (1–8), t.ex. '60,90,120,150,180,210,240,270'.",
@@ -83,7 +87,9 @@
           "heating_power": "Effekten för förvärmnings- eller eftervärmningselementet i watt.",
           "house_area": "Den uppvärmda boytan i kvadratmeter.",
           "house_volume": "Byggnadens totala luftvolym i kubikmeter, t.ex. yta × rumshöjd.",
-          "isolation_factor": "Isoleringskvalitet: 0,3 = välisolerad, 0,4 = standard, 0,5 = dåligt isolerad."
+          "isolation_factor": "Isoleringskvalitet: 0,3 = välisolerad, 0,4 = standard, 0,5 = dåligt isolerad.",
+          "device_model": "Byte av modell uppdaterar endast enhetsinformationen. Luftflödes- och effekttabellerna behålls som de angavs.",
+          "fan_type": "AC: DC-fläktarnas spänningsinställningar har ingen effekt; uppskattningarna använder tabellvärdena direkt. DC: uppskattningarna skalas med den lägre av till- och frånluftsfläktens spänningsinställningar."
         }
       }
     },
@@ -204,6 +210,11 @@
     "button": {
       "reset_service_reminder": {"name": "Återställ filterpåminnelse"},
       "softboost_start_stop": {"name": "Starta/stoppa Softboost"}
+    }
+  },
+  "selector": {
+    "fan_type": {
+      "options": {"dc": "DC (skalas med fläktspänningsinställningar)", "ac": "AC (spänningsinställningar har ingen effekt)"}
     }
   }
 }

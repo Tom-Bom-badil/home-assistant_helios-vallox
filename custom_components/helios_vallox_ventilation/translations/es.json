@@ -26,12 +26,14 @@
         "data": {
           "airflow_per_mode": "Caudal de aire por nivel de ventilación (m³/h)",
           "power_per_mode": "Consumo eléctrico por nivel de ventilación (W)",
-          "heating_power": "Potencia de precalentamiento/poscalentamiento (W)"
+          "heating_power": "Potencia de precalentamiento/poscalentamiento (W)",
+          "fan_type": "Tipo de motor del ventilador"
         },
         "data_description": {
           "airflow_per_mode": "Exactamente 8 valores enteros separados por comas, uno por nivel de ventilación (1–8), p. ej. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Exactamente 8 valores enteros separados por comas, uno por nivel de ventilación (1–8), p. ej. '10,18,25,34,50,75,117,185'.",
-          "heating_power": "Potencia del precalentador o poscalentador en vatios."
+          "heating_power": "Potencia del precalentador o poscalentador en vatios.",
+          "fan_type": "AC: los ajustes de tensión DC de los ventiladores no tienen efecto; las estimaciones usan directamente los valores de la tabla. DC: las estimaciones se escalan con el menor de los ajustes de tensión de impulsión/extracción."
         }
       },
       "house": {
@@ -75,7 +77,9 @@
           "heating_power": "Potencia de precalentamiento/poscalentamiento (W)",
           "house_area": "Superficie habitable (m²)",
           "house_volume": "Volumen del edificio (m³)",
-          "isolation_factor": "Factor de aislamiento"
+          "isolation_factor": "Factor de aislamiento",
+          "device_model": "Modelo del dispositivo",
+          "fan_type": "Tipo de motor del ventilador"
         },
         "data_description": {
           "airflow_per_mode": "Exactamente 8 valores enteros separados por comas, uno por nivel de ventilación (1–8), p. ej. '60,90,120,150,180,210,240,270'.",
@@ -83,7 +87,9 @@
           "heating_power": "Potencia del precalentador o poscalentador en vatios.",
           "house_area": "Superficie habitable calefactada en metros cuadrados.",
           "house_volume": "Volumen total de aire del edificio en metros cúbicos, por ejemplo superficie × altura de la habitación.",
-          "isolation_factor": "Calidad del aislamiento: 0,3 = bien aislado, 0,4 = estándar, 0,5 = mal aislado."
+          "isolation_factor": "Calidad del aislamiento: 0,3 = bien aislado, 0,4 = estándar, 0,5 = mal aislado.",
+          "device_model": "Cambiar el modelo solo actualiza la información del dispositivo. Las tablas de caudal de aire y potencia se mantienen tal como se introdujeron.",
+          "fan_type": "AC: los ajustes de tensión DC de los ventiladores no tienen efecto; las estimaciones usan directamente los valores de la tabla. DC: las estimaciones se escalan con el menor de los ajustes de tensión de impulsión/extracción."
         }
       }
     },
@@ -204,6 +210,11 @@
     "button": {
       "reset_service_reminder": {"name": "Restablecer recordatorio de mantenimiento"},
       "softboost_start_stop": {"name": "Iniciar/detener Softboost"}
+    }
+  },
+  "selector": {
+    "fan_type": {
+      "options": {"dc": "DC (escalado por la tensión de los ventiladores)", "ac": "AC (los ajustes de tensión no tienen efecto)"}
     }
   }
 }

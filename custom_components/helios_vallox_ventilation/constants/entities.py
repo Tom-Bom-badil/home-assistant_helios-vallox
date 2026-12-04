@@ -32,8 +32,8 @@ SENSOR_ENTITIES = [
     {"key": "din_airflow_reduced", "unit": "m³/h", "device_class": None, "state_class": None, "icon": "mdi:fan", "description": "DIN airflow for reduced exchange" },
     {"key": "din_airflow_normal", "unit": "m³/h", "device_class": None, "state_class": None, "icon": "mdi:fan", "description": "DIN airflow for normal exchange" },
     {"key": "din_airflow_boost", "unit": "m³/h", "device_class": None, "state_class": None, "icon": "mdi:fan", "description": "DIN airflow for boost exchange" },
-    {"key": "effective_airflow", "unit": "m³/h", "device_class": None, "state_class": "measurement", "icon": "mdi:fan", "description": "Current effective airflow"},
-    {"key": "electrical_power", "unit": "W", "device_class": "power", "state_class": "measurement", "icon": "mdi:flash", "description": "Current electrical power consumption"},
+    {"key": "effective_airflow", "unit": "m³/h", "device_class": None, "state_class": "measurement", "icon": "mdi:fan", "description": "Estimated airflow from the configured per-speed table (not measured)"},
+    {"key": "electrical_power", "unit": "W", "device_class": "power", "state_class": "measurement", "icon": "mdi:flash", "description": "Estimated electrical power from the configured per-speed table (not measured)"},
 ]
 BINARY_SENSOR_ENTITIES = [
     {"key": "boost_status", "device_class": None, "icon": "mdi:tooltip-question"},

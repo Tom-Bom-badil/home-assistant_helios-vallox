@@ -9,7 +9,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util import slugify
 
-from .constants import CONF_CONNECTION, DOMAIN
+from .constants import CONF_CONNECTION, CONF_FAN_TYPE, DOMAIN, FAN_TYPE_DC
 from .coordinator import HeliosCoordinator
 from .device_info import get_entity_prefix
 from .schema import SERVICE_WRITE_VALUE_SCHEMA
@@ -133,7 +133,13 @@ async def async_migrate_entry(
     hass: HomeAssistant,
     entry: ConfigEntry,
 ) -> bool:
-    """Migrate legacy IP/port configuration to a connection URL."""
+    """Migrate config entries to the current version.
+
+    1 -> 2:   legacy IP/port configuration to a serialx connection URL.
+    2.1 -> 2.2: store the fan type explicitly. Existing entries keep the DC
+              calculation they had; AC is only ever chosen by the user.
+    Newer minor versions (after a downgrade) are left untouched.
+    """
     if entry.version > 2:
         _LOGGER.error(
             "Unsupported config entry version %s",
@@ -214,6 +220,21 @@ async def async_migrate_entry(
         _LOGGER.info(
             "Migrated Helios/Vallox connection "
             "to the new serialx connection format"
+        )
+
+    if entry.version == 2 and entry.minor_version < 2:
+        data = dict(entry.data)
+
+        if (
+            CONF_FAN_TYPE not in data
+            and CONF_FAN_TYPE not in entry.options
+        ):
+            data[CONF_FAN_TYPE] = FAN_TYPE_DC
+
+        hass.config_entries.async_update_entry(
+            entry,
+            data=data,
+            minor_version=2,
         )
 
     return True

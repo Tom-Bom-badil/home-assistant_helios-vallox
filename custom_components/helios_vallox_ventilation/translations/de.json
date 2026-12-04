@@ -26,12 +26,14 @@
         "data": {
           "airflow_per_mode": "Luftmenge pro Lüftungsstufe (m³/h)",
           "power_per_mode": "Elektrische Leistung pro Lüftungsstufe (W)",
-          "heating_power": "Vor-/Nachheizleistung (W)"
+          "heating_power": "Vor-/Nachheizleistung (W)",
+          "fan_type": "Ventilatormotor-Typ"
         },
         "data_description": {
           "airflow_per_mode": "Genau 8 ganzzahlige Werte, kommagetrennt, je einer pro Lüftungsstufe (1–8), z. B. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Genau 8 ganzzahlige Werte, kommagetrennt, je einer pro Lüftungsstufe (1–8), z. B. '10,18,25,34,50,75,117,185'.",
-          "heating_power": "Leistung des Vor- oder Nachheizers in Watt."
+          "heating_power": "Leistung des Vor- oder Nachheizers in Watt.",
+          "fan_type": "AC: Die DC-Spannungseinstellungen der Ventilatoren haben keine Wirkung; Schätzwerte verwenden direkt die Tabellenwerte. DC: Schätzwerte werden mit der kleineren der Zu-/Abluft-Spannungseinstellungen skaliert."
         }
       },
       "house": {
@@ -75,7 +77,9 @@
           "heating_power": "Vor-/Nachheizleistung (W)",
           "house_area": "Wohnfläche (m²)",
           "house_volume": "Gebäudevolumen (m³)",
-          "isolation_factor": "Dämmfaktor"
+          "isolation_factor": "Dämmfaktor",
+          "device_model": "Gerätemodell",
+          "fan_type": "Ventilatormotor-Typ"
         },
         "data_description": {
           "airflow_per_mode": "Genau 8 ganzzahlige Werte, kommagetrennt, je einer pro Lüftungsstufe 1–8. Beispiel: 60,90,120,150,180,210,240,270",
@@ -83,7 +87,9 @@
           "heating_power": "Leistung des Vor- oder Nachheizers in Watt.",
           "house_area": "Die gesamte beheizte Wohnfläche in Quadratmetern.",
           "house_volume": "Das gesamte Luftvolumen des Gebäudes in Kubikmetern, z. B. Fläche × Raumhöhe.",
-          "isolation_factor": "Dämmqualität: 0,3 = gut gedämmt, 0,4 = Standard, 0,5 = schlecht gedämmt."
+          "isolation_factor": "Dämmqualität: 0,3 = gut gedämmt, 0,4 = Standard, 0,5 = schlecht gedämmt.",
+          "device_model": "Ein Modellwechsel ändert nur die Geräteinformationen. Die Luftmengen- und Leistungstabellen bleiben wie eingegeben.",
+          "fan_type": "AC: Die DC-Spannungseinstellungen der Ventilatoren haben keine Wirkung; Schätzwerte verwenden direkt die Tabellenwerte. DC: Schätzwerte werden mit der kleineren der Zu-/Abluft-Spannungseinstellungen skaliert."
         }
       }
     },
@@ -204,6 +210,11 @@
     "button": {
       "reset_service_reminder": {"name": "Warnintervall Filter zurücksetzen"},
       "softboost_start_stop": {"name": "Softboost starten/stoppen"}
+    }
+  },
+  "selector": {
+    "fan_type": {
+      "options": {"dc": "DC (skaliert mit Ventilatorspannung)", "ac": "AC (Spannungseinstellungen ohne Wirkung)"}
     }
   }
 }
