@@ -26,12 +26,14 @@
         "data": {
           "airflow_per_mode": "Ilmavirta puhallintasoa kohti (m³/h)",
           "power_per_mode": "Sähköteho puhallintasoa kohti (W)",
-          "heating_power": "Esi-/jälkilämmitysteho (W)"
+          "heating_power": "Esi-/jälkilämmitysteho (W)",
+          "fan_type": "Puhallinmoottorin tyyppi"
         },
         "data_description": {
           "airflow_per_mode": "Tarkalleen 8 kokonaislukua pilkulla erotettuna, yksi puhallintasoa kohti (1–8), esim. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Tarkalleen 8 kokonaislukua pilkulla erotettuna, yksi puhallintasoa kohti (1–8), esim. '10,18,25,34,50,75,117,185'.",
-          "heating_power": "Esi- tai jälkilämmityselementin teho watteina."
+          "heating_power": "Esi- tai jälkilämmityselementin teho watteina.",
+          "fan_type": "AC: DC-puhaltimien jänniteasetuksilla ei ole vaikutusta; arviot lasketaan suoraan taulukon arvoista. DC: arviot skaalataan tulo- ja poistopuhaltimen jänniteasetuksista pienemmällä."
         }
       },
       "house": {
@@ -75,7 +77,9 @@
           "heating_power": "Esi-/jälkilämmitysteho (W)",
           "house_area": "Asuinpinta-ala (m²)",
           "house_volume": "Rakennuksen tilavuus (m³)",
-          "isolation_factor": "Eristyskerroin"
+          "isolation_factor": "Eristyskerroin",
+          "device_model": "Laitemalli",
+          "fan_type": "Puhallinmoottorin tyyppi"
         },
         "data_description": {
           "airflow_per_mode": "Tarkalleen 8 kokonaislukua pilkulla erotettuna, yksi puhallintasoa kohti (1–8), esim. '60,90,120,150,180,210,240,270'.",
@@ -83,7 +87,9 @@
           "heating_power": "Esi- tai jälkilämmityselementin teho watteina.",
           "house_area": "Lämmitetty asuinpinta-ala neliömetreinä.",
           "house_volume": "Rakennuksen kokonaisilmatilavuus kuutiometreinä, esim. pinta-ala × huonekorkeus.",
-          "isolation_factor": "Eristyksen laatu: 0,3 = hyvin eristetty, 0,4 = normaali, 0,5 = heikosti eristetty."
+          "isolation_factor": "Eristyksen laatu: 0,3 = hyvin eristetty, 0,4 = normaali, 0,5 = heikosti eristetty.",
+          "device_model": "Mallin vaihto päivittää vain laitetiedot. Ilmavirta- ja tehotaulukot säilyvät syötetyn mukaisina.",
+          "fan_type": "AC: DC-puhaltimien jänniteasetuksilla ei ole vaikutusta; arviot lasketaan suoraan taulukon arvoista. DC: arviot skaalataan tulo- ja poistopuhaltimen jänniteasetuksista pienemmällä."
         }
       }
     },
@@ -204,6 +210,11 @@
     "button": {
       "reset_service_reminder": {"name": "Nollaa huoltomuistutin"},
       "softboost_start_stop": {"name": "Käynnistä/pysäytä Softboost"}
+    }
+  },
+  "selector": {
+    "fan_type": {
+      "options": {"dc": "DC (skaalataan puhaltimien jänniteasetuksilla)", "ac": "AC (jänniteasetuksilla ei vaikutusta)"}
     }
   }
 }

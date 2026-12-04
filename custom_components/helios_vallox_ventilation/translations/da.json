@@ -26,12 +26,14 @@
         "data": {
           "airflow_per_mode": "Luftmængde pr. ventilatortrin (m³/h)",
           "power_per_mode": "Strømforbrug pr. ventilatortrin (W)",
-          "heating_power": "For-/eftervarmeeffekt (W)"
+          "heating_power": "For-/eftervarmeeffekt (W)",
+          "fan_type": "Ventilatormotortype"
         },
         "data_description": {
           "airflow_per_mode": "Præcis 8 heltalsværdier adskilt med komma, én pr. ventilatortrin (1–8), f.eks. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Præcis 8 heltalsværdier adskilt med komma, én pr. ventilatortrin (1–8), f.eks. '10,18,25,34,50,75,117,185'.",
-          "heating_power": "Effekten for forvarme- eller eftervarmeelementet i watt."
+          "heating_power": "Effekten for forvarme- eller eftervarmeelementet i watt.",
+          "fan_type": "AC: DC-ventilatorernes spændingsindstillinger har ingen effekt; estimaterne bruger tabelværdierne direkte. DC: estimaterne skaleres med den laveste af indblæsnings- og udsugningsventilatorens spændingsindstillinger."
         }
       },
       "house": {
@@ -75,7 +77,9 @@
           "heating_power": "For-/eftervarmeeffekt (W)",
           "house_area": "Boligareal (m²)",
           "house_volume": "Bygningsvolumen (m³)",
-          "isolation_factor": "Isoleringsfaktor"
+          "isolation_factor": "Isoleringsfaktor",
+          "device_model": "Enhedsmodel",
+          "fan_type": "Ventilatormotortype"
         },
         "data_description": {
           "airflow_per_mode": "Præcis 8 heltalsværdier adskilt med komma, én pr. ventilatortrin (1–8), f.eks. '60,90,120,150,180,210,240,270'.",
@@ -83,7 +87,9 @@
           "heating_power": "Effekten for forvarme- eller eftervarmeelementet i watt.",
           "house_area": "Det opvarmede boligareal i kvadratmeter.",
           "house_volume": "Bygningens samlede luftvolumen i kubikmeter, f.eks. areal × rumhøjde.",
-          "isolation_factor": "Isoleringskvalitet: 0,3 = godt isoleret, 0,4 = standard, 0,5 = dårligt isoleret."
+          "isolation_factor": "Isoleringskvalitet: 0,3 = godt isoleret, 0,4 = standard, 0,5 = dårligt isoleret.",
+          "device_model": "Skift af model opdaterer kun enhedsoplysningerne. Luftmængde- og effekttabellerne bevares som indtastet.",
+          "fan_type": "AC: DC-ventilatorernes spændingsindstillinger har ingen effekt; estimaterne bruger tabelværdierne direkte. DC: estimaterne skaleres med den laveste af indblæsnings- og udsugningsventilatorens spændingsindstillinger."
         }
       }
     },
@@ -204,6 +210,11 @@
     "button": {
       "reset_service_reminder": {"name": "Nulstil filterpåmindelse"},
       "softboost_start_stop": {"name": "Start/stop Softboost"}
+    }
+  },
+  "selector": {
+    "fan_type": {
+      "options": {"dc": "DC (skaleres med ventilatorspænding)", "ac": "AC (spændingsindstillinger har ingen effekt)"}
     }
   }
 }

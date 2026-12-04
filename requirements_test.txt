@@ -1,0 +1,7 @@
+# Full test suite incl. Home Assistant tests (tests/test_ha_*.py):
+#   pip install -r requirements_test.txt && pytest
+# Without these, only the standalone api tests run; HA tests are skipped.
+pytest-homeassistant-custom-component
+serialx>=1.9.0,<2
+# required by Home Assistant's usb component (manifest dependency)
+aiousbwatcher

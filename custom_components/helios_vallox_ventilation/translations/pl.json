@@ -26,12 +26,14 @@
         "data": {
           "airflow_per_mode": "Przepływ powietrza dla każdego stopnia wentylatora (m³/h)",
           "power_per_mode": "Pobór mocy dla każdego stopnia wentylatora (W)",
-          "heating_power": "Moc nagrzewnicy wstępnej/dogrzewania (W)"
+          "heating_power": "Moc nagrzewnicy wstępnej/dogrzewania (W)",
+          "fan_type": "Typ silnika wentylatora"
         },
         "data_description": {
           "airflow_per_mode": "Dokładnie 8 wartości całkowitych oddzielonych przecinkami, po jednej dla każdego stopnia wentylatora (1–8), np. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Dokładnie 8 wartości całkowitych oddzielonych przecinkami, po jednej dla każdego stopnia wentylatora (1–8), np. '10,18,25,34,50,75,117,185'.",
-          "heating_power": "Moc nagrzewnicy wstępnej lub wtórnej w watach."
+          "heating_power": "Moc nagrzewnicy wstępnej lub wtórnej w watach.",
+          "fan_type": "AC: ustawienia napięcia DC wentylatorów nie mają wpływu; szacunki używają bezpośrednio wartości z tabeli. DC: szacunki są skalowane niższym z ustawień napięcia wentylatora nawiewnego/wywiewnego."
         }
       },
       "house": {
@@ -75,7 +77,9 @@
           "heating_power": "Moc nagrzewnicy wstępnej/dogrzewania (W)",
           "house_area": "Powierzchnia mieszkalna (m²)",
           "house_volume": "Kubatura budynku (m³)",
-          "isolation_factor": "Współczynnik izolacji"
+          "isolation_factor": "Współczynnik izolacji",
+          "device_model": "Model urządzenia",
+          "fan_type": "Typ silnika wentylatora"
         },
         "data_description": {
           "airflow_per_mode": "Dokładnie 8 wartości całkowitych oddzielonych przecinkami, po jednej dla każdego stopnia wentylatora (1–8), np. '60,90,120,150,180,210,240,270'.",
@@ -83,7 +87,9 @@
           "heating_power": "Moc nagrzewnicy wstępnej lub wtórnej w watach.",
           "house_area": "Ogrzewana powierzchnia mieszkalna w metrach kwadratowych.",
           "house_volume": "Całkowita objętość powietrza w budynku w metrach sześciennych, np. powierzchnia × wysokość pomieszczenia.",
-          "isolation_factor": "Jakość izolacji: 0,3 = dobra, 0,4 = standardowa, 0,5 = słaba."
+          "isolation_factor": "Jakość izolacji: 0,3 = dobra, 0,4 = standardowa, 0,5 = słaba.",
+          "device_model": "Zmiana modelu aktualizuje tylko informacje o urządzeniu. Tabele przepływu powietrza i mocy pozostają bez zmian.",
+          "fan_type": "AC: ustawienia napięcia DC wentylatorów nie mają wpływu; szacunki używają bezpośrednio wartości z tabeli. DC: szacunki są skalowane niższym z ustawień napięcia wentylatora nawiewnego/wywiewnego."
         }
       }
     },
@@ -204,6 +210,11 @@
     "button": {
       "reset_service_reminder": {"name": "Zresetuj przypomnienie o filtrze"},
       "softboost_start_stop": {"name": "Uruchom/zatrzymaj Softboost"}
+    }
+  },
+  "selector": {
+    "fan_type": {
+      "options": {"dc": "DC (skalowane napięciem wentylatorów)", "ac": "AC (ustawienia napięcia bez wpływu)"}
     }
   }
 }

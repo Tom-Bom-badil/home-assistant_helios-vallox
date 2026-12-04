@@ -6,10 +6,13 @@ from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
-from .device_info import build_device_info, build_entity_id
+from .device_info import build_device_info, build_entity_id, get_fan_type
 from .constants import (
+    DC_ONLY_NUMBER_KEYS,
     DOMAIN,
+    FAN_TYPE_AC,
     NUMBER_ENTITIES,
     UI_NUMBER_ENTITIES,
     RH_NUMBER_KEYS,
@@ -28,6 +31,33 @@ def _should_create_number(coordinator, key: str) -> bool:
     if key in CO2_NUMBER_KEYS:
         return coordinator.has_capability("co2")
     return True
+
+
+def apply_fan_type_change_visibility(
+    hass: HomeAssistant, entry_id: str, new_fan_type: str
+) -> None:
+    """On a fan type change, hide (AC) or unhide (DC) the DC voltage settings.
+
+    Called only when the user changes the fan type, so a later manual
+    hide/unhide survives restarts. Unhiding only reverts this integration's
+    own hiding. Registry entries (IDs, history) are never removed. New entities
+    of an AC entry start hidden via entity_registry_visible_default.
+    """
+    is_ac = new_fan_type == FAN_TYPE_AC
+    registry = er.async_get(hass)
+    for key in DC_ONLY_NUMBER_KEYS:
+        entity_id = registry.async_get_entity_id(
+            "number", DOMAIN, f"{entry_id}_{key}"
+        )
+        if entity_id is None:
+            continue
+        reg_entry = registry.async_get(entity_id)
+        if is_ac and reg_entry.hidden_by is None:
+            registry.async_update_entity(
+                entity_id, hidden_by=er.RegistryEntryHider.INTEGRATION
+            )
+        elif not is_ac and reg_entry.hidden_by is er.RegistryEntryHider.INTEGRATION:
+            registry.async_update_entity(entity_id, hidden_by=None)
 
 
 async def async_setup_entry(
@@ -83,6 +113,10 @@ class HeliosNumber(CoordinatorEntity, NumberEntity):
         self._attr_mode = NumberMode.SLIDER if number_def.get("mode") == "slider" else NumberMode.BOX
         self._attr_entity_registry_enabled_default = number_def.get("enabled_default", True)
         self._description = number_def.get("description")
+        if number_def["key"] in DC_ONLY_NUMBER_KEYS and get_fan_type(entry) == FAN_TYPE_AC:
+            # New registry entries; existing: apply_fan_type_change_visibility
+            self._attr_entity_registry_visible_default = False
+            self._description = f"{self._description} (DC fans only; no effect on this AC unit)"
         self._factory_setting = number_def.get("factory_setting")
         entity_category = number_def.get("entity_category")
         if entity_category:

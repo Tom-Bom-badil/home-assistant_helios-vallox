@@ -27,7 +27,10 @@ try:
         NTC5K_TEMPERATURES,
         BUS_ADDRESSES,
         FANSPEEDS,
-        COMPONENT_FAULTS
+        COMPONENT_FAULTS,
+        CONF_FAN_TYPE,
+        DEFAULT_FAN_TYPE,
+        FAN_TYPE_AC,
     )
 except ImportError:
     from constants import ( # Shell / CLI for testing
@@ -35,7 +38,10 @@ except ImportError:
         NTC5K_TEMPERATURES,
         BUS_ADDRESSES,
         FANSPEEDS,
-        COMPONENT_FAULTS
+        COMPONENT_FAULTS,
+        CONF_FAN_TYPE,
+        DEFAULT_FAN_TYPE,
+        FAN_TYPE_AC,
     )
 
 
@@ -359,29 +365,54 @@ class HeliosBase:
             all_values['din_airflow_boost'] = int(1.15 * base_airflow)
 
 
-            # Effective airflow
-            airflow_str = self._config_data.get('airflow_per_mode', '')
+            # Estimated airflow / electrical power from the configured
+            # per-speed tables. Not measurements: the tables are model or
+            # user reference values, and real airflow depends on duct pressure.
             fanspeed = all_values.get('fanspeed')
-            input_pct = all_values.get('input_fan_percent')
-            output_pct = all_values.get('output_fan_percent')
-
-
-            if airflow_str and fanspeed is not None and input_pct is not None and output_pct is not None:
-                airflows = [int(x) for x in airflow_str.split(',')]
-                if 0 <= fanspeed < len(airflows):
-                    fan_pct = min(input_pct, output_pct)
-                    all_values['effective_airflow'] = int(airflows[fanspeed] * fan_pct / 100)
-
-
-            # Electrical power
-            power_str = self._config_data.get('power_per_mode', '')
-            if power_str and fanspeed is not None and input_pct is not None and output_pct is not None:
-                powers = [int(x) for x in power_str.split(',')]
-                if 0 <= fanspeed < len(powers):
-                    fan_pct = min(input_pct, output_pct)
-                    all_values['electrical_power'] = int(powers[fanspeed] * fan_pct / 100)
+            fan_pct = self._fanVoltagePercent(all_values)
+            for result_key, table_key in (
+                ('effective_airflow', 'airflow_per_mode'),
+                ('electrical_power', 'power_per_mode'),
+            ):
+                table_value = self._tableValueForSpeed(table_key, fanspeed)
+                if table_value is not None and fan_pct is not None:
+                    all_values[result_key] = int(table_value * fan_pct / 100)
 
         return all_values
+
+
+    def _fanVoltagePercent(self, all_values):
+        """Return the percentage applied to the per-speed tables, or None.
+
+        AC fans: the DC voltage settings (B0/B1) have no effect -> 100.
+        DC fans: lower of the input/output voltage settings.
+        """
+        fan_type = self._config_data.get(CONF_FAN_TYPE) or DEFAULT_FAN_TYPE
+        if fan_type == FAN_TYPE_AC:
+            return 100
+        input_pct = all_values.get('input_fan_percent')
+        output_pct = all_values.get('output_fan_percent')
+        if input_pct is None or output_pct is None:
+            return None
+        return min(input_pct, output_pct)
+
+
+    def _tableValueForSpeed(self, table_key, fanspeed):
+        """Return the configured value for a fan speed, or None if unusable.
+
+        Stored tables hold the internal speed 0 ("off") followed by speeds 1-8.
+        """
+        table_str = self._config_data.get(table_key, '')
+        if not table_str or fanspeed is None:
+            return None
+        try:
+            table = [int(x) for x in str(table_str).split(',')]
+        except ValueError:
+            self.logger.warning("Ignoring invalid %s table: %r", table_key, table_str)
+            return None
+        if not 0 <= fanspeed < len(table):
+            return None
+        return table[fanspeed]
 
 
     # write to a single register

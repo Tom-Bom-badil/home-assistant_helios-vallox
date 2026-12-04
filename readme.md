@@ -65,6 +65,19 @@ _(the 130D requires changing a few register numbers due to different addresses; 
 _`Vallox 150/270 SE`, `Vallox Digit SE2` (likely there are more models)<br/>
 (Please report back if you got it working on one of these models, thanks in advance!)_
 
+👉 Airflow and electrical power are **estimates** from the per-speed tables entered in<br/>
+the device parameters, not measurements (real airflow depends on duct pressure).<br/>
+Select the **fan motor type** there: for **DC** fans the estimates are scaled by the<br/>
+input/output fan voltage settings, for **AC** fans (e.g. `Vallox Digit SE`) these<br/>
+settings have no effect, so they are ignored and their entities are hidden.<br/>
+Existing installations keep the DC calculation until AC is selected in the options.
+
+👉 The `Vallox Digit SE` preset uses the power per speed from the Vallox operating and<br/>
+maintenance manual (14.8.2008, p. 4: 40/60/90/125/160/200/235/305 W). The technical<br/>
+manual (11.4.2008, p. 3) lists a different series (35/55/80/110/145/180/210/310 W).<br/>
+The preset airflow is read from the technical manual's fan curves and depends on duct<br/>
+pressure. Adjust both tables to your installation if you have better reference values.
+
 ## ⚙️ Compatible / tested ser2net adapters
 
 A list of tested RS485-to-LAN/WiFi adapters can be found [here](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/Appendix-1-%E2%80%90-Tested-adaptors) on the Wiki.

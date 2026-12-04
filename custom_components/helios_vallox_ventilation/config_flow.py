@@ -14,11 +14,13 @@ from homeassistant.helpers.selector import (
 from homeassistant.util import slugify
 
 from .api import HeliosBase
+from .number import apply_fan_type_change_visibility
 from .constants import (
     CONF_AIRFLOW_PER_MODE,
     CONF_CONNECTION,
     CONF_DEVICE_MODEL,
     CONF_ENTITY_PREFIX,
+    CONF_FAN_TYPE,
     CONF_HEATING_POWER,
     CONF_HOUSE_AREA,
     CONF_HOUSE_VOLUME,
@@ -28,8 +30,10 @@ from .constants import (
     CONF_POWER_PER_MODE,
     CUSTOM_MODEL,
     DEFAULT_ENTITY_PREFIX,
+    DEFAULT_FAN_TYPE,
     DEVICE_PRESETS,
     DOMAIN,
+    FAN_TYPES,
 )
 
 
@@ -231,6 +235,30 @@ def _validate_mode_csv(
         errors[field] = "invalid_csv_values"
 
 
+def _fan_type_selector() -> SelectSelector:
+    """Return the AC/DC fan motor type selector."""
+    return SelectSelector(
+        SelectSelectorConfig(
+            options=FAN_TYPES,
+            mode=SelectSelectorMode.DROPDOWN,
+            translation_key=CONF_FAN_TYPE,
+        )
+    )
+
+
+def _model_selector(current_model: str | None = None) -> SelectSelector:
+    """Return the device model selector, keeping an unknown stored model."""
+    options = list(DEVICE_PRESETS.keys())
+    if current_model and current_model not in options:
+        options.append(current_model)
+    return SelectSelector(
+        SelectSelectorConfig(
+            options=options,
+            mode=SelectSelectorMode.DROPDOWN,
+        )
+    )
+
+
 def _normalize_mode_csv_with_off(value: str) -> str:
     """Normalize user input and prepend internal fan speed 0."""
     return "0," + _normalize_csv_without_off(value)
@@ -242,7 +270,9 @@ class HeliosValloxConfigFlow(
 ):
     """Config flow for Helios/Vallox ventilation."""
 
+    # 2.2: adds CONF_FAN_TYPE (backwards compatible, see async_migrate_entry)
     VERSION = 2
+    MINOR_VERSION = 2
 
     def __init__(self):
         self._data = {}
@@ -323,8 +353,6 @@ class HeliosValloxConfigFlow(
                 self._data[CONF_ENTITY_PREFIX] = entity_prefix
                 return await self.async_step_details()
 
-        model_options = list(DEVICE_PRESETS.keys())
-
         return self.async_show_form(
             step_id="model",
             data_schema=vol.Schema(
@@ -336,12 +364,7 @@ class HeliosValloxConfigFlow(
                     vol.Required(
                         CONF_DEVICE_MODEL,
                         default=CUSTOM_MODEL,
-                    ): SelectSelector(
-                        SelectSelectorConfig(
-                            options=model_options,
-                            mode=SelectSelectorMode.DROPDOWN,
-                        )
-                    ),
+                    ): _model_selector(),
                 }
             ),
             errors=errors,
@@ -430,6 +453,13 @@ class HeliosValloxConfigFlow(
                             0,
                         ),
                     ): vol.Coerce(int),
+                    vol.Required(
+                        CONF_FAN_TYPE,
+                        default=preset.get(
+                            CONF_FAN_TYPE,
+                            DEFAULT_FAN_TYPE,
+                        ),
+                    ): _fan_type_selector(),
                 }
             ),
             errors=errors,
@@ -595,6 +625,17 @@ class HeliosValloxOptionsFlowHandler(
                     )
                 )
 
+                new_fan_type = options.get(CONF_FAN_TYPE, DEFAULT_FAN_TYPE)
+                if new_fan_type != self._get_entry_value(
+                    CONF_FAN_TYPE,
+                    DEFAULT_FAN_TYPE,
+                ):
+                    apply_fan_type_change_visibility(
+                        self.hass,
+                        self.config_entry.entry_id,
+                        new_fan_type,
+                    )
+
                 return self.async_create_entry(
                     title="",
                     data=options,
@@ -604,6 +645,24 @@ class HeliosValloxOptionsFlowHandler(
             step_id="advanced",
             data_schema=vol.Schema(
                 {
+                    # Model and fan type are independent of the tables:
+                    # changing them never overwrites user-entered values.
+                    vol.Required(
+                        CONF_DEVICE_MODEL,
+                        default=self._get_entry_value(
+                            CONF_DEVICE_MODEL,
+                            CUSTOM_MODEL,
+                        ),
+                    ): _model_selector(
+                        self._get_entry_value(CONF_DEVICE_MODEL)
+                    ),
+                    vol.Required(
+                        CONF_FAN_TYPE,
+                        default=self._get_entry_value(
+                            CONF_FAN_TYPE,
+                            DEFAULT_FAN_TYPE,
+                        ),
+                    ): _fan_type_selector(),
                     vol.Required(
                         CONF_AIRFLOW_PER_MODE,
                         default=_csv_without_off(
