@@ -130,13 +130,13 @@ async def test_new_digit_se_entry_defaults_to_ac(_connect, _setup, hass):
     )
     assert result["step_id"] == "details"
     assert _schema_default(result, "fan_type") == "ac"
-    assert _schema_default(result, "power_per_mode") == "35,55,80,110,145,180,210,310"
+    assert _schema_default(result, "power_per_mode") == "40,60,90,125,160,200,235,305"
 
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"],
         {
             "airflow_per_mode": "65,115,162,209,270,306,349,414",
-            "power_per_mode": "35,55,80,110,145,180,210,310",
+            "power_per_mode": "40,60,90,125,160,200,235,305",
             "heating_power": 1000,
             "fan_type": "ac",
         },
@@ -150,7 +150,7 @@ async def test_new_digit_se_entry_defaults_to_ac(_connect, _setup, hass):
     entry = result["result"]
     assert (entry.version, entry.minor_version) == (2, 2)
     assert entry.data["fan_type"] == "ac"
-    assert entry.data["power_per_mode"] == "0,35,55,80,110,145,180,210,310"
+    assert entry.data["power_per_mode"] == "0,40,60,90,125,160,200,235,305"
 
 
 @patch(f"{INTEGRATION}.async_setup_entry", return_value=True)

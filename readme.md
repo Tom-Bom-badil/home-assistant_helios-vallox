@@ -72,6 +72,12 @@ input/output fan voltage settings, for **AC** fans (e.g. `Vallox Digit SE`) thes
 settings have no effect, so they are ignored and their entities are hidden.<br/>
 Existing installations keep the DC calculation until AC is selected in the options.
 
+👉 The `Vallox Digit SE` preset uses the power per speed from the Vallox operating and<br/>
+maintenance manual (14.8.2008, p. 4: 40/60/90/125/160/200/235/305 W). The technical<br/>
+manual (11.4.2008, p. 3) lists a different series (35/55/80/110/145/180/210/310 W).<br/>
+The preset airflow is read from the technical manual's fan curves and depends on duct<br/>
+pressure. Adjust both tables to your installation if you have better reference values.
+
 ## ⚙️ Compatible / tested ser2net adapters
 
 A list of tested RS485-to-LAN/WiFi adapters can be found [here](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/Appendix-1-%E2%80%90-Tested-adaptors) on the Wiki.

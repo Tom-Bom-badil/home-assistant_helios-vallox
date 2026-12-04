@@ -61,15 +61,18 @@ DEVICE_PRESETS = {
         CONF_ISOLATION_FACTOR: 0.3,
     },
     # Vallox Digit SE (type B3500 SE): AC fans, 2 x 210 W / 0.92 A.
-    # Power: "kokonaisottoteho" per fan speed, technical manual 11.4.2008 p. 3.
-    # Airflow: read from the manual's fan curves (p. 3); depends on duct
-    # pressure, so treat it as a starting point for the installation's values.
+    # Power per fan speed: operating and maintenance manual 14.8.2008, p. 4.
+    # Vallox documents two series for the same model: the technical manual
+    # 11.4.2008, p. 3 lists 35,55,80,110,145,180,210,310 W. The newer series
+    # matched an external power measurement on one installation.
+    # Airflow: read from the technical manual's fan curves (p. 3); depends on
+    # duct pressure, so treat it as a starting point for the installation.
     # Heating: 1000 W electric post-heater (VKL variant uses a water coil).
     "Vallox Digit SE": {
         CONF_AIRFLOW_PER_MODE: "65,115,162,209,270,306,349,414",
         CONF_MAX_AIRFLOW: 414,
-        CONF_POWER_PER_MODE: "35,55,80,110,145,180,210,310",
-        CONF_MAX_POWER: 310,
+        CONF_POWER_PER_MODE: "40,60,90,125,160,200,235,305",
+        CONF_MAX_POWER: 305,
         CONF_HEATING_POWER: 1000,
         CONF_FAN_TYPE: FAN_TYPE_AC,
         CONF_HOUSE_AREA: 0,

@@ -125,7 +125,7 @@ def test_invalid_table_gives_no_estimate_instead_of_crashing():
     assert values["electrical_power"] == 7
 
 
-def test_digit_se_preset_is_ac_with_manual_power_table():
+def test_digit_se_preset_is_ac_with_operating_manual_power_table():
     from constants import (
         CONF_FAN_TYPE, DEVICE_PRESETS, FAN_TYPE_AC, CONF_POWER_PER_MODE,
         CONF_AIRFLOW_PER_MODE, CONF_MAX_AIRFLOW, CONF_MAX_POWER,
@@ -134,8 +134,8 @@ def test_digit_se_preset_is_ac_with_manual_power_table():
     preset = DEVICE_PRESETS["Vallox Digit SE"]
 
     assert preset[CONF_FAN_TYPE] == FAN_TYPE_AC
-    assert preset[CONF_POWER_PER_MODE] == "35,55,80,110,145,180,210,310"
-    assert preset[CONF_MAX_POWER] == 310
+    assert preset[CONF_POWER_PER_MODE] == "40,60,90,125,160,200,235,305"
+    assert preset[CONF_MAX_POWER] == 305
     assert preset[CONF_MAX_AIRFLOW] == max(
         int(x) for x in preset[CONF_AIRFLOW_PER_MODE].split(",")
     )
