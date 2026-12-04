@@ -26,11 +26,13 @@
         "data": {
           "airflow_per_mode": "Průtok vzduchu pro každý stupeň ventilátoru (m³/h)",
           "power_per_mode": "Příkon pro každý stupeň ventilátoru (W)",
+          "ac_motors": "Moje větrací jednotka je vybavena střídavými (AC) motory ventilátorů",
           "heating_power": "Výkon předehřevu/dohřevu (W)"
         },
         "data_description": {
           "airflow_per_mode": "Přesně 8 celočíselných hodnot oddělených čárkami, jedna pro každý stupeň ventilátoru (1–8), např. „60,90,120,150,180,210,240,270“.",
           "power_per_mode": "Přesně 8 celočíselných hodnot oddělených čárkami, jedna pro každý stupeň ventilátoru (1–8), např. „10,18,25,34,50,75,117,185“.",
+          "ac_motors": "Tuto možnost aktivujte u jednotek s klasickými střídavými (AC) motory ventilátorů namísto motorů DC/EC. Nastavení regulace DC ventilátorů se pak při výpočtu odhadovaného průtoku vzduchu a elektrického příkonu nezohledňuje.",
           "heating_power": "Výkon předehřívacího nebo dohřívacího tělesa ve wattech."
         }
       },
@@ -72,6 +74,7 @@
         "data": {
           "airflow_per_mode": "Průtok vzduchu pro každý stupeň ventilátoru (m³/h)",
           "power_per_mode": "Příkon pro každý stupeň ventilátoru (W)",
+          "ac_motors": "Moje větrací jednotka je vybavena střídavými (AC) motory ventilátorů",
           "heating_power": "Výkon předehřevu/dohřevu (W)",
           "house_area": "Obytná plocha (m²)",
           "house_volume": "Objem budovy (m³)",
@@ -80,6 +83,7 @@
         "data_description": {
           "airflow_per_mode": "Přesně 8 celočíselných hodnot oddělených čárkami, jedna pro každý stupeň ventilátoru (1–8), např. „60,90,120,150,180,210,240,270“.",
           "power_per_mode": "Přesně 8 celočíselných hodnot oddělených čárkami, jedna pro každý stupeň ventilátoru (1–8), např. „10,18,25,34,50,75,117,185“.",
+          "ac_motors": "Tuto možnost aktivujte u jednotek s klasickými střídavými (AC) motory ventilátorů namísto motorů DC/EC. Nastavení regulace DC ventilátorů se pak při výpočtu odhadovaného průtoku vzduchu a elektrického příkonu nezohledňuje.",
           "heating_power": "Výkon předehřívacího nebo dohřívacího tělesa ve wattech.",
           "house_area": "Celková vytápěná obytná plocha v metrech čtverečních.",
           "house_volume": "Celkový objem vzduchu v budově v metrech krychlových, např. plocha × výška místnosti.",

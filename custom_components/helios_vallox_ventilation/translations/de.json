@@ -26,11 +26,13 @@
         "data": {
           "airflow_per_mode": "Luftmenge pro Lüftungsstufe (m³/h)",
           "power_per_mode": "Elektrische Leistung pro Lüftungsstufe (W)",
+          "ac_motors": "Meine Lüftungsanlage ist mit AC-Lüftermotoren ausgestattet",
           "heating_power": "Vor-/Nachheizleistung (W)"
         },
         "data_description": {
           "airflow_per_mode": "Genau 8 ganzzahlige Werte, kommagetrennt, je einer pro Lüftungsstufe (1–8), z. B. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Genau 8 ganzzahlige Werte, kommagetrennt, je einer pro Lüftungsstufe (1–8), z. B. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Aktivieren Sie diese Option bei Geräten mit herkömmlichen Wechselstrommotoren anstelle von DC-/EC-Motoren. Die DC-Lüftereinstellungen werden dann bei der Berechnung des geschätzten Luftvolumenstroms und der elektrischen Leistungsaufnahme nicht berücksichtigt.",
           "heating_power": "Leistung des Vor- oder Nachheizers in Watt."
         }
       },
@@ -72,6 +74,7 @@
         "data": {
           "airflow_per_mode": "Luftmenge pro Lüftungsstufe (m³/h)",
           "power_per_mode": "Elektrische Leistung pro Lüftungsstufe (W)",
+          "ac_motors": "Meine Lüftungsanlage ist mit AC-Lüftermotoren ausgestattet",
           "heating_power": "Vor-/Nachheizleistung (W)",
           "house_area": "Wohnfläche (m²)",
           "house_volume": "Gebäudevolumen (m³)",
@@ -80,6 +83,7 @@
         "data_description": {
           "airflow_per_mode": "Genau 8 ganzzahlige Werte, kommagetrennt, je einer pro Lüftungsstufe 1–8. Beispiel: 60,90,120,150,180,210,240,270",
           "power_per_mode": "Genau 8 ganzzahlige Werte, kommagetrennt, je einer pro Lüftungsstufe 1–8. Beispiel: 10,18,25,34,50,75,117,185",
+          "ac_motors": "Aktivieren Sie diese Option bei Geräten mit herkömmlichen Wechselstrommotoren anstelle von DC-/EC-Motoren. Die DC-Lüftereinstellungen werden dann bei der Berechnung des geschätzten Luftvolumenstroms und der elektrischen Leistungsaufnahme nicht berücksichtigt.",
           "heating_power": "Leistung des Vor- oder Nachheizers in Watt.",
           "house_area": "Die gesamte beheizte Wohnfläche in Quadratmetern.",
           "house_volume": "Das gesamte Luftvolumen des Gebäudes in Kubikmetern, z. B. Fläche × Raumhöhe.",

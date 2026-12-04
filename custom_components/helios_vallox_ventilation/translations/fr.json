@@ -26,11 +26,13 @@
         "data": {
           "airflow_per_mode": "Débit d’air par vitesse de ventilation (m³/h)",
           "power_per_mode": "Consommation électrique par vitesse de ventilation (W)",
+          "ac_motors": "Mon unité de ventilation est équipée de moteurs de ventilateur à courant alternatif (AC)",
           "heating_power": "Puissance pré-/post-chauffage (W)"
         },
         "data_description": {
           "airflow_per_mode": "Exactement 8 valeurs entières séparées par des virgules, une par vitesse de ventilation (1–8), p. ex. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Exactement 8 valeurs entières séparées par des virgules, une par vitesse de ventilation (1–8), p. ex. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Activez cette option pour les appareils équipés de moteurs de ventilateur à courant alternatif (AC) conventionnels plutôt que de moteurs DC/EC. Les réglages des ventilateurs DC seront alors ignorés lors du calcul du débit d’air et de la puissance électrique estimés.",
           "heating_power": "Puissance du préchauffage ou du post-chauffage en watts."
         }
       },
@@ -72,6 +74,7 @@
         "data": {
           "airflow_per_mode": "Débit d’air par vitesse de ventilation (m³/h)",
           "power_per_mode": "Consommation électrique par vitesse de ventilation (W)",
+          "ac_motors": "Mon unité de ventilation est équipée de moteurs de ventilateur à courant alternatif (AC)",
           "heating_power": "Puissance pré-/post-chauffage (W)",
           "house_area": "Surface habitable (m²)",
           "house_volume": "Volume du bâtiment (m³)",
@@ -80,6 +83,7 @@
         "data_description": {
           "airflow_per_mode": "Exactement 8 valeurs entières séparées par des virgules, une par vitesse de ventilation (1–8), p. ex. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Exactement 8 valeurs entières séparées par des virgules, une par vitesse de ventilation (1–8), p. ex. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Activez cette option pour les appareils équipés de moteurs de ventilateur à courant alternatif (AC) conventionnels plutôt que de moteurs DC/EC. Les réglages des ventilateurs DC seront alors ignorés lors du calcul du débit d’air et de la puissance électrique estimés.",
           "heating_power": "Puissance du préchauffage ou du post-chauffage en watts.",
           "house_area": "Surface habitable chauffée en mètres carrés.",
           "house_volume": "Volume d’air total du bâtiment en mètres cubes, par exemple surface × hauteur sous plafond.",

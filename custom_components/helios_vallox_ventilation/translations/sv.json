@@ -26,11 +26,13 @@
         "data": {
           "airflow_per_mode": "Luftflöde per fläkthastighet (m³/h)",
           "power_per_mode": "Effektförbrukning per fläkthastighet (W)",
+          "ac_motors": "Mitt ventilationsaggregat är utrustat med AC-fläktmotorer",
           "heating_power": "För-/eftervärmningseffekt (W)"
         },
         "data_description": {
           "airflow_per_mode": "Exakt 8 heltalsvärden separerade med kommatecken, ett per fläkthastighet (1–8), t.ex. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Exakt 8 heltalsvärden separerade med kommatecken, ett per fläkthastighet (1–8), t.ex. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Aktivera det här alternativet för aggregat med konventionella AC-fläktmotorer i stället för DC/EC-motorer. Inställningarna för DC-fläktarna ignoreras då vid beräkning av uppskattat luftflöde och elektrisk effekt.",
           "heating_power": "Effekten för förvärmnings- eller eftervärmningselementet i watt."
         }
       },
@@ -72,6 +74,7 @@
         "data": {
           "airflow_per_mode": "Luftflöde per fläkthastighet (m³/h)",
           "power_per_mode": "Effektförbrukning per fläkthastighet (W)",
+          "ac_motors": "Mitt ventilationsaggregat är utrustat med AC-fläktmotorer",
           "heating_power": "För-/eftervärmningseffekt (W)",
           "house_area": "Boyta (m²)",
           "house_volume": "Byggnadsvolym (m³)",
@@ -80,6 +83,7 @@
         "data_description": {
           "airflow_per_mode": "Exakt 8 heltalsvärden separerade med kommatecken, ett per fläkthastighet (1–8), t.ex. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Exakt 8 heltalsvärden separerade med kommatecken, ett per fläkthastighet (1–8), t.ex. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Aktivera det här alternativet för aggregat med konventionella AC-fläktmotorer i stället för DC/EC-motorer. Inställningarna för DC-fläktarna ignoreras då vid beräkning av uppskattat luftflöde och elektrisk effekt.",
           "heating_power": "Effekten för förvärmnings- eller eftervärmningselementet i watt.",
           "house_area": "Den uppvärmda boytan i kvadratmeter.",
           "house_volume": "Byggnadens totala luftvolym i kubikmeter, t.ex. yta × rumshöjd.",

@@ -359,27 +359,59 @@ class HeliosBase:
             all_values['din_airflow_boost'] = int(1.15 * base_airflow)
 
 
-            # Effective airflow
-            airflow_str = self._config_data.get('airflow_per_mode', '')
+            # Effective airflow and electrical power (estimates)
+            ac_motors = self._config_data.get('ac_motors', False)
+            powerstate = all_values.get('powerstate')
             fanspeed = all_values.get('fanspeed')
+            input_off = all_values.get('input_fan_off')
+            output_off = all_values.get('output_fan_off')
             input_pct = all_values.get('input_fan_percent')
             output_pct = all_values.get('output_fan_percent')
 
+            # Soft-off overrides individual fan states; AC fans ignore B0/B1.
+            # Missing or invalid readings must not be interpreted as fan states.
+            if powerstate is False or input_off is True:
+                input_pct = 0
+            elif powerstate is not True or input_off is not False:
+                input_pct = None
+            elif ac_motors:
+                input_pct = 100
+            elif type(input_pct) is not int or not 0 <= input_pct <= 100:
+                input_pct = None
 
-            if airflow_str and fanspeed is not None and input_pct is not None and output_pct is not None:
-                airflows = [int(x) for x in airflow_str.split(',')]
-                if 0 <= fanspeed < len(airflows):
-                    fan_pct = min(input_pct, output_pct)
-                    all_values['effective_airflow'] = int(airflows[fanspeed] * fan_pct / 100)
+            if powerstate is False or output_off is True:
+                output_pct = 0
+            elif powerstate is not True or output_off is not False:
+                output_pct = None
+            elif ac_motors:
+                output_pct = 100
+            elif type(output_pct) is not int or not 0 <= output_pct <= 100:
+                output_pct = None
 
+            # Clear stale estimates when recalculating cached readings.
+            all_values['effective_airflow'] = None
+            all_values['electrical_power'] = None
 
-            # Electrical power
-            power_str = self._config_data.get('power_per_mode', '')
-            if power_str and fanspeed is not None and input_pct is not None and output_pct is not None:
-                powers = [int(x) for x in power_str.split(',')]
-                if 0 <= fanspeed < len(powers):
-                    fan_pct = min(input_pct, output_pct)
-                    all_values['electrical_power'] = int(powers[fanspeed] * fan_pct / 100)
+            # A confirmed zero factor does not require the fan speed or table.
+            if input_pct == 0 or output_pct == 0:
+                all_values['effective_airflow'] = 0
+            if input_pct == 0 and output_pct == 0:
+                all_values['electrical_power'] = 0
+
+            if input_pct is not None and output_pct is not None and type(fanspeed) is int:
+                # Effective (balanced) airflow
+                airflow_str = self._config_data.get('airflow_per_mode', '')
+                if all_values['effective_airflow'] is None and airflow_str:
+                    airflows = [int(x) for x in airflow_str.split(',')]
+                    if 0 <= fanspeed < len(airflows):
+                        all_values['effective_airflow'] = int(airflows[fanspeed] * min(input_pct, output_pct) / 100)
+
+                # Combined fan power, assuming two equivalent fans
+                power_str = self._config_data.get('power_per_mode', '')
+                if all_values['electrical_power'] is None and power_str:
+                    powers = [int(x) for x in power_str.split(',')]
+                    if 0 <= fanspeed < len(powers):
+                        all_values['electrical_power'] = int(powers[fanspeed] * (input_pct + output_pct) / 200)
 
         return all_values
 

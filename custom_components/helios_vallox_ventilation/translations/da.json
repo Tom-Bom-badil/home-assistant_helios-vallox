@@ -26,11 +26,13 @@
         "data": {
           "airflow_per_mode": "Luftmængde pr. ventilatortrin (m³/h)",
           "power_per_mode": "Strømforbrug pr. ventilatortrin (W)",
+          "ac_motors": "Mit ventilationsaggregat er udstyret med AC-ventilatormotorer",
           "heating_power": "For-/eftervarmeeffekt (W)"
         },
         "data_description": {
           "airflow_per_mode": "Præcis 8 heltalsværdier adskilt med komma, én pr. ventilatortrin (1–8), f.eks. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Præcis 8 heltalsværdier adskilt med komma, én pr. ventilatortrin (1–8), f.eks. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Aktivér denne indstilling for aggregater med traditionelle AC-ventilatormotorer i stedet for DC/EC-motorer. Indstillingerne for justering af DC-ventilatorerne ignoreres derefter ved beregningen af estimeret luftmængde og elektrisk effekt.",
           "heating_power": "Effekten for forvarme- eller eftervarmeelementet i watt."
         }
       },
@@ -72,6 +74,7 @@
         "data": {
           "airflow_per_mode": "Luftmængde pr. ventilatortrin (m³/h)",
           "power_per_mode": "Strømforbrug pr. ventilatortrin (W)",
+          "ac_motors": "Mit ventilationsaggregat er udstyret med AC-ventilatormotorer",
           "heating_power": "For-/eftervarmeeffekt (W)",
           "house_area": "Boligareal (m²)",
           "house_volume": "Bygningsvolumen (m³)",
@@ -80,6 +83,7 @@
         "data_description": {
           "airflow_per_mode": "Præcis 8 heltalsværdier adskilt med komma, én pr. ventilatortrin (1–8), f.eks. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Præcis 8 heltalsværdier adskilt med komma, én pr. ventilatortrin (1–8), f.eks. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Aktivér denne indstilling for aggregater med traditionelle AC-ventilatormotorer i stedet for DC/EC-motorer. Indstillingerne for justering af DC-ventilatorerne ignoreres derefter ved beregningen af estimeret luftmængde og elektrisk effekt.",
           "heating_power": "Effekten for forvarme- eller eftervarmeelementet i watt.",
           "house_area": "Det opvarmede boligareal i kvadratmeter.",
           "house_volume": "Bygningens samlede luftvolumen i kubikmeter, f.eks. areal × rumhøjde.",

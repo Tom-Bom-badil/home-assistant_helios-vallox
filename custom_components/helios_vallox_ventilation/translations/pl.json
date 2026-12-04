@@ -26,11 +26,13 @@
         "data": {
           "airflow_per_mode": "Przepływ powietrza dla każdego stopnia wentylatora (m³/h)",
           "power_per_mode": "Pobór mocy dla każdego stopnia wentylatora (W)",
+          "ac_motors": "Moja centrala wentylacyjna jest wyposażona w silniki wentylatorów AC",
           "heating_power": "Moc nagrzewnicy wstępnej/dogrzewania (W)"
         },
         "data_description": {
           "airflow_per_mode": "Dokładnie 8 wartości całkowitych oddzielonych przecinkami, po jednej dla każdego stopnia wentylatora (1–8), np. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Dokładnie 8 wartości całkowitych oddzielonych przecinkami, po jednej dla każdego stopnia wentylatora (1–8), np. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Włącz tę opcję w przypadku central z tradycyjnymi silnikami wentylatorów prądu przemiennego (AC) zamiast silników DC/EC. Ustawienia regulacji wentylatorów DC będą wtedy pomijane przy obliczaniu szacowanego przepływu powietrza i poboru mocy elektrycznej.",
           "heating_power": "Moc nagrzewnicy wstępnej lub wtórnej w watach."
         }
       },
@@ -72,6 +74,7 @@
         "data": {
           "airflow_per_mode": "Przepływ powietrza dla każdego stopnia wentylatora (m³/h)",
           "power_per_mode": "Pobór mocy dla każdego stopnia wentylatora (W)",
+          "ac_motors": "Moja centrala wentylacyjna jest wyposażona w silniki wentylatorów AC",
           "heating_power": "Moc nagrzewnicy wstępnej/dogrzewania (W)",
           "house_area": "Powierzchnia mieszkalna (m²)",
           "house_volume": "Kubatura budynku (m³)",
@@ -80,6 +83,7 @@
         "data_description": {
           "airflow_per_mode": "Dokładnie 8 wartości całkowitych oddzielonych przecinkami, po jednej dla każdego stopnia wentylatora (1–8), np. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Dokładnie 8 wartości całkowitych oddzielonych przecinkami, po jednej dla każdego stopnia wentylatora (1–8), np. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Włącz tę opcję w przypadku central z tradycyjnymi silnikami wentylatorów prądu przemiennego (AC) zamiast silników DC/EC. Ustawienia regulacji wentylatorów DC będą wtedy pomijane przy obliczaniu szacowanego przepływu powietrza i poboru mocy elektrycznej.",
           "heating_power": "Moc nagrzewnicy wstępnej lub wtórnej w watach.",
           "house_area": "Ogrzewana powierzchnia mieszkalna w metrach kwadratowych.",
           "house_volume": "Całkowita objętość powietrza w budynku w metrach sześciennych, np. powierzchnia × wysokość pomieszczenia.",

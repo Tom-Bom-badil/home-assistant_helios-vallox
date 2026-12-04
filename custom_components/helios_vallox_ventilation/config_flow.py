@@ -15,6 +15,7 @@ from homeassistant.util import slugify
 
 from .api import HeliosBase
 from .constants import (
+    CONF_AC_MOTORS,
     CONF_AIRFLOW_PER_MODE,
     CONF_CONNECTION,
     CONF_DEVICE_MODEL,
@@ -424,6 +425,13 @@ class HeliosValloxConfigFlow(
                         ),
                     ): str,
                     vol.Required(
+                        CONF_AC_MOTORS,
+                        default=preset.get(
+                            CONF_AC_MOTORS,
+                            False,
+                        ),
+                    ): bool,
+                    vol.Required(
                         CONF_HEATING_POWER,
                         default=preset.get(
                             CONF_HEATING_POWER,
@@ -622,6 +630,13 @@ class HeliosValloxOptionsFlowHandler(
                             )
                         ),
                     ): str,
+                    vol.Required(
+                        CONF_AC_MOTORS,
+                        default=self._get_entry_value(
+                            CONF_AC_MOTORS,
+                            False,
+                        ),
+                    ): bool,
                     vol.Required(
                         CONF_HEATING_POWER,
                         default=self._get_entry_value(

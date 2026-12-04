@@ -26,11 +26,13 @@
         "data": {
           "airflow_per_mode": "Ilmavirta puhallintasoa kohti (m³/h)",
           "power_per_mode": "Sähköteho puhallintasoa kohti (W)",
+          "ac_motors": "Ilmanvaihtokoneessani on vaihtovirtapuhaltimet (AC)",
           "heating_power": "Esi-/jälkilämmitysteho (W)"
         },
         "data_description": {
           "airflow_per_mode": "Tarkalleen 8 kokonaislukua pilkulla erotettuna, yksi puhallintasoa kohti (1–8), esim. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Tarkalleen 8 kokonaislukua pilkulla erotettuna, yksi puhallintasoa kohti (1–8), esim. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Ota tämä asetus käyttöön koneissa, joissa on perinteiset vaihtovirtapuhaltimet (AC) DC-/EC-puhaltimien sijaan. DC-puhaltimien säätöasetukset jätetään tällöin huomiotta arvioidun ilmavirran ja sähkötehon laskennassa.",
           "heating_power": "Esi- tai jälkilämmityselementin teho watteina."
         }
       },
@@ -72,6 +74,7 @@
         "data": {
           "airflow_per_mode": "Ilmavirta puhallintasoa kohti (m³/h)",
           "power_per_mode": "Sähköteho puhallintasoa kohti (W)",
+          "ac_motors": "Ilmanvaihtokoneessani on vaihtovirtapuhaltimet (AC)",
           "heating_power": "Esi-/jälkilämmitysteho (W)",
           "house_area": "Asuinpinta-ala (m²)",
           "house_volume": "Rakennuksen tilavuus (m³)",
@@ -80,6 +83,7 @@
         "data_description": {
           "airflow_per_mode": "Tarkalleen 8 kokonaislukua pilkulla erotettuna, yksi puhallintasoa kohti (1–8), esim. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Tarkalleen 8 kokonaislukua pilkulla erotettuna, yksi puhallintasoa kohti (1–8), esim. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Ota tämä asetus käyttöön koneissa, joissa on perinteiset vaihtovirtapuhaltimet (AC) DC-/EC-puhaltimien sijaan. DC-puhaltimien säätöasetukset jätetään tällöin huomiotta arvioidun ilmavirran ja sähkötehon laskennassa.",
           "heating_power": "Esi- tai jälkilämmityselementin teho watteina.",
           "house_area": "Lämmitetty asuinpinta-ala neliömetreinä.",
           "house_volume": "Rakennuksen kokonaisilmatilavuus kuutiometreinä, esim. pinta-ala × huonekorkeus.",

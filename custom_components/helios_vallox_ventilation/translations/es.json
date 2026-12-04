@@ -26,11 +26,13 @@
         "data": {
           "airflow_per_mode": "Caudal de aire por nivel de ventilación (m³/h)",
           "power_per_mode": "Consumo eléctrico por nivel de ventilación (W)",
+          "ac_motors": "Mi unidad de ventilación está equipada con motores de ventilador de CA (AC)",
           "heating_power": "Potencia de precalentamiento/poscalentamiento (W)"
         },
         "data_description": {
           "airflow_per_mode": "Exactamente 8 valores enteros separados por comas, uno por nivel de ventilación (1–8), p. ej. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Exactamente 8 valores enteros separados por comas, uno por nivel de ventilación (1–8), p. ej. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Active esta opción para unidades con motores de ventilador convencionales de corriente alterna (AC) en lugar de motores DC/EC. Los ajustes de los ventiladores DC se ignorarán al calcular el caudal de aire y la potencia eléctrica estimados.",
           "heating_power": "Potencia del precalentador o poscalentador en vatios."
         }
       },
@@ -72,6 +74,7 @@
         "data": {
           "airflow_per_mode": "Caudal de aire por nivel de ventilación (m³/h)",
           "power_per_mode": "Consumo eléctrico por nivel de ventilación (W)",
+          "ac_motors": "Mi unidad de ventilación está equipada con motores de ventilador de CA (AC)",
           "heating_power": "Potencia de precalentamiento/poscalentamiento (W)",
           "house_area": "Superficie habitable (m²)",
           "house_volume": "Volumen del edificio (m³)",
@@ -80,6 +83,7 @@
         "data_description": {
           "airflow_per_mode": "Exactamente 8 valores enteros separados por comas, uno por nivel de ventilación (1–8), p. ej. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Exactamente 8 valores enteros separados por comas, uno por nivel de ventilación (1–8), p. ej. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Active esta opción para unidades con motores de ventilador convencionales de corriente alterna (AC) en lugar de motores DC/EC. Los ajustes de los ventiladores DC se ignorarán al calcular el caudal de aire y la potencia eléctrica estimados.",
           "heating_power": "Potencia del precalentador o poscalentador en vatios.",
           "house_area": "Superficie habitable calefactada en metros cuadrados.",
           "house_volume": "Volumen total de aire del edificio en metros cúbicos, por ejemplo superficie × altura de la habitación.",

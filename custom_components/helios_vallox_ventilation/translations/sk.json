@@ -26,11 +26,13 @@
         "data": {
           "airflow_per_mode": "Prietok vzduchu pre každý stupeň ventilátora (m³/h)",
           "power_per_mode": "Príkon pre každý stupeň ventilátora (W)",
+          "ac_motors": "Moja vetracia jednotka je vybavená striedavými (AC) motormi ventilátorov",
           "heating_power": "Výkon predohrevu/dohrevu (W)"
         },
         "data_description": {
           "airflow_per_mode": "Presne 8 celočíselných hodnôt oddelených čiarkami, jedna pre každý stupeň ventilátora (1–8), napr. „60,90,120,150,180,210,240,270“.",
           "power_per_mode": "Presne 8 celočíselných hodnôt oddelených čiarkami, jedna pre každý stupeň ventilátora (1–8), napr. „10,18,25,34,50,75,117,185“.",
+          "ac_motors": "Túto možnosť aktivujte pri jednotkách s klasickými striedavými (AC) motormi ventilátorov namiesto motorov DC/EC. Nastavenia regulácie DC ventilátorov sa potom pri výpočte odhadovaného prietoku vzduchu a elektrického príkonu nezohľadňujú.",
           "heating_power": "Výkon predohrevného alebo dohrievacieho telesa vo wattoch."
         }
       },
@@ -72,6 +74,7 @@
         "data": {
           "airflow_per_mode": "Prietok vzduchu pre každý stupeň ventilátora (m³/h)",
           "power_per_mode": "Príkon pre každý stupeň ventilátora (W)",
+          "ac_motors": "Moja vetracia jednotka je vybavená striedavými (AC) motormi ventilátorov",
           "heating_power": "Výkon predohrevu/dohrevu (W)",
           "house_area": "Obytná plocha (m²)",
           "house_volume": "Objem budovy (m³)",
@@ -80,6 +83,7 @@
         "data_description": {
           "airflow_per_mode": "Presne 8 celočíselných hodnôt oddelených čiarkami, jedna pre každý stupeň ventilátora (1–8), napr. „60,90,120,150,180,210,240,270“.",
           "power_per_mode": "Presne 8 celočíselných hodnôt oddelených čiarkami, jedna pre každý stupeň ventilátora (1–8), napr. „10,18,25,34,50,75,117,185“.",
+          "ac_motors": "Túto možnosť aktivujte pri jednotkách s klasickými striedavými (AC) motormi ventilátorov namiesto motorov DC/EC. Nastavenia regulácie DC ventilátorov sa potom pri výpočte odhadovaného prietoku vzduchu a elektrického príkonu nezohľadňujú.",
           "heating_power": "Výkon predohrevného alebo dohrievacieho telesa vo wattoch.",
           "house_area": "Celková vykurovaná obytná plocha v metroch štvorcových.",
           "house_volume": "Celkový objem vzduchu v budove v metroch kubických, napr. plocha × výška miestnosti.",

@@ -26,11 +26,13 @@
         "data": {
           "airflow_per_mode": "Luftmengde per viftetrinn (m³/h)",
           "power_per_mode": "Strømforbruk per viftetrinn (W)",
+          "ac_motors": "Ventilasjonsaggregatet mitt er utstyrt med AC-viftemotorer",
           "heating_power": "For-/ettervarmeeffekt (W)"
         },
         "data_description": {
           "airflow_per_mode": "Nøyaktig 8 heltallsverdier separert med komma, én per viftetrinn (1–8), f.eks. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Nøyaktig 8 heltallsverdier separert med komma, én per viftetrinn (1–8), f.eks. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Aktiver dette alternativet for aggregater med tradisjonelle AC-viftemotorer i stedet for DC/EC-motorer. Innstillingene for justering av DC-viftene ignoreres da ved beregning av estimert luftmengde og elektrisk effekt.",
           "heating_power": "Effekten til forvarmer- eller ettervarmerelementet i watt."
         }
       },
@@ -72,6 +74,7 @@
         "data": {
           "airflow_per_mode": "Luftmengde per viftetrinn (m³/h)",
           "power_per_mode": "Strømforbruk per viftetrinn (W)",
+          "ac_motors": "Ventilasjonsaggregatet mitt er utstyrt med AC-viftemotorer",
           "heating_power": "For-/ettervarmeeffekt (W)",
           "house_area": "Boareal (m²)",
           "house_volume": "Bygningsvolum (m³)",
@@ -80,6 +83,7 @@
         "data_description": {
           "airflow_per_mode": "Nøyaktig 8 heltallsverdier separert med komma, én per viftetrinn (1–8), f.eks. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Nøyaktig 8 heltallsverdier separert med komma, én per viftetrinn (1–8), f.eks. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Aktiver dette alternativet for aggregater med tradisjonelle AC-viftemotorer i stedet for DC/EC-motorer. Innstillingene for justering av DC-viftene ignoreres da ved beregning av estimert luftmengde og elektrisk effekt.",
           "heating_power": "Effekten til forvarmer- eller ettervarmerelementet i watt.",
           "house_area": "Oppvarmet boareal i kvadratmeter.",
           "house_volume": "Bygningens totale luftvolum i kubikkmeter, f.eks. areal × romhøyde.",

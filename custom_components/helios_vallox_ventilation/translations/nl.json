@@ -26,11 +26,13 @@
         "data": {
           "airflow_per_mode": "Luchtdebiet per ventilatiestand (m³/h)",
           "power_per_mode": "Stroomverbruik per ventilatiestand (W)",
+          "ac_motors": "Mijn ventilatie-unit is uitgerust met AC-ventilatormotoren",
           "heating_power": "Vermogen voor-/naverwarming (W)"
         },
         "data_description": {
           "airflow_per_mode": "Exact 8 gehele waarden gescheiden door komma’s, één per ventilatiestand (1–8), bijv. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Exact 8 gehele waarden gescheiden door komma’s, één per ventilatiestand (1–8), bijv. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Schakel deze optie in voor units met conventionele AC-ventilatormotoren in plaats van DC/EC-motoren. De instellingen voor de DC-ventilatoren worden dan genegeerd bij de berekening van het geschatte luchtdebiet en elektrisch vermogen.",
           "heating_power": "Het vermogen van het voor- of naverwarmingselement in watt."
         }
       },
@@ -72,6 +74,7 @@
         "data": {
           "airflow_per_mode": "Luchtdebiet per ventilatiestand (m³/h)",
           "power_per_mode": "Stroomverbruik per ventilatiestand (W)",
+          "ac_motors": "Mijn ventilatie-unit is uitgerust met AC-ventilatormotoren",
           "heating_power": "Vermogen voor-/naverwarming (W)",
           "house_area": "Woonoppervlak (m²)",
           "house_volume": "Gebouwvolume (m³)",
@@ -80,6 +83,7 @@
         "data_description": {
           "airflow_per_mode": "Exact 8 gehele waarden gescheiden door komma’s, één per ventilatiestand (1–8), bijv. '60,90,120,150,180,210,240,270'.",
           "power_per_mode": "Exact 8 gehele waarden gescheiden door komma’s, één per ventilatiestand (1–8), bijv. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Schakel deze optie in voor units met conventionele AC-ventilatormotoren in plaats van DC/EC-motoren. De instellingen voor de DC-ventilatoren worden dan genegeerd bij de berekening van het geschatte luchtdebiet en elektrisch vermogen.",
           "heating_power": "Het vermogen van het voor- of naverwarmingselement in watt.",
           "house_area": "Het verwarmde woonoppervlak in vierkante meters.",
           "house_volume": "Het totale luchtvolume van het gebouw in kubieke meters, bijv. oppervlak × kamerhoogte.",
