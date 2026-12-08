@@ -140,6 +140,7 @@
       "din_airflow_reduced": {"name": "Luftmenge 2 - DIN Reduzierte Lüftung"},
       "din_airflow_normal": {"name": "Luftmenge 3 - DIN Normallüftung"},
       "din_airflow_boost": {"name": "Luftmenge 4 - DIN Stoßlüftung"},
+      "effective_fanspeed": {"name": "Effektive Lüftungsstufe"},
       "effective_airflow": {"name": "Luftmenge aktuell"},
       "electrical_power": {"name": "Elektrische Leistung"},
       "configuration": {"name": "Konfiguration"}

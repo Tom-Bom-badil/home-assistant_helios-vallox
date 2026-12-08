@@ -138,6 +138,7 @@
       "din_airflow_reduced": {"name": "Ilmavirta 2 - DIN vähennetty ilmanvaihto"},
       "din_airflow_normal": {"name": "Ilmavirta 3 - DIN normaali ilmanvaihto"},
       "din_airflow_boost": {"name": "Ilmavirta 4 - DIN tehostettu ilmanvaihto"},
+      "effective_fanspeed": {"name": "Todellinen puhallintaso"},
       "effective_airflow": {"name": "Nykyinen ilmavirta"},
       "electrical_power": {"name": "Sähköteho"},
       "configuration": {"name": "Konfiguraatio"},

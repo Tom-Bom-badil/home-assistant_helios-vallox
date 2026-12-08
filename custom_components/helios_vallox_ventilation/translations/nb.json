@@ -138,6 +138,7 @@
       "din_airflow_reduced": {"name": "Luftmengde 2 - DIN redusert ventilasjon"},
       "din_airflow_normal": {"name": "Luftmengde 3 - DIN normalventilasjon"},
       "din_airflow_boost": {"name": "Luftmengde 4 - DIN forsert ventilasjon"},
+      "effective_fanspeed": {"name": "Aktuelt viftetrinn"},
       "effective_airflow": {"name": "Aktuell luftmengde"},
       "electrical_power": {"name": "Elektrisk effekt"},
       "configuration": {"name": "Konfigurasjon"},

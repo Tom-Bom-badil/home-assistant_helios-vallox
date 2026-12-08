@@ -138,6 +138,7 @@
       "din_airflow_reduced": {"name": "Caudal de aire 2 - Ventilación reducida DIN"},
       "din_airflow_normal": {"name": "Caudal de aire 3 - Ventilación normal DIN"},
       "din_airflow_boost": {"name": "Caudal de aire 4 - Ventilación intensiva DIN"},
+      "effective_fanspeed": {"name": "Nivel de ventilación efectivo"},
       "effective_airflow": {"name": "Caudal de aire actual"},
       "electrical_power": {"name": "Potencia eléctrica"},
       "configuration": {"name": "Configuración"},

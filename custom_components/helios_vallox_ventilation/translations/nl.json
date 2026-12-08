@@ -138,6 +138,7 @@
       "din_airflow_reduced": {"name": "Luchtdebiet 2 - DIN gereduceerde ventilatie"},
       "din_airflow_normal": {"name": "Luchtdebiet 3 - DIN normale ventilatie"},
       "din_airflow_boost": {"name": "Luchtdebiet 4 - DIN boostventilatie"},
+      "effective_fanspeed": {"name": "Effectieve ventilatiestand"},
       "effective_airflow": {"name": "Actueel luchtdebiet"},
       "electrical_power": {"name": "Elektrisch vermogen"},
       "configuration": {"name": "Configuratie"},

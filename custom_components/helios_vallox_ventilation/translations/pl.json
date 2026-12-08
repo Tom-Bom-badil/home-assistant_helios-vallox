@@ -138,6 +138,7 @@
       "din_airflow_reduced": {"name": "Przepływ powietrza 2 - DIN wentylacja zredukowana"},
       "din_airflow_normal": {"name": "Przepływ powietrza 3 - DIN wentylacja normalna"},
       "din_airflow_boost": {"name": "Przepływ powietrza 4 - DIN wentylacja intensywna"},
+      "effective_fanspeed": {"name": "Efektywny stopień wentylatora"},
       "effective_airflow": {"name": "Aktualny przepływ powietrza"},
       "electrical_power": {"name": "Moc elektryczna"},
       "configuration": {"name": "Konfiguracja"},

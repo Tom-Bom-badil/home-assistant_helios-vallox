@@ -260,6 +260,26 @@ class HeliosBase:
         if fault_number is not None:
             all_values['fault_text'] = COMPONENT_FAULTS.get(fault_number, "none")
 
+        # Effective fan speed is a read-only operating value, not a bus register.
+        powerstate = all_values.get('powerstate')
+        fanspeed = all_values.get('fanspeed')
+        input_off = all_values.get('input_fan_off')
+        output_off = all_values.get('output_fan_off')
+        fans_stopped = powerstate is False or (
+            powerstate is True and input_off is True and output_off is True
+        )
+        fans_running = powerstate is True and (
+            input_off is False or output_off is False
+        )
+
+        all_values['effective_fanspeed'] = None
+        if fans_stopped:
+            all_values['effective_fanspeed'] = 0
+        elif fans_running and type(fanspeed) is int and 1 <= fanspeed <= 8:
+            all_values['effective_fanspeed'] = fanspeed
+
+        # Clear stale efficiency before recalculating it from the temperatures.
+        all_values['efficiency'] = None
         # add heat recovery and efficiency values (all temps required for this)
         keys = {
             'temperature_outdoor_air', 'temperature_supply_air',
@@ -282,8 +302,12 @@ class HeliosBase:
                 'temperature_reduction': temperature_reduction,
                 'temperature_gain': temperature_gain,
                 'temperature_balance': temperature_balance,
-                'efficiency': efficiency
+                'efficiency': efficiency if fans_running else None
             })
+
+        # No active heat recovery when the unit or both fans are switched off.
+        if fans_stopped:
+            all_values['efficiency'] = 0
 
 
         # Humidity sensor conversions (raw byte to %); add a max sensor
@@ -361,10 +385,6 @@ class HeliosBase:
 
             # Effective airflow and electrical power (estimates)
             ac_motors = self._config_data.get('ac_motors', False)
-            powerstate = all_values.get('powerstate')
-            fanspeed = all_values.get('fanspeed')
-            input_off = all_values.get('input_fan_off')
-            output_off = all_values.get('output_fan_off')
             input_pct = all_values.get('input_fan_percent')
             output_pct = all_values.get('output_fan_percent')
 

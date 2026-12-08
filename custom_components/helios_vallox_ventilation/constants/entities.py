@@ -32,6 +32,7 @@ SENSOR_ENTITIES = [
     {"key": "din_airflow_reduced", "unit": "m³/h", "device_class": None, "state_class": None, "icon": "mdi:fan", "description": "DIN airflow for reduced exchange" },
     {"key": "din_airflow_normal", "unit": "m³/h", "device_class": None, "state_class": None, "icon": "mdi:fan", "description": "DIN airflow for normal exchange" },
     {"key": "din_airflow_boost", "unit": "m³/h", "device_class": None, "state_class": None, "icon": "mdi:fan", "description": "DIN airflow for boost exchange" },
+    {"key": "effective_fanspeed", "unit": None, "device_class": None, "state_class": "measurement", "icon": "mdi:speedometer-medium", "description": "Current operating fan speed level (0 when the unit or both fans are switched off)"},
     {"key": "effective_airflow", "unit": "m³/h", "device_class": None, "state_class": "measurement", "icon": "mdi:fan", "description": "Current effective airflow"},
     {"key": "electrical_power", "unit": "W", "device_class": "power", "state_class": "measurement", "icon": "mdi:flash", "description": "Current electrical power consumption"},
 ]

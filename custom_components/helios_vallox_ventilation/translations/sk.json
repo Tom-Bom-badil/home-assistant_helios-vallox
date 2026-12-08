@@ -138,6 +138,7 @@
       "din_airflow_reduced": {"name": "Prietok vzduchu DIN (znížený)"},
       "din_airflow_normal": {"name": "Prietok vzduchu DIN (normálny)"},
       "din_airflow_boost": {"name": "Prietok vzduchu DIN (intenzívny)"},
+      "effective_fanspeed": {"name": "Skutočný stupeň ventilátora"},
       "effective_airflow": {"name": "Aktuálny prietok vzduchu"},
       "electrical_power": {"name": "Elektrický príkon"},
       "configuration": {"name": "Konfigurácia"},

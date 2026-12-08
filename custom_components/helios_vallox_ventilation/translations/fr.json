@@ -138,6 +138,7 @@
       "din_airflow_reduced": {"name": "Débit d’air 2 - Ventilation réduite DIN"},
       "din_airflow_normal": {"name": "Débit d’air 3 - Ventilation normale DIN"},
       "din_airflow_boost": {"name": "Débit d’air 4 - Ventilation intensive DIN"},
+      "effective_fanspeed": {"name": "Vitesse de ventilation effective"},
       "effective_airflow": {"name": "Débit d’air actuel"},
       "electrical_power": {"name": "Puissance électrique"},
       "configuration": {"name": "Configuration"},
