@@ -28,6 +28,19 @@ DEVICE_PRESETS = {
         CONF_HOUSE_VOLUME: 0,
         CONF_ISOLATION_FACTOR: 0.3,
     },
+    "Vallox Digit SE (AC motors)": {
+        # Fan power: operating and maintenance manual 14.8.2008, p. 4.
+        # Airflow: approximate values from the technical manual fan curves.
+        CONF_AIRFLOW_PER_MODE: "65,115,162,209,270,306,349,414",
+        CONF_MAX_AIRFLOW: 414,
+        CONF_POWER_PER_MODE: "40,60,90,125,160,200,235,305",
+        CONF_MAX_POWER: 305,
+        CONF_HEATING_POWER: 1000,
+        CONF_AC_MOTORS: True,
+        CONF_HOUSE_AREA: 0,
+        CONF_HOUSE_VOLUME: 0,
+        CONF_ISOLATION_FACTOR: 0.3,
+    },
     "Vallox 90 SE": {
         CONF_AIRFLOW_PER_MODE: "43,86,107,129,158,187,231,276",
         CONF_MAX_AIRFLOW: 276,

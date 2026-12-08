@@ -261,7 +261,8 @@ class HeliosCoordinator:
             )
 
             if result:
-                self._update_local_data({variable: value})
+                cached_value = self._helios.normalizeWriteValue(variable, value)
+                self._update_local_data({variable: cached_value})
 
             return result
 

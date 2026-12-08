@@ -445,7 +445,7 @@ class HeliosBase:
             if not self._sendWriteSequence(varname, register, rawvalue):
                 return False
 
-            self._all_values[varname] = value
+            self._all_values[varname] = self.normalizeWriteValue(varname, value)
 
             # update bit cache with the complete byte value
             if vardef["type"] == "bit":
@@ -609,13 +609,21 @@ class HeliosBase:
         return conversion_map.get(vardef["type"], lambda _: None)(rawvalue)
 
 
+    @staticmethod
+    def normalizeWriteValue(varname, value):
+        """Use the same value type for cached bit writes as for bus reads."""
+        if REGISTERS_AND_COILS[varname]["type"] == "bit":
+            return str(value).lower() in {"true", "1", "on"}
+        return value
+
+
     # return a raw value from int/bool for writing to the bus
     def _convertToRaw(self, varname, value, currentval):
         vardef = REGISTERS_AND_COILS[varname]
         conversion_map = {
             "temperature": lambda v: int(NTC5K_TEMPERATURES.index(int(v))),
             "fanspeed": lambda v: int({v: k for k, v in FANSPEEDS.items()}.get(int(v), 0)),
-            "bit": lambda v: currentval | (1 << vardef["bitposition"]) if str(v).lower() in {"true", "1", "on"}
+            "bit": lambda v: currentval | (1 << vardef["bitposition"]) if self.normalizeWriteValue(varname, v)
                 else currentval & ~(1 << vardef["bitposition"]),
             "dec": lambda v: int(v * 3) if varname == "defrost_hysteresis" else int(v),
             "rh_percent": lambda v: max(0x33, min(0xFF, int(round(float(v) * 2.04 + 51))))
