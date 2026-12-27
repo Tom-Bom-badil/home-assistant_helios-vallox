@@ -18,6 +18,7 @@ from homeassistant.config_entries import ConfigEntries, ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import (
+    config_validation as cv,
     device_registry,
     entity_registry,
     issue_registry,
@@ -25,7 +26,9 @@ from homeassistant.helpers import (
 )
 
 from custom_components.helios_vallox_ventilation import (
+    CONFIG_SCHEMA,
     async_migrate_entry,
+    async_setup,
     config_flow as cf,
 )
 from custom_components.helios_vallox_ventilation.api import HeliosBase
@@ -545,7 +548,8 @@ def test_translations_match_schemas():
                 )
                 assert step["data_description"].keys() == step["data"].keys()
             desc = d[flow_name]["step"]["details"]["description"]
-            assert "<br/>{model}" in desc
+            assert "  \n{model}" in desc
+            assert cv.string_with_no_html(desc) == desc
         assert d["selector"]["register_set"]["options"].keys() == {DEFAULT, ALTERNATIVE}
     assert json.loads((component / "translations/en.json").read_text()) == strings
 
@@ -561,7 +565,8 @@ async def test_core_loads_localized_selector_and_details_description(ha):
             hass, language, "selector", {DOMAIN}
         )
         description = options[f"component.{DOMAIN}.options.step.details.description"]
-        assert "<br/>{model}" in description
+        assert "  \n{model}" in description
+        assert cv.string_with_no_html(description) == description
         assert labels[f"component.{DOMAIN}.selector.register_set.options.{ALTERNATIVE}"]
 
 
@@ -623,3 +628,23 @@ async def test_prefix_conflict_on_final_page_preserves_pending_values(ha):
     result = await flows.async_configure(result["flow_id"], HOUSE)
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["result"].title == "Second"
+
+
+@pytest.mark.parametrize("legacy", [None, {}, {"device": {"ip_address": "192.0.2.1"}}])
+def test_legacy_config_schema_preserves_yaml_for_migration_notice(legacy):
+    config = {DOMAIN: legacy, "homeassistant": {}}
+    assert CONFIG_SCHEMA(config) == config
+    assert CONFIG_SCHEMA({"homeassistant": {}}) == {"homeassistant": {}}
+
+
+@pytest.mark.asyncio
+async def test_legacy_yaml_still_creates_migration_notice(ha):
+    hass, _, _ = ha
+    with patch(
+        "custom_components.helios_vallox_ventilation.persistent_notification.async_create"
+    ) as notify:
+        assert await async_setup(hass, CONFIG_SCHEMA({"homeassistant": {}}))
+        notify.assert_not_called()
+        assert await async_setup(hass, CONFIG_SCHEMA({DOMAIN: {"legacy": True}}))
+        notify.assert_called_once()
+        assert notify.call_args.kwargs["notification_id"] == f"{DOMAIN}_legacy_yaml"

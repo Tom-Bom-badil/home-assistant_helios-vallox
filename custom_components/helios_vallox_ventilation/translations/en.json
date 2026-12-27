@@ -27,7 +27,7 @@
       },
       "details": {
         "title": "3 / 4 - Device Characteristics",
-        "description": "Selected ventilation model:<br/>{model}\n\nReview or adjust the technical characteristics of the ventilation unit.",
+        "description": "Selected ventilation model:  \n{model}\n\nReview or adjust the technical characteristics of the ventilation unit.",
         "data": {
           "airflow_per_mode": "Airflow per fan speed (m³/h)",
           "power_per_mode": "Power consumption per fan speed (W)",
@@ -96,7 +96,7 @@
       },
       "details": {
         "title": "2 / 3 - Device Characteristics",
-        "description": "Selected ventilation model:<br/>{model}\n\nReview or adjust the technical characteristics of the ventilation unit.",
+        "description": "Selected ventilation model:  \n{model}\n\nReview or adjust the technical characteristics of the ventilation unit.",
         "data": {
           "airflow_per_mode": "Airflow per fan speed (m³/h)",
           "power_per_mode": "Power consumption per fan speed (W)",

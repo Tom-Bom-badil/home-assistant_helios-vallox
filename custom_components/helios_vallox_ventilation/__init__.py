@@ -2,6 +2,7 @@ import logging
 import os
 import shutil
 
+import voluptuous as vol
 from homeassistant.components import persistent_notification
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_IP_ADDRESS, CONF_PORT, Platform
@@ -23,6 +24,13 @@ except ModuleNotFoundError:
 
 
 _LOGGER = logging.getLogger("helios_vallox.__init__")
+
+# Accept old YAML without using its values, so async_setup can show the
+# existing migration notification. Actual setup is via config entries only.
+CONFIG_SCHEMA = vol.Schema(
+    {vol.Optional(DOMAIN): object},
+    extra=vol.ALLOW_EXTRA,
+)
 
 PLATFORMS = [
     Platform.SENSOR,

@@ -27,7 +27,7 @@
       },
       "details": {
         "title": "3 / 4 - Apparaatkenmerken",
-        "description": "Geselecteerd ventilatiemodel:<br/>{model}\n\nControleer of wijzig de technische kenmerken van de ventilatie-unit.",
+        "description": "Geselecteerd ventilatiemodel:  \n{model}\n\nControleer of wijzig de technische kenmerken van de ventilatie-unit.",
         "data": {
           "airflow_per_mode": "Luchtdebiet per ventilatiestand (m³/h)",
           "power_per_mode": "Stroomverbruik per ventilatiestand (W)",
@@ -96,7 +96,7 @@
       },
       "details": {
         "title": "2 / 3 - Apparaatkenmerken",
-        "description": "Geselecteerd ventilatiemodel:<br/>{model}\n\nControleer of wijzig de technische kenmerken van de ventilatie-unit.",
+        "description": "Geselecteerd ventilatiemodel:  \n{model}\n\nControleer of wijzig de technische kenmerken van de ventilatie-unit.",
         "data": {
           "airflow_per_mode": "Luchtdebiet per ventilatiestand (m³/h)",
           "power_per_mode": "Stroomverbruik per ventilatiestand (W)",

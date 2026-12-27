@@ -27,7 +27,7 @@
       },
       "details": {
         "title": "3 / 4 - Enhetsegenskaper",
-        "description": "Vald ventilationsmodell:<br/>{model}\n\nKontrollera eller ändra ventilationsaggregatets tekniska egenskaper.",
+        "description": "Vald ventilationsmodell:  \n{model}\n\nKontrollera eller ändra ventilationsaggregatets tekniska egenskaper.",
         "data": {
           "airflow_per_mode": "Luftflöde per fläkthastighet (m³/h)",
           "power_per_mode": "Effektförbrukning per fläkthastighet (W)",
@@ -96,7 +96,7 @@
       },
       "details": {
         "title": "2 / 3 - Enhetsegenskaper",
-        "description": "Vald ventilationsmodell:<br/>{model}\n\nKontrollera eller ändra ventilationsaggregatets tekniska egenskaper.",
+        "description": "Vald ventilationsmodell:  \n{model}\n\nKontrollera eller ändra ventilationsaggregatets tekniska egenskaper.",
         "data": {
           "airflow_per_mode": "Luftflöde per fläkthastighet (m³/h)",
           "power_per_mode": "Effektförbrukning per fläkthastighet (W)",

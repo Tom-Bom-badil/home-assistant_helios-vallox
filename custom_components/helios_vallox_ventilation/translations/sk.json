@@ -27,7 +27,7 @@
       },
       "details": {
         "title": "3 / 4 - Parametre zariadenia",
-        "description": "Vybraný model vetracej jednotky:<br/>{model}\n\nSkontrolujte alebo upravte technické parametre vetracej jednotky.",
+        "description": "Vybraný model vetracej jednotky:  \n{model}\n\nSkontrolujte alebo upravte technické parametre vetracej jednotky.",
         "data": {
           "airflow_per_mode": "Prietok vzduchu pre každý stupeň ventilátora (m³/h)",
           "power_per_mode": "Príkon pre každý stupeň ventilátora (W)",
@@ -96,7 +96,7 @@
       },
       "details": {
         "title": "2 / 3 - Parametre zariadenia",
-        "description": "Vybraný model vetracej jednotky:<br/>{model}\n\nSkontrolujte alebo upravte technické parametre vetracej jednotky.",
+        "description": "Vybraný model vetracej jednotky:  \n{model}\n\nSkontrolujte alebo upravte technické parametre vetracej jednotky.",
         "data": {
           "airflow_per_mode": "Prietok vzduchu pre každý stupeň ventilátora (m³/h)",
           "power_per_mode": "Príkon pre každý stupeň ventilátora (W)",

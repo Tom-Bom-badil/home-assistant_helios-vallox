@@ -27,7 +27,7 @@
       },
       "details": {
         "title": "3 / 4 - Parametry urządzenia",
-        "description": "Wybrany model centrali wentylacyjnej:<br/>{model}\n\nSprawdź lub zmień parametry techniczne centrali wentylacyjnej.",
+        "description": "Wybrany model centrali wentylacyjnej:  \n{model}\n\nSprawdź lub zmień parametry techniczne centrali wentylacyjnej.",
         "data": {
           "airflow_per_mode": "Przepływ powietrza dla każdego stopnia wentylatora (m³/h)",
           "power_per_mode": "Pobór mocy dla każdego stopnia wentylatora (W)",
@@ -96,7 +96,7 @@
       },
       "details": {
         "title": "2 / 3 - Parametry urządzenia",
-        "description": "Wybrany model centrali wentylacyjnej:<br/>{model}\n\nSprawdź lub zmień parametry techniczne centrali wentylacyjnej.",
+        "description": "Wybrany model centrali wentylacyjnej:  \n{model}\n\nSprawdź lub zmień parametry techniczne centrali wentylacyjnej.",
         "data": {
           "airflow_per_mode": "Przepływ powietrza dla każdego stopnia wentylatora (m³/h)",
           "power_per_mode": "Pobór mocy dla każdego stopnia wentylatora (W)",

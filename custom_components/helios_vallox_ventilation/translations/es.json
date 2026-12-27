@@ -27,7 +27,7 @@
       },
       "details": {
         "title": "3 / 4 - Características de la unidad",
-        "description": "Modelo de ventilación seleccionado:<br/>{model}\n\nRevisa o modifica las características técnicas de la unidad de ventilación.",
+        "description": "Modelo de ventilación seleccionado:  \n{model}\n\nRevisa o modifica las características técnicas de la unidad de ventilación.",
         "data": {
           "airflow_per_mode": "Caudal de aire por nivel de ventilación (m³/h)",
           "power_per_mode": "Consumo eléctrico por nivel de ventilación (W)",
@@ -96,7 +96,7 @@
       },
       "details": {
         "title": "2 / 3 - Características de la unidad",
-        "description": "Modelo de ventilación seleccionado:<br/>{model}\n\nRevisa o modifica las características técnicas de la unidad de ventilación.",
+        "description": "Modelo de ventilación seleccionado:  \n{model}\n\nRevisa o modifica las características técnicas de la unidad de ventilación.",
         "data": {
           "airflow_per_mode": "Caudal de aire por nivel de ventilación (m³/h)",
           "power_per_mode": "Consumo eléctrico por nivel de ventilación (W)",

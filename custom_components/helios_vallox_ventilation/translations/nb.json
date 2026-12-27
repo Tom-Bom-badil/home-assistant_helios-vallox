@@ -27,7 +27,7 @@
       },
       "details": {
         "title": "3 / 4 - Enhetsparametre",
-        "description": "Valgt ventilasjonsmodell:<br/>{model}\n\nKontroller eller juster ventilasjonsaggregatets tekniske parametre.",
+        "description": "Valgt ventilasjonsmodell:  \n{model}\n\nKontroller eller juster ventilasjonsaggregatets tekniske parametre.",
         "data": {
           "airflow_per_mode": "Luftmengde per viftetrinn (m³/h)",
           "power_per_mode": "Strømforbruk per viftetrinn (W)",
@@ -96,7 +96,7 @@
       },
       "details": {
         "title": "2 / 3 - Enhetsparametre",
-        "description": "Valgt ventilasjonsmodell:<br/>{model}\n\nKontroller eller juster ventilasjonsaggregatets tekniske parametre.",
+        "description": "Valgt ventilasjonsmodell:  \n{model}\n\nKontroller eller juster ventilasjonsaggregatets tekniske parametre.",
         "data": {
           "airflow_per_mode": "Luftmengde per viftetrinn (m³/h)",
           "power_per_mode": "Strømforbruk per viftetrinn (W)",

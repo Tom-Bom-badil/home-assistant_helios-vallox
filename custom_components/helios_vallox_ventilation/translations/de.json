@@ -27,7 +27,7 @@
       },
       "details": {
         "title": "3 / 4 - Geräteparameter",
-        "description": "Ausgewähltes Lüftungsanlagenmodell:<br/>{model}\n\nPrüfe oder passe die technischen Parameter der Lüftungsanlage an.",
+        "description": "Ausgewähltes Lüftungsanlagenmodell:  \n{model}\n\nPrüfe oder passe die technischen Parameter der Lüftungsanlage an.",
         "data": {
           "airflow_per_mode": "Luftmenge pro Lüftungsstufe (m³/h)",
           "power_per_mode": "Elektrische Leistung pro Lüftungsstufe (W)",
@@ -96,7 +96,7 @@
       },
       "details": {
         "title": "2 / 3 - Geräteparameter",
-        "description": "Ausgewähltes Lüftungsanlagenmodell:<br/>{model}\n\nPrüfe oder passe die technischen Parameter der Lüftungsanlage an.",
+        "description": "Ausgewähltes Lüftungsanlagenmodell:  \n{model}\n\nPrüfe oder passe die technischen Parameter der Lüftungsanlage an.",
         "data": {
           "airflow_per_mode": "Luftmenge pro Lüftungsstufe (m³/h)",
           "power_per_mode": "Elektrische Leistung pro Lüftungsstufe (W)",

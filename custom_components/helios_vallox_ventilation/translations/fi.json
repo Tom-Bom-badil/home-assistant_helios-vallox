@@ -27,7 +27,7 @@
       },
       "details": {
         "title": "3 / 4 - Laitteen ominaisuudet",
-        "description": "Valittu ilmanvaihtokoneen malli:<br/>{model}\n\nTarkista tai muuta ilmanvaihtokoneen teknisiä ominaisuuksia.",
+        "description": "Valittu ilmanvaihtokoneen malli:  \n{model}\n\nTarkista tai muuta ilmanvaihtokoneen teknisiä ominaisuuksia.",
         "data": {
           "airflow_per_mode": "Ilmavirta puhallintasoa kohti (m³/h)",
           "power_per_mode": "Sähköteho puhallintasoa kohti (W)",
@@ -96,7 +96,7 @@
       },
       "details": {
         "title": "2 / 3 - Laitteen ominaisuudet",
-        "description": "Valittu ilmanvaihtokoneen malli:<br/>{model}\n\nTarkista tai muuta ilmanvaihtokoneen teknisiä ominaisuuksia.",
+        "description": "Valittu ilmanvaihtokoneen malli:  \n{model}\n\nTarkista tai muuta ilmanvaihtokoneen teknisiä ominaisuuksia.",
         "data": {
           "airflow_per_mode": "Ilmavirta puhallintasoa kohti (m³/h)",
           "power_per_mode": "Sähköteho puhallintasoa kohti (W)",

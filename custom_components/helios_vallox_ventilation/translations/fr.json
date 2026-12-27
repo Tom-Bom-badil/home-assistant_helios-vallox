@@ -27,7 +27,7 @@
       },
       "details": {
         "title": "3 / 4 - Caractéristiques de l’appareil",
-        "description": "Modèle de ventilation sélectionné :<br/>{model}\n\nVérifiez ou modifiez les caractéristiques techniques de l’unité de ventilation.",
+        "description": "Modèle de ventilation sélectionné :  \n{model}\n\nVérifiez ou modifiez les caractéristiques techniques de l’unité de ventilation.",
         "data": {
           "airflow_per_mode": "Débit d’air par vitesse de ventilation (m³/h)",
           "power_per_mode": "Consommation électrique par vitesse de ventilation (W)",
@@ -96,7 +96,7 @@
       },
       "details": {
         "title": "2 / 3 - Caractéristiques de l’appareil",
-        "description": "Modèle de ventilation sélectionné :<br/>{model}\n\nVérifiez ou modifiez les caractéristiques techniques de l’unité de ventilation.",
+        "description": "Modèle de ventilation sélectionné :  \n{model}\n\nVérifiez ou modifiez les caractéristiques techniques de l’unité de ventilation.",
         "data": {
           "airflow_per_mode": "Débit d’air par vitesse de ventilation (m³/h)",
           "power_per_mode": "Consommation électrique par vitesse de ventilation (W)",

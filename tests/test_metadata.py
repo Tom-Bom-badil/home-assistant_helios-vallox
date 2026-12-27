@@ -96,7 +96,9 @@ def test_flow_translation_parity():
             for step, fields in steps.items():
                 assert set(locale[flow]["step"][step]["data"]) == fields
                 assert set(locale[flow]["step"][step]["data_description"]) == fields
-            assert "<br/>{model}" in locale[flow]["step"]["details"]["description"]
+            description = locale[flow]["step"]["details"]["description"]
+            assert "  \n{model}" in description
+            assert "<br" not in description.lower()
         assert set(locale["selector"]["register_set"]["options"]) == {
             "default",
             "alternative_temperature_registers",
