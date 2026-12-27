@@ -64,8 +64,8 @@ Core releases.
   setpoint writes, fan percentages and Softboost start/stop/restore, including
   fireplace mode and expiration while HA was offline.
 
-A known pre-existing DIN airflow floating-point rounding edge is documented
-as an expected failure. The scripts do not change the calculation.
+The DIN airflow tests cover exact integer boundaries and fractional results,
+including the 100 m² case, and verify that all four results are integers.
 
 Live tests with actual KWLs (including all serial transport types), the HA
 frontend, dashboard and real connection failure recovery remain necessary.

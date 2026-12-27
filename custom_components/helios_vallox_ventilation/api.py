@@ -18,6 +18,7 @@ import logging
 import random
 import threading
 import time
+from decimal import Decimal
 
 import serialx
 
@@ -385,13 +386,14 @@ class HeliosBase:
 
         # DIN airflow calculations and effective values (require config data)
         if self._config_data:
-            area = float(self._config_data.get('house_area', 0))
-            isolation = float(self._config_data.get('isolation_factor', 0.3))
-            base_airflow = -0.001 * (area ** 2) + 1.15 * area + 20
+            # Keep decimal coefficients exact until the final integer truncation.
+            area = Decimal(str(self._config_data.get('house_area', 0)))
+            isolation = Decimal(str(self._config_data.get('isolation_factor', 0.3)))
+            base_airflow = Decimal('-0.001') * (area ** 2) + Decimal('1.15') * area + 20
             all_values['din_airflow_moisture'] = int(isolation * base_airflow)
-            all_values['din_airflow_reduced'] = int(0.7 * base_airflow)
-            all_values['din_airflow_normal'] = int(1.0 * base_airflow)
-            all_values['din_airflow_boost'] = int(1.15 * base_airflow)
+            all_values['din_airflow_reduced'] = int(Decimal('0.7') * base_airflow)
+            all_values['din_airflow_normal'] = int(base_airflow)
+            all_values['din_airflow_boost'] = int(Decimal('1.15') * base_airflow)
 
 
             # Effective airflow and electrical power (estimates)

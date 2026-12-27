@@ -347,13 +347,24 @@ def test_transport_write_zero_raises_transport_error(api_module, api):
         api._sendTelegram(0x2E, 0x11, 0, 0x29)
 
 
-def test_din_airflow_exact_integer_boundary(api_module):
+@pytest.mark.parametrize(
+    ("area", "isolation", "expected"),
+    [
+        (100, 0.3, (37, 87, 125, 143)),
+        (100, 0.4, (50, 87, 125, 143)),
+        (100.5, 0.3, (37, 87, 125, 144)),
+        (143, 0.3, (49, 114, 164, 188)),
+        ("200", "0.4", (84, 147, 210, 241)),
+    ],
+)
+def test_din_airflow_exact_integer_boundary(api_module, area, isolation, expected):
     unit = api_module.HeliosBase(
-        config_data={"house_area": 100, "isolation_factor": 0.3}
+        config_data={"house_area": area, "isolation_factor": isolation}
     )
-    actual = unit._addCalculationsToReadings({})["din_airflow_normal"]
-    if actual == 124:
-        pytest.xfail(
-            "Existing floating-point truncation at exactly 100 m²: 124.999... instead of 125"
-        )
-    assert actual == 125
+    readings = unit._addCalculationsToReadings({})
+    values = tuple(
+        readings[f"din_airflow_{key}"]
+        for key in ("moisture", "reduced", "normal", "boost")
+    )
+    assert values == expected
+    assert all(type(value) is int for value in values)
