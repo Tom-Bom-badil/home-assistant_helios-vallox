@@ -1,14 +1,15 @@
 import logging
+
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
-from .constants import DOMAIN, SWITCH_ENTITIES, SOFTBOOST_SWITCH_ENTITIES
-from .device_info import build_device_info, build_entity_id
 
+from .constants import DOMAIN, SOFTBOOST_SWITCH_ENTITIES, SWITCH_ENTITIES
+from .device_info import build_device_info, build_entity_id
 
 _LOGGER = logging.getLogger("helios_vallox.switch")
 
@@ -20,8 +21,7 @@ async def async_setup_entry(
 ) -> None:
     coordinator = hass.data[DOMAIN][entry.entry_id]
     entities = [
-        HeliosSwitch(coordinator, entry, switch_def)
-        for switch_def in SWITCH_ENTITIES
+        HeliosSwitch(coordinator, entry, switch_def) for switch_def in SWITCH_ENTITIES
     ]
     # Per-device Softboost switches.
     # These do not write directly to the ventilation unit.
@@ -33,7 +33,6 @@ async def async_setup_entry(
 
 
 class HeliosSwitch(CoordinatorEntity, SwitchEntity):
-
     _attr_has_entity_name = True
 
     def __init__(self, coordinator, entry, switch_def):
@@ -44,7 +43,9 @@ class HeliosSwitch(CoordinatorEntity, SwitchEntity):
         self._attr_unique_id = f"{entry.entry_id}_{switch_def['key']}"
         self.entity_id = build_entity_id("switch", entry, switch_def["key"])
         self._attr_icon = switch_def.get("icon")
-        self._attr_entity_registry_enabled_default = switch_def.get("enabled_default", True)
+        self._attr_entity_registry_enabled_default = switch_def.get(
+            "enabled_default", True
+        )
         entity_category = switch_def.get("entity_category")
         if entity_category:
             self._attr_entity_category = EntityCategory(entity_category)
@@ -96,7 +97,9 @@ class HeliosSoftBoostSwitch(CoordinatorEntity, SwitchEntity):
         """Register for Softboost state updates."""
         await super().async_added_to_hass()
         self.async_on_remove(
-            self._coordinator.softboost.async_add_listener(self.schedule_update_ha_state)
+            self._coordinator.softboost.async_add_listener(
+                self.schedule_update_ha_state
+            )
         )
 
     @property

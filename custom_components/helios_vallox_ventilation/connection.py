@@ -49,11 +49,7 @@ def normalize_connection(value: str) -> str:
 
 def _format_host_port(host: str, port: int) -> str:
     """Return host:port with brackets around an IPv6 literal."""
-    formatted_host = (
-        f"[{host}]"
-        if ":" in host and not host.startswith("[")
-        else host
-    )
+    formatted_host = f"[{host}]" if ":" in host and not host.startswith("[") else host
     return f"{formatted_host}:{port}"
 
 

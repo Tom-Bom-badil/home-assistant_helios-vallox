@@ -1,7 +1,6 @@
 import logging
 
 import voluptuous as vol
-
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.selector import (
@@ -40,7 +39,6 @@ from .constants import (
     REGISTER_SET_DEFAULT,
 )
 from .overrides import REGISTER_OVERRIDES
-
 
 _LOGGER = logging.getLogger("helios_vallox.config_flow")
 
@@ -115,30 +113,18 @@ def _is_entity_prefix_in_use(
 
 def _parse_csv_values(value: str) -> list[int]:
     """Parse comma-separated integer values."""
-    parts = [
-        v.strip()
-        for v in str(value or "").split(",")
-        if v.strip()
-    ]
+    parts = [v.strip() for v in str(value or "").split(",") if v.strip()]
     return [int(v) for v in parts]
 
 
 def _normalize_csv_without_off(value: str) -> str:
     """Normalize user input for fan speeds 1-8."""
-    return ",".join(
-        v.strip()
-        for v in str(value or "").split(",")
-        if v.strip()
-    )
+    return ",".join(v.strip() for v in str(value or "").split(",") if v.strip())
 
 
 def _csv_without_off(value: str | None) -> str:
     """Show fan speeds 1-8 in the UI, without internal speed 0."""
-    parts = [
-        v.strip()
-        for v in str(value or "").split(",")
-        if v.strip()
-    ]
+    parts = [v.strip() for v in str(value or "").split(",") if v.strip()]
 
     if len(parts) == 9 and parts[0] == "0":
         parts = parts[1:]
@@ -156,11 +142,7 @@ def _validate_mode_csv(
         errors[field] = "invalid_csv_count"
         return
 
-    parts = [
-        v.strip()
-        for v in str(value or "").split(",")
-        if v.strip()
-    ]
+    parts = [v.strip() for v in str(value or "").split(",") if v.strip()]
 
     if len(parts) != 8:
         errors[field] = "invalid_csv_count"
@@ -187,67 +169,81 @@ def _general_schema(values, *, include_entity_prefix=False) -> vol.Schema:
 
     schema = {}
     if include_entity_prefix:
-        schema[vol.Required(
-            CONF_ENTITY_PREFIX,
-            default=values.get(CONF_ENTITY_PREFIX, DEFAULT_ENTITY_PREFIX),
-        )] = str
+        schema[
+            vol.Required(
+                CONF_ENTITY_PREFIX,
+                default=values.get(CONF_ENTITY_PREFIX, DEFAULT_ENTITY_PREFIX),
+            )
+        ] = str
 
-    schema.update({
-        vol.Required(
-            CONF_DEVICE_MODEL,
-            default=model,
-        ): SelectSelector(
-            SelectSelectorConfig(
-                options=model_options,
-                mode=SelectSelectorMode.DROPDOWN,
-            )
-        ),
-        vol.Required(
-            CONF_REGISTER_SET,
-            default=values.get(CONF_REGISTER_SET, REGISTER_SET_DEFAULT),
-        ): SelectSelector(
-            SelectSelectorConfig(
-                options=list(REGISTER_OVERRIDES),
-                translation_key=CONF_REGISTER_SET,
-                mode=SelectSelectorMode.DROPDOWN,
-            )
-        ),
-        vol.Required(
-            CONF_HOUSE_AREA,
-            default=values.get(CONF_HOUSE_AREA, 0),
-        ): vol.Coerce(float),
-        vol.Required(
-            CONF_HOUSE_VOLUME,
-            default=values.get(CONF_HOUSE_VOLUME, 0),
-        ): vol.Coerce(float),
-        vol.Required(
-            CONF_ISOLATION_FACTOR,
-            default=values.get(CONF_ISOLATION_FACTOR, 0.3),
-        ): vol.Coerce(float),
-    })
+    schema.update(
+        {
+            vol.Required(
+                CONF_DEVICE_MODEL,
+                default=model,
+            ): SelectSelector(
+                SelectSelectorConfig(
+                    options=model_options,
+                    mode=SelectSelectorMode.DROPDOWN,
+                )
+            ),
+            vol.Required(
+                CONF_REGISTER_SET,
+                default=values.get(CONF_REGISTER_SET, REGISTER_SET_DEFAULT),
+            ): SelectSelector(
+                SelectSelectorConfig(
+                    options=list(REGISTER_OVERRIDES),
+                    translation_key=CONF_REGISTER_SET,
+                    mode=SelectSelectorMode.DROPDOWN,
+                )
+            ),
+        }
+    )
     return vol.Schema(schema)
+
+
+def _house_schema(values) -> vol.Schema:
+    """House parameters shared by initial setup and the options flow."""
+    return vol.Schema(
+        {
+            vol.Required(
+                CONF_HOUSE_AREA,
+                default=values.get(CONF_HOUSE_AREA, 0),
+            ): vol.Coerce(float),
+            vol.Required(
+                CONF_HOUSE_VOLUME,
+                default=values.get(CONF_HOUSE_VOLUME, 0),
+            ): vol.Coerce(float),
+            vol.Required(
+                CONF_ISOLATION_FACTOR,
+                default=values.get(CONF_ISOLATION_FACTOR, 0.3),
+            ): vol.Coerce(float),
+        }
+    )
 
 
 def _details_schema(values) -> vol.Schema:
     """Editable technical characteristics, shown without internal speed 0."""
-    return vol.Schema({
-        vol.Required(
-            CONF_AIRFLOW_PER_MODE,
-            default=_csv_without_off(values.get(CONF_AIRFLOW_PER_MODE, "")),
-        ): str,
-        vol.Required(
-            CONF_POWER_PER_MODE,
-            default=_csv_without_off(values.get(CONF_POWER_PER_MODE, "")),
-        ): str,
-        vol.Required(
-            CONF_AC_MOTORS,
-            default=values.get(CONF_AC_MOTORS, False),
-        ): bool,
-        vol.Required(
-            CONF_HEATING_POWER,
-            default=values.get(CONF_HEATING_POWER, 0),
-        ): vol.Coerce(int),
-    })
+    return vol.Schema(
+        {
+            vol.Required(
+                CONF_AIRFLOW_PER_MODE,
+                default=_csv_without_off(values.get(CONF_AIRFLOW_PER_MODE, "")),
+            ): str,
+            vol.Required(
+                CONF_POWER_PER_MODE,
+                default=_csv_without_off(values.get(CONF_POWER_PER_MODE, "")),
+            ): str,
+            vol.Required(
+                CONF_AC_MOTORS,
+                default=values.get(CONF_AC_MOTORS, False),
+            ): bool,
+            vol.Required(
+                CONF_HEATING_POWER,
+                default=values.get(CONF_HEATING_POWER, 0),
+            ): vol.Coerce(int),
+        }
+    )
 
 
 def _validated_details(user_input, errors):
@@ -333,7 +329,7 @@ class HeliosValloxConfigFlow(
         )
 
     async def async_step_model(self, user_input=None):
-        """Step 2: Device name, model, register profile and house parameters."""
+        """Step 2: Device name, model and register profile."""
         if CONF_CONNECTION not in self._data:
             return await self.async_step_user()
 
@@ -349,6 +345,16 @@ class HeliosValloxConfigFlow(
             ):
                 errors["base"] = "entity_prefix_in_use"
             else:
+                if self._data.get(CONF_DEVICE_MODEL) != user_input[CONF_DEVICE_MODEL]:
+                    for key in (
+                        CONF_AIRFLOW_PER_MODE,
+                        CONF_POWER_PER_MODE,
+                        CONF_AC_MOTORS,
+                        CONF_HEATING_POWER,
+                        CONF_MAX_AIRFLOW,
+                        CONF_MAX_POWER,
+                    ):
+                        self._data.pop(key, None)
                 self._data.update(user_input)
                 self._data[CONF_ENTITY_PREFIX] = entity_prefix
                 return await self.async_step_details()
@@ -373,24 +379,39 @@ class HeliosValloxConfigFlow(
         if user_input is not None:
             details = _validated_details(user_input, errors)
             if details is not None:
-                # The wizard can stay open while a second instance is set up.
-                entries = self.hass.config_entries.async_entries(DOMAIN)
-                if connection_in_use(entries, self._data[CONF_CONNECTION]):
-                    return self.async_abort(reason="already_configured")
-                if _is_entity_prefix_in_use(entries, self._data[CONF_ENTITY_PREFIX]):
-                    return await self.async_step_model(self._data)
-
                 self._data.update(details)
-                return self.async_create_entry(
-                    title=self._data[CONF_ENTITY_PREFIX],
-                    data=self._data,
-                )
+                return await self.async_step_house()
 
         return self.async_show_form(
             step_id="details",
-            data_schema=_details_schema({**preset, **(user_input or {})}),
+            data_schema=_details_schema({**preset, **self._data, **(user_input or {})}),
             description_placeholders={"model": model},
             errors=errors,
+            last_step=False,
+        )
+
+    async def async_step_house(self, user_input=None):
+        """Step 4: House parameters used for ventilation calculations."""
+        if CONF_MAX_AIRFLOW not in self._data:
+            return await self.async_step_details()
+
+        if user_input is not None:
+            self._data.update(user_input)
+            # The wizard can stay open while a second instance is set up.
+            entries = self.hass.config_entries.async_entries(DOMAIN)
+            if connection_in_use(entries, self._data[CONF_CONNECTION]):
+                return self.async_abort(reason="already_configured")
+            if _is_entity_prefix_in_use(entries, self._data[CONF_ENTITY_PREFIX]):
+                return await self.async_step_model(self._data)
+
+            return self.async_create_entry(
+                title=self._data[CONF_ENTITY_PREFIX],
+                data=self._data,
+            )
+
+        return self.async_show_form(
+            step_id="house",
+            data_schema=_house_schema(self._data),
             last_step=True,
         )
 
@@ -447,7 +468,9 @@ class HeliosValloxConfigFlow(
             step_id="reconfigure",
             data_schema=self.add_suggested_values_to_schema(
                 _connection_schema(),
-                user_input if user_input is not None else {
+                user_input
+                if user_input is not None
+                else {
                     CONF_CONNECTION: current_connection or "",
                 },
             ),
@@ -461,9 +484,10 @@ class HeliosValloxOptionsFlowHandler(config_entries.OptionsFlowWithReload):
 
     def __init__(self) -> None:
         self._pending_general = None
+        self._pending_details = None
 
     async def async_step_init(self, user_input=None):
-        """Step 1: General device, register and house settings."""
+        """Step 1: General device and register settings."""
         if user_input is not None:
             self._pending_general = dict(user_input)
             return await self.async_step_details()
@@ -497,17 +521,34 @@ class HeliosValloxOptionsFlowHandler(config_entries.OptionsFlowWithReload):
         if user_input is not None:
             details = _validated_details(user_input, errors)
             if details is not None:
-                options = {
-                    **self.config_entry.options,
-                    **self._pending_general,
-                    **details,
-                }
-                return self.async_create_entry(title="", data=options)
+                self._pending_details = details
+                return await self.async_step_house()
 
         return self.async_show_form(
             step_id="details",
             data_schema=_details_schema({**values, **(user_input or {})}),
             description_placeholders={"model": model},
             errors=errors,
+            last_step=False,
+        )
+
+    async def async_step_house(self, user_input=None):
+        """Step 3: Edit house parameters independently of the selected model."""
+        if self._pending_details is None:
+            return await self.async_step_details()
+
+        if user_input is not None:
+            options = {
+                **self.config_entry.options,
+                **self._pending_general,
+                **self._pending_details,
+                **user_input,
+            }
+            return self.async_create_entry(title="", data=options)
+
+        current = {**self.config_entry.data, **self.config_entry.options}
+        return self.async_show_form(
+            step_id="house",
+            data_schema=_house_schema(current),
             last_step=True,
         )

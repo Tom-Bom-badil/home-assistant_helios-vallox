@@ -12,7 +12,6 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from .constants import DOMAIN, SOFTBOOST_BUTTON_ENTITIES
 from .device_info import build_device_info, build_entity_id
 
-
 _LOGGER = logging.getLogger("helios_vallox.button")
 
 
@@ -88,7 +87,9 @@ class HeliosSoftBoostButton(CoordinatorEntity, ButtonEntity):
         """Register for Softboost state updates."""
         await super().async_added_to_hass()
         self.async_on_remove(
-            self._coordinator.softboost.async_add_listener(self.schedule_update_ha_state)
+            self._coordinator.softboost.async_add_listener(
+                self.schedule_update_ha_state
+            )
         )
 
     @property

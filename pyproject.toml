@@ -1,0 +1,28 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py312"
+# Keep the historical standalone DIGIT API byte-for-byte unchanged.
+# It is checked separately for syntax and undefined names.
+force-exclude = true
+extend-exclude = [
+    "custom_components/helios_vallox_ventilation/api.py",
+    ".deprecated",
+    "wiki",
+    ".venv-test",
+    ".venv-test-core",
+    "**/_local_dev_overrides",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# The constants package deliberately re-exports the shared definitions.
+"custom_components/helios_vallox_ventilation/constants/__init__.py" = ["F401"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true

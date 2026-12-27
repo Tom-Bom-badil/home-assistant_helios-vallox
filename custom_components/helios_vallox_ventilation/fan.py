@@ -13,7 +13,6 @@ from homeassistant.util import slugify
 from .constants import DOMAIN
 from .device_info import build_device_info, get_entity_prefix
 
-
 _LOGGER = logging.getLogger("helios_vallox.fan")
 FAN_SPEED_COUNT = 8
 
@@ -40,7 +39,6 @@ class HeliosValloxFan(CoordinatorEntity, FanEntity):
     _attr_speed_count = FAN_SPEED_COUNT
     _attr_preset_modes = None
 
-
     def __init__(self, coordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator.coordinator)
         self._coordinator = coordinator
@@ -55,13 +53,10 @@ class HeliosValloxFan(CoordinatorEntity, FanEntity):
         # self._attr_name = get_entity_prefix(entry)
         self._attr_icon = "mdi:fan"
 
-
-
     @property
     def device_info(self) -> DeviceInfo:
         """Return device information."""
         return build_device_info(self._entry)
-
 
     @property
     def is_on(self) -> bool | None:
@@ -72,7 +67,6 @@ class HeliosValloxFan(CoordinatorEntity, FanEntity):
         if powerstate is None:
             return None
         return bool(powerstate)
-
 
     @property
     def percentage(self) -> int | None:
@@ -87,6 +81,7 @@ class HeliosValloxFan(CoordinatorEntity, FanEntity):
             return None
         fanspeed = max(1, min(FAN_SPEED_COUNT, fanspeed))
         return round(fanspeed * 100 / FAN_SPEED_COUNT)
+
     async def async_turn_on(
         self,
         percentage: int | None = None,
@@ -105,7 +100,6 @@ class HeliosValloxFan(CoordinatorEntity, FanEntity):
         )
         self.async_write_ha_state()
 
-
     async def async_turn_off(self, **kwargs: Any) -> None:
         """Turn off the ventilation unit."""
         await self.hass.async_add_executor_job(
@@ -114,7 +108,6 @@ class HeliosValloxFan(CoordinatorEntity, FanEntity):
             0,
         )
         self.async_write_ha_state()
-
 
     async def async_set_percentage(self, percentage: int) -> None:
         """Set the fan speed percentage."""
@@ -138,7 +131,6 @@ class HeliosValloxFan(CoordinatorEntity, FanEntity):
             FAN_SPEED_COUNT,
         )
         self.async_write_ha_state()
-
 
     @staticmethod
     def _percentage_to_fanspeed(percentage: int) -> int:

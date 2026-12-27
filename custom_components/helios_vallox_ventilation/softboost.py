@@ -1,4 +1,4 @@
-""" Softboost controller / state machine for Helios/Vallox ventilation. """
+"""Softboost controller / state machine for Helios/Vallox ventilation."""
 
 from __future__ import annotations
 
@@ -15,13 +15,12 @@ from homeassistant.helpers.storage import Store
 from .api import log_debug_or_developer_info
 from .constants import (
     DOMAIN,
-    SOFTBOOST_STORAGE_VERSION,
-    SOFTBOOST_STORAGE_KEY_SUFFIX,
-    SOFTBOOST_DEFAULT_LEVEL,
     SOFTBOOST_DEFAULT_DURATION,
+    SOFTBOOST_DEFAULT_LEVEL,
     SOFTBOOST_FIREPLACE_RESTORE_DELAY,
+    SOFTBOOST_STORAGE_KEY_SUFFIX,
+    SOFTBOOST_STORAGE_VERSION,
 )
-
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -38,7 +37,6 @@ class SoftBoostState:
     end_at_ts: float | None = None
     fireplace_mode: bool = False
     fireplace_restore_at_ts: float | None = None
-
 
     @classmethod
     def from_dict(cls, data: dict[str, Any] | None) -> SoftBoostState:
@@ -64,7 +62,6 @@ class SoftBoostState:
             ),
         )
 
-
     def as_dict(self) -> dict[str, Any]:
         """Return JSON-serializable state data."""
         return asdict(self)
@@ -72,6 +69,7 @@ class SoftBoostState:
 
 class SoftBoostController:
     """Controller for the YAML-free Soft Remote Control boost logic."""
+
     def __init__(self, hass: HomeAssistant, entry_id: str, coordinator) -> None:
         """Initialize controller for one config entry / ventilation device."""
         self.hass = hass
@@ -88,36 +86,30 @@ class SoftBoostController:
         self._unsub_fireplace_callback: Callable[[], None] | None = None
         self._unsub_tick_callback: Callable[[], None] | None = None
 
-
     @property
     def state(self) -> SoftBoostState:
         """Return current in-memory softboost state."""
         return self._state
-
 
     @property
     def is_active(self) -> bool:
         """Return True if softboost is currently active."""
         return self._state.active
 
-
     @property
     def remaining_seconds(self) -> int:
         """Return remaining softboost time in seconds."""
         return self._remaining_seconds()
-
 
     @property
     def remaining_text(self) -> str:
         """Return remaining softboost time as mm:ss text for the dashboard."""
         return format_remaining(self.remaining_seconds)
 
-
     async def async_load(self) -> None:
         """Load persisted state from Home Assistant storage."""
         raw_state = await self._store.async_load()
         self._state = SoftBoostState.from_dict(raw_state)
-
 
     async def async_restore_after_startup(self) -> None:
         """Restore or clean up persisted Softboost state after HA startup."""
@@ -146,26 +138,24 @@ class SoftBoostController:
         self._schedule_callbacks()
         self._notify_listeners()
 
-
     async def async_save(self) -> None:
         """Persist current runtime state."""
         await self._store.async_save(self._state.as_dict())
-
 
     async def async_clear(self) -> None:
         """Clear persisted and in-memory softboost state."""
         self._state = SoftBoostState()
         await self._store.async_remove()
 
-
     def async_add_listener(self, listener: Callable[[], None]) -> Callable[[], None]:
         """Register a listener for visible Softboost state updates."""
         self._listeners.append(listener)
+
         def remove_listener() -> None:
             if listener in self._listeners:
                 self._listeners.remove(listener)
-        return remove_listener
 
+        return remove_listener
 
     async def async_start(self) -> bool:
         """Start Softboost and write the selected level to the ventilation unit."""
@@ -176,7 +166,11 @@ class SoftBoostController:
             _LOGGER.warning("Cannot start Softboost: current fanspeed is unknown")
             return False
         level = self._clamp(self._state.level, 1, 8)
-        duration_seconds = self._clamp(self._state.duration_seconds, 15 * 60, 90 * 60,)
+        duration_seconds = self._clamp(
+            self._state.duration_seconds,
+            15 * 60,
+            90 * 60,
+        )
         fireplace_mode = bool(self._state.fireplace_mode)
         # Fireplace mode: temporarily switch off output fan before changing level.
         if fireplace_mode:
@@ -218,7 +212,6 @@ class SoftBoostController:
         self._schedule_callbacks()
         self._notify_listeners()
         return True
-
 
     async def async_stop(self, *, restore_fanspeed: bool = True) -> None:
         """Stop Softboost and optionally restore the previous fanspeed."""
@@ -275,12 +268,10 @@ class SoftBoostController:
         await self.async_save()
         self._notify_listeners()
 
-
     def async_unload(self) -> None:
         """Cancel scheduled callbacks without changing ventilation state."""
         self._cancel_callbacks()
         self._listeners.clear()
-
 
     def prepare_start_state(
         self,
@@ -302,13 +293,10 @@ class SoftBoostController:
             end_at_ts=end_at_ts,
             fireplace_mode=fireplace_mode,
             fireplace_restore_at_ts=(
-                now_ts + SOFTBOOST_FIREPLACE_RESTORE_DELAY
-                if fireplace_mode
-                else None
+                now_ts + SOFTBOOST_FIREPLACE_RESTORE_DELAY if fireplace_mode else None
             ),
         )
         return self._state
-
 
     def mark_stopped(self) -> None:
         """Mark softboost as stopped while preserving level and duration."""
@@ -321,11 +309,9 @@ class SoftBoostController:
             fireplace_mode=False,
         )
 
-
     def has_expired(self) -> bool:
         """Return True if persisted softboost end time is in the past."""
         return bool(self._state.end_at_ts and self._state.end_at_ts <= _now_ts())
-
 
     def _remaining_seconds(self) -> int:
         """Calculate remaining time from numeric backend timestamp."""
@@ -333,12 +319,10 @@ class SoftBoostController:
             return 0
         return max(0, int(round(self._state.end_at_ts - _now_ts())))
 
-
     def _current_fanspeed(self) -> int | None:
         """Return the latest known fanspeed from coordinator data."""
         data = self._coordinator.coordinator.data or {}
         return _as_optional_int(data.get("fanspeed"))
-
 
     def _was_overridden(self) -> bool:
         """Return True if the real fan speed was changed outside Softboost."""
@@ -348,7 +332,6 @@ class SoftBoostController:
             and current_fanspeed is not None
             and current_fanspeed != self._state.level
         )
-
 
     async def _async_write_value(
         self,
@@ -365,7 +348,6 @@ class SoftBoostController:
             min_value,
             max_value,
         )
-
 
     def _schedule_callbacks(self) -> None:
         """Schedule end, fireplace restore and countdown updates."""
@@ -388,12 +370,10 @@ class SoftBoostController:
             )
         self._schedule_tick()
 
-
     @callback
     def _handle_end(self, _now=None) -> None:
         """Stop Softboost when the planned end time is reached."""
         self.hass.async_create_task(self._async_handle_end())
-
 
     async def _async_handle_end(self) -> None:
         """Stop Softboost with explicit error logging."""
@@ -402,20 +382,19 @@ class SoftBoostController:
         except Exception:
             _LOGGER.exception("Error stopping Softboost at planned end time")
 
-
     @callback
     def _handle_fireplace_restore(self, _now=None) -> None:
         """Restore output fan when fireplace delay has passed."""
         self.hass.async_create_task(self._async_handle_fireplace_restore())
-
 
     async def _async_handle_fireplace_restore(self) -> None:
         """Restore output fan with explicit error logging."""
         try:
             await self._async_restore_output_fan()
         except Exception:
-            _LOGGER.exception("Error restoring output fan after Softboost fireplace delay")
-
+            _LOGGER.exception(
+                "Error restoring output fan after Softboost fireplace delay"
+            )
 
     def _schedule_tick(self) -> None:
         """Schedule next visible countdown update."""
@@ -429,7 +408,6 @@ class SoftBoostController:
             1,
             self._handle_tick,
         )
-
 
     @callback
     def _handle_tick(self, _now=None) -> None:
@@ -451,7 +429,6 @@ class SoftBoostController:
         self._notify_listeners()
         self._schedule_tick()
 
-
     @callback
     def _notify_listeners(self) -> None:
         """Notify Softboost entities to update their HA state."""
@@ -460,7 +437,6 @@ class SoftBoostController:
                 listener()
             except Exception:
                 _LOGGER.exception("Error notifying Softboost listener")
-
 
     async def _async_restore_output_fan(self) -> None:
         """Restore output fan to normal state."""
@@ -487,13 +463,14 @@ class SoftBoostController:
         )
 
         if not await self._async_write_value("output_fan_off", 0, 0, 1):
-            _LOGGER.warning("Failed to restore output fan after Softboost fireplace delay")
+            _LOGGER.warning(
+                "Failed to restore output fan after Softboost fireplace delay"
+            )
             return
 
         self._state.fireplace_restore_at_ts = None
         await self.async_save()
         self._notify_listeners()
-
 
     def _cancel_callbacks(self) -> None:
         """Cancel all scheduled Softboost callbacks."""
@@ -507,7 +484,6 @@ class SoftBoostController:
         self._unsub_end_callback = None
         self._unsub_fireplace_callback = None
         self._unsub_tick_callback = None
-
 
     @staticmethod
     def _clamp(value: int, min_value: int, max_value: int) -> int:

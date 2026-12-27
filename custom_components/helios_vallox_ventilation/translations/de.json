@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "1 / 3 - Verbindung",
+        "title": "1 / 4 - Verbindung",
         "description": "Wählen Sie eine Home Assistant bereits bekannte serielle Schnittstelle aus.\n\n**ODER**\n\nGeben Sie die Verbindungsdaten manuell in einem der folgenden Formate ein:\n\n- **socket://ip_adresse:port**\nTransparente serielle Verbindung über TCP, z. B. ein Seriell-Ethernet-Adapter im transparenten Modus.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nPhysische oder virtuelle lokale serielle Schnittstelle, z. B. ein USB-Seriell-Adapter oder `socat`-Gerät. Dies wird normalerweise automatisch ausgefüllt, wenn eine bekannte Schnittstelle ausgewählt wird.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nSerielle Verbindung über einen ESPHome Serial Proxy unter Verwendung eines UART-Ports auf einem entfernten ESP. Dies wird normalerweise automatisch ausgefüllt, wenn eine bekannte Schnittstelle ausgewählt wird.\n\nDas Vallox/Helios DIGIT-Protokoll verwendet immer 9600 Baud, 8N1.",
         "data": {
           "connection": "Serielle Schnittstelle oder Verbindung zur Lüftungsanlage"
@@ -12,27 +12,21 @@
         }
       },
       "model": {
-        "title": "2 / 3 - Allgemeine Einstellungen",
-        "description": "Wählen Sie einen eindeutigen Gerätenamen / Entity Prefix und Ihr Lüftungsmodell (oder 'Custom' für manuelle Eingabe).\n\nGeben Sie die Parameter Ihres Gebäudes zur Berechnung des Lüftungsbedarfs ein. Kann später erneut geändert werden.",
+        "title": "2 / 4 - Allgemeine Einstellungen",
+        "description": "Wählen Sie einen eindeutigen Gerätenamen / Entity Prefix und Ihr Lüftungsmodell (oder 'Custom' für manuelle Eingabe).",
         "data": {
           "entity_prefix": "Eindeutiger Name (z.B. 'KWL')",
           "device_model": "Lüftungsanlagenmodell",
-          "register_set": "Registersatz",
-          "house_area": "Wohnfläche des Hauses (m²)",
-          "house_volume": "Gebäudevolumen (m³)",
-          "isolation_factor": "Dämmfaktor des Hauses"
+          "register_set": "Registersatz"
         },
         "data_description": {
           "entity_prefix": "Darf bei mehreren Geräten nur einmal existieren - dann z.B. 'KWL Keller', 'KWL oben' usw.",
           "device_model": "Die Auswahl eines Modells belegt die Geräteparameter im nächsten Schritt vor.",
-          "register_set": "Wähle den Registersatz deiner Lüftungsanlage. Verwende alternative Temperaturregister nur, wenn die vier Lufttemperaturfühler andere Registeradressen verwenden.",
-          "house_area": "Die gesamte beheizte Wohnfläche in Quadratmetern.",
-          "house_volume": "Das gesamte Luftvolumen des Gebäudes in Kubikmetern, z. B. Fläche × Raumhöhe.",
-          "isolation_factor": "Dämmqualität: 0,3 = gut gedämmt, 0,4 = Standard, 0,5 = schlecht gedämmt."
+          "register_set": "Wähle den Registersatz deiner Lüftungsanlage. Verwende alternative Temperaturregister nur, wenn die vier Lufttemperaturfühler andere Registeradressen verwenden."
         }
       },
       "details": {
-        "title": "3 / 3 - Geräteparameter",
+        "title": "3 / 4 - Geräteparameter",
         "description": "Ausgewähltes Lüftungsanlagenmodell:<br/>{model}\n\nPrüfe oder passe die technischen Parameter der Lüftungsanlage an.",
         "data": {
           "airflow_per_mode": "Luftmenge pro Lüftungsstufe (m³/h)",
@@ -45,6 +39,20 @@
           "power_per_mode": "Genau 8 ganzzahlige Werte, kommagetrennt, je einer pro Lüftungsstufe (1–8), z. B. '10,18,25,34,50,75,117,185'.",
           "ac_motors": "Aktivieren Sie diese Option bei Geräten mit herkömmlichen Wechselstrommotoren anstelle von DC-/EC-Motoren. Die DC-Lüftereinstellungen werden dann bei der Berechnung des geschätzten Luftvolumenstroms und der elektrischen Leistungsaufnahme nicht berücksichtigt.",
           "heating_power": "Leistung des Vor- oder Nachheizers in Watt."
+        }
+      },
+      "house": {
+        "title": "4 / 4 - Gebäudeparameter",
+        "description": "Geben Sie die Parameter Ihres Gebäudes zur Berechnung des Lüftungsbedarfs ein. Kann später erneut geändert werden.",
+        "data": {
+          "house_area": "Wohnfläche des Hauses (m²)",
+          "house_volume": "Gebäudevolumen (m³)",
+          "isolation_factor": "Dämmfaktor des Hauses"
+        },
+        "data_description": {
+          "house_area": "Die gesamte beheizte Wohnfläche in Quadratmetern.",
+          "house_volume": "Das gesamte Luftvolumen des Gebäudes in Kubikmetern, z. B. Fläche × Raumhöhe.",
+          "isolation_factor": "Dämmqualität: 0,3 = gut gedämmt, 0,4 = Standard, 0,5 = schlecht gedämmt."
         }
       },
       "reconfigure": {
@@ -75,25 +83,19 @@
   "options": {
     "step": {
       "init": {
-        "title": "1 / 2 - Allgemeine Einstellungen",
-        "description": "Wähle das Lüftungsanlagenmodell und den Registersatz und gib die Gebäudeparameter ein. Bei der Auswahl eines anderen vordefinierten Modells werden die Geräteparameter im nächsten Schritt vorausgefüllt.",
+        "title": "1 / 3 - Allgemeine Einstellungen",
+        "description": "Wähle das Lüftungsanlagenmodell und den Registersatz. Bei der Auswahl eines anderen vordefinierten Modells werden die Geräteparameter im nächsten Schritt vorausgefüllt.",
         "data": {
           "device_model": "Lüftungsanlagenmodell",
-          "register_set": "Registersatz",
-          "house_area": "Wohnfläche des Hauses (m²)",
-          "house_volume": "Gebäudevolumen (m³)",
-          "isolation_factor": "Dämmfaktor des Hauses"
+          "register_set": "Registersatz"
         },
         "data_description": {
           "device_model": "Bei unverändertem Modell oder bei Auswahl von Custom / Manual input bleiben die bisherigen Geräteparameter erhalten.",
-          "register_set": "Wähle den Registersatz deiner Lüftungsanlage. Verwende alternative Temperaturregister nur, wenn die vier Lufttemperaturfühler andere Registeradressen verwenden.",
-          "house_area": "Die gesamte beheizte Wohnfläche in Quadratmetern.",
-          "house_volume": "Das gesamte Luftvolumen des Gebäudes in Kubikmetern, z. B. Fläche × Raumhöhe.",
-          "isolation_factor": "Dämmqualität: 0,3 = gut gedämmt, 0,4 = Standard, 0,5 = schlecht gedämmt."
+          "register_set": "Wähle den Registersatz deiner Lüftungsanlage. Verwende alternative Temperaturregister nur, wenn die vier Lufttemperaturfühler andere Registeradressen verwenden."
         }
       },
       "details": {
-        "title": "2 / 2 - Geräteparameter",
+        "title": "2 / 3 - Geräteparameter",
         "description": "Ausgewähltes Lüftungsanlagenmodell:<br/>{model}\n\nPrüfe oder passe die technischen Parameter der Lüftungsanlage an.",
         "data": {
           "airflow_per_mode": "Luftmenge pro Lüftungsstufe (m³/h)",
@@ -106,6 +108,20 @@
           "power_per_mode": "Genau 8 ganzzahlige Werte, kommagetrennt, je einer pro Lüftungsstufe 1–8. Beispiel: 10,18,25,34,50,75,117,185",
           "ac_motors": "Aktivieren Sie diese Option bei Geräten mit herkömmlichen Wechselstrommotoren anstelle von DC-/EC-Motoren. Die DC-Lüftereinstellungen werden dann bei der Berechnung des geschätzten Luftvolumenstroms und der elektrischen Leistungsaufnahme nicht berücksichtigt.",
           "heating_power": "Leistung des Vor- oder Nachheizers in Watt."
+        }
+      },
+      "house": {
+        "title": "3 / 3 - Gebäudeparameter",
+        "description": "Geben Sie die Parameter Ihres Gebäudes zur Berechnung des Lüftungsbedarfs ein. Kann später erneut geändert werden.",
+        "data": {
+          "house_area": "Wohnfläche des Hauses (m²)",
+          "house_volume": "Gebäudevolumen (m³)",
+          "isolation_factor": "Dämmfaktor des Hauses"
+        },
+        "data_description": {
+          "house_area": "Die gesamte beheizte Wohnfläche in Quadratmetern.",
+          "house_volume": "Das gesamte Luftvolumen des Gebäudes in Kubikmetern, z. B. Fläche × Raumhöhe.",
+          "isolation_factor": "Dämmqualität: 0,3 = gut gedämmt, 0,4 = Standard, 0,5 = schlecht gedämmt."
         }
       }
     },

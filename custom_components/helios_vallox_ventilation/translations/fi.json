@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "1 / 3 - Yhteys",
+        "title": "1 / 4 - Yhteys",
         "description": "Valitse Home Assistantin jo tuntema sarjaliitäntä.\n\n**TAI**\n\nSyötä yhteystiedot manuaalisesti jossakin seuraavista muodoista:\n\n- **socket://ip_osoite:portti**\nLäpinäkyvä sarjayhteys TCP:n yli, esimerkiksi sarja-Ethernet-sovitin läpinäkyvässä tilassa.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nFyysinen tai virtuaalinen paikallinen sarjaliitäntä, esimerkiksi USB-sarjasovitin tai `socat`-laite. Tämä täytetään yleensä automaattisesti valitsemalla tunnettu liitäntä.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nSarjayhteys ESPHome Serial Proxyn kautta käyttäen etä-ESP:n UART-porttia. Tämä täytetään yleensä automaattisesti valitsemalla tunnettu liitäntä.\n\nVallox/Helios DIGIT -protokolla käyttää aina 9600 baudia, 8N1.",
         "data": {
           "connection": "Sarjaliitäntä tai yhteys ilmanvaihtokoneeseen"
@@ -12,27 +12,21 @@
         }
       },
       "model": {
-        "title": "2 / 3 - Yleiset asetukset",
-        "description": "Syötä yksilöllinen nimi / entiteettien etuliite ja valitse malli laiteparametrien esitäyttöä varten (valitse 'Custom' manuaalista syöttöä varten).\n\nSyötä rakennuksen parametrit ilmanvaihtotarpeen laskentaa varten. Niitä voi muuttaa myöhemmin.",
+        "title": "2 / 4 - Yleiset asetukset",
+        "description": "Syötä yksilöllinen nimi / entiteettien etuliite ja valitse malli laiteparametrien esitäyttöä varten (valitse 'Custom' manuaalista syöttöä varten).",
         "data": {
           "entity_prefix": "Yksilöllinen nimi (esim. 'Ilmanvaihto')",
           "device_model": "Ilmanvaihtokoneen malli",
-          "register_set": "Rekisterisarja",
-          "house_area": "Talon asuinpinta-ala (m²)",
-          "house_volume": "Rakennuksen tilavuus (m³)",
-          "isolation_factor": "Talon eristyskerroin"
+          "register_set": "Rekisterisarja"
         },
         "data_description": {
           "entity_prefix": "Täytyy olla yksilöllinen, jos useita laitteita on määritetty.",
           "device_model": "Mallin valinta esitäyttää laiteparametrit seuraavassa vaiheessa.",
-          "register_set": "Valitse ilmanvaihtokoneen käyttämä rekisterisarja. Käytä vaihtoehtoisia lämpötilarekistereitä vain, jos neljä ilman lämpötila-anturia käyttävät muita rekisteriosoitteita.",
-          "house_area": "Lämmitetty asuinpinta-ala neliömetreinä.",
-          "house_volume": "Rakennuksen kokonaisilmatilavuus kuutiometreinä, esim. pinta-ala × huonekorkeus.",
-          "isolation_factor": "Eristyksen laatu: 0,3 = hyvin eristetty, 0,4 = normaali, 0,5 = heikosti eristetty."
+          "register_set": "Valitse ilmanvaihtokoneen käyttämä rekisterisarja. Käytä vaihtoehtoisia lämpötilarekistereitä vain, jos neljä ilman lämpötila-anturia käyttävät muita rekisteriosoitteita."
         }
       },
       "details": {
-        "title": "3 / 3 - Laitteen ominaisuudet",
+        "title": "3 / 4 - Laitteen ominaisuudet",
         "description": "Valittu ilmanvaihtokoneen malli:<br/>{model}\n\nTarkista tai muuta ilmanvaihtokoneen teknisiä ominaisuuksia.",
         "data": {
           "airflow_per_mode": "Ilmavirta puhallintasoa kohti (m³/h)",
@@ -45,6 +39,20 @@
           "power_per_mode": "Tarkalleen 8 kokonaislukua pilkulla erotettuna, yksi puhallintasoa kohti (1–8), esim. '10,18,25,34,50,75,117,185'.",
           "ac_motors": "Ota tämä asetus käyttöön koneissa, joissa on perinteiset vaihtovirtapuhaltimet (AC) DC-/EC-puhaltimien sijaan. DC-puhaltimien säätöasetukset jätetään tällöin huomiotta arvioidun ilmavirran ja sähkötehon laskennassa.",
           "heating_power": "Esi- tai jälkilämmityselementin teho watteina."
+        }
+      },
+      "house": {
+        "title": "4 / 4 - Rakennuksen parametrit",
+        "description": "Syötä rakennuksen parametrit ilmanvaihtotarpeen laskentaa varten. Niitä voi muuttaa myöhemmin.",
+        "data": {
+          "house_area": "Talon asuinpinta-ala (m²)",
+          "house_volume": "Rakennuksen tilavuus (m³)",
+          "isolation_factor": "Talon eristyskerroin"
+        },
+        "data_description": {
+          "house_area": "Lämmitetty asuinpinta-ala neliömetreinä.",
+          "house_volume": "Rakennuksen kokonaisilmatilavuus kuutiometreinä, esim. pinta-ala × huonekorkeus.",
+          "isolation_factor": "Eristyksen laatu: 0,3 = hyvin eristetty, 0,4 = normaali, 0,5 = heikosti eristetty."
         }
       },
       "reconfigure": {
@@ -75,25 +83,19 @@
   "options": {
     "step": {
       "init": {
-        "title": "1 / 2 - Yleiset asetukset",
-        "description": "Valitse ilmanvaihtokoneen malli ja rekisterisarja sekä syötä rakennuksen tiedot. Toisen esimääritetyn mallin valinta esitäyttää laitteen ominaisuudet seuraavassa vaiheessa.",
+        "title": "1 / 3 - Yleiset asetukset",
+        "description": "Valitse ilmanvaihtokoneen malli ja rekisterisarja. Toisen esimääritetyn mallin valinta esitäyttää laitteen ominaisuudet seuraavassa vaiheessa.",
         "data": {
           "device_model": "Ilmanvaihtokoneen malli",
-          "register_set": "Rekisterisarja",
-          "house_area": "Talon asuinpinta-ala (m²)",
-          "house_volume": "Rakennuksen tilavuus (m³)",
-          "isolation_factor": "Talon eristyskerroin"
+          "register_set": "Rekisterisarja"
         },
         "data_description": {
           "device_model": "Nykyiset laitteen ominaisuudet säilytetään, jos pidät saman mallin tai valitset Custom / Manual input.",
-          "register_set": "Valitse ilmanvaihtokoneen käyttämä rekisterisarja. Käytä vaihtoehtoisia lämpötilarekistereitä vain, jos neljä ilman lämpötila-anturia käyttävät muita rekisteriosoitteita.",
-          "house_area": "Lämmitetty asuinpinta-ala neliömetreinä.",
-          "house_volume": "Rakennuksen kokonaisilmatilavuus kuutiometreinä, esim. pinta-ala × huonekorkeus.",
-          "isolation_factor": "Eristyksen laatu: 0,3 = hyvin eristetty, 0,4 = normaali, 0,5 = heikosti eristetty."
+          "register_set": "Valitse ilmanvaihtokoneen käyttämä rekisterisarja. Käytä vaihtoehtoisia lämpötilarekistereitä vain, jos neljä ilman lämpötila-anturia käyttävät muita rekisteriosoitteita."
         }
       },
       "details": {
-        "title": "2 / 2 - Laitteen ominaisuudet",
+        "title": "2 / 3 - Laitteen ominaisuudet",
         "description": "Valittu ilmanvaihtokoneen malli:<br/>{model}\n\nTarkista tai muuta ilmanvaihtokoneen teknisiä ominaisuuksia.",
         "data": {
           "airflow_per_mode": "Ilmavirta puhallintasoa kohti (m³/h)",
@@ -106,6 +108,20 @@
           "power_per_mode": "Tarkalleen 8 kokonaislukua pilkulla erotettuna, yksi puhallintasoa kohti (1–8), esim. '10,18,25,34,50,75,117,185'.",
           "ac_motors": "Ota tämä asetus käyttöön koneissa, joissa on perinteiset vaihtovirtapuhaltimet (AC) DC-/EC-puhaltimien sijaan. DC-puhaltimien säätöasetukset jätetään tällöin huomiotta arvioidun ilmavirran ja sähkötehon laskennassa.",
           "heating_power": "Esi- tai jälkilämmityselementin teho watteina."
+        }
+      },
+      "house": {
+        "title": "3 / 3 - Rakennuksen parametrit",
+        "description": "Syötä rakennuksen parametrit ilmanvaihtotarpeen laskentaa varten. Niitä voi muuttaa myöhemmin.",
+        "data": {
+          "house_area": "Talon asuinpinta-ala (m²)",
+          "house_volume": "Rakennuksen tilavuus (m³)",
+          "isolation_factor": "Talon eristyskerroin"
+        },
+        "data_description": {
+          "house_area": "Lämmitetty asuinpinta-ala neliömetreinä.",
+          "house_volume": "Rakennuksen kokonaisilmatilavuus kuutiometreinä, esim. pinta-ala × huonekorkeus.",
+          "isolation_factor": "Eristyksen laatu: 0,3 = hyvin eristetty, 0,4 = normaali, 0,5 = heikosti eristetty."
         }
       }
     },

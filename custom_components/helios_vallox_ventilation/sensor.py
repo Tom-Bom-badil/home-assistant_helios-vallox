@@ -1,21 +1,17 @@
 import logging
 from typing import Any
+
 from homeassistant.components.sensor import SensorEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import slugify
-from .device_info import build_device_info, build_entity_id
+
 from .constants import (
-    DOMAIN,
-    SENSOR_ENTITIES,
-    RH_SENSOR_KEYS,
-    CO2_NUMBER_KEYS,
     CO2_SENSOR_KEYS,
-    INTERNAL_SENSOR_KEYS,
     CONF_AIRFLOW_PER_MODE,
     CONF_DEVICE_MODEL,
     CONF_ENTITY_PREFIX,
@@ -27,11 +23,15 @@ from .constants import (
     CONF_MAX_POWER,
     CONF_POWER_PER_MODE,
     CONF_REGISTER_SET,
-    REGISTER_SET_DEFAULT,
     CUSTOM_MODEL,
     DEFAULT_ENTITY_PREFIX,
+    DOMAIN,
+    INTERNAL_SENSOR_KEYS,
+    REGISTER_SET_DEFAULT,
+    RH_SENSOR_KEYS,
+    SENSOR_ENTITIES,
 )
-
+from .device_info import build_device_info, build_entity_id
 
 _LOGGER = logging.getLogger("helios_vallox.sensor")
 
@@ -65,7 +65,6 @@ def _should_create_sensor(coordinator, key: str) -> bool:
 
 
 class HeliosSensor(CoordinatorEntity, SensorEntity):
-
     _attr_has_entity_name = True
 
     def __init__(self, coordinator, entry, sensor_def):
@@ -131,9 +130,10 @@ class HeliosSoftBoostRemainingSensor(CoordinatorEntity, SensorEntity):
         """Register for Softboost countdown updates."""
         await super().async_added_to_hass()
         self.async_on_remove(
-            self._coordinator.softboost.async_add_listener(self.schedule_update_ha_state)
+            self._coordinator.softboost.async_add_listener(
+                self.schedule_update_ha_state
+            )
         )
-
 
     @property
     def device_info(self) -> DeviceInfo:
@@ -212,7 +212,8 @@ class HeliosConfigurationSensor(SensorEntity):
                 CUSTOM_MODEL,
             ),
             "register_set": self._get_entry_value(
-                CONF_REGISTER_SET, REGISTER_SET_DEFAULT,
+                CONF_REGISTER_SET,
+                REGISTER_SET_DEFAULT,
             ),
             "house_area": self._as_float_or_none(
                 self._get_entry_value(CONF_HOUSE_AREA)
@@ -228,9 +229,7 @@ class HeliosConfigurationSensor(SensorEntity):
                 self._get_entry_value(CONF_MAX_AIRFLOW)
             ),
             "power_per_mode": power_per_mode,
-            "max_power": self._as_int_or_none(
-                self._get_entry_value(CONF_MAX_POWER)
-            ),
+            "max_power": self._as_int_or_none(self._get_entry_value(CONF_MAX_POWER)),
             "heating_power": self._as_int_or_none(
                 self._get_entry_value(CONF_HEATING_POWER)
             ),

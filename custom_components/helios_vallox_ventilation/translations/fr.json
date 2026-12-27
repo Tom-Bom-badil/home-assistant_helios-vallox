@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "1 / 3 - Connexion",
+        "title": "1 / 4 - Connexion",
         "description": "Sélectionnez une interface série déjà connue de Home Assistant.\n\n**OU**\n\nSaisissez manuellement les données de connexion dans l’un des formats suivants :\n\n- **socket://adresse_ip:port**\nConnexion série transparente via TCP, par exemple un adaptateur série-vers-Ethernet en mode transparent.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nInterface série locale physique ou virtuelle, par exemple un adaptateur USB-série ou un périphérique `socat`. Ce champ est généralement rempli automatiquement lors de la sélection d’une interface connue.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nConnexion série via un ESPHome Serial Proxy utilisant l’UART d’un ESP distant. Ce champ est généralement rempli automatiquement lors de la sélection d’une interface connue.\n\nLe protocole Vallox/Helios DIGIT utilise toujours 9600 bauds, 8N1.",
         "data": {
           "connection": "Interface série ou connexion à l’unité de ventilation"
@@ -12,27 +12,21 @@
         }
       },
       "model": {
-        "title": "2 / 3 - Paramètres généraux",
-        "description": "Saisissez un nom unique / préfixe d’entités et sélectionnez votre modèle pour préremplir automatiquement les paramètres de l’appareil (choisissez 'Custom' pour une saisie manuelle).\n\nSaisissez les paramètres de votre bâtiment pour calculer les besoins de ventilation. Ils pourront être modifiés ultérieurement.",
+        "title": "2 / 4 - Paramètres généraux",
+        "description": "Saisissez un nom unique / préfixe d’entités et sélectionnez votre modèle pour préremplir automatiquement les paramètres de l’appareil (choisissez 'Custom' pour une saisie manuelle).",
         "data": {
           "entity_prefix": "Nom unique (p. ex. 'Ventilation')",
           "device_model": "Modèle de ventilation",
-          "register_set": "Jeu de registres",
-          "house_area": "Surface habitable du logement (m²)",
-          "house_volume": "Volume du bâtiment (m³)",
-          "isolation_factor": "Facteur d’isolation du logement"
+          "register_set": "Jeu de registres"
         },
         "data_description": {
           "entity_prefix": "Doit être unique si plusieurs appareils sont configurés.",
           "device_model": "La sélection d’un modèle préremplit les paramètres de l’appareil à l’étape suivante.",
-          "register_set": "Sélectionnez le jeu de registres de votre unité de ventilation. Utilisez les registres de température alternatifs uniquement si les quatre sondes de température de l’air utilisent d’autres adresses de registre.",
-          "house_area": "Surface habitable chauffée en mètres carrés.",
-          "house_volume": "Volume d’air total du bâtiment en mètres cubes, par exemple surface × hauteur sous plafond.",
-          "isolation_factor": "Qualité d’isolation : 0,3 = bien isolé, 0,4 = standard, 0,5 = mal isolé."
+          "register_set": "Sélectionnez le jeu de registres de votre unité de ventilation. Utilisez les registres de température alternatifs uniquement si les quatre sondes de température de l’air utilisent d’autres adresses de registre."
         }
       },
       "details": {
-        "title": "3 / 3 - Caractéristiques de l’appareil",
+        "title": "3 / 4 - Caractéristiques de l’appareil",
         "description": "Modèle de ventilation sélectionné :<br/>{model}\n\nVérifiez ou modifiez les caractéristiques techniques de l’unité de ventilation.",
         "data": {
           "airflow_per_mode": "Débit d’air par vitesse de ventilation (m³/h)",
@@ -45,6 +39,20 @@
           "power_per_mode": "Exactement 8 valeurs entières séparées par des virgules, une par vitesse de ventilation (1–8), p. ex. '10,18,25,34,50,75,117,185'.",
           "ac_motors": "Activez cette option pour les appareils équipés de moteurs de ventilateur à courant alternatif (AC) conventionnels plutôt que de moteurs DC/EC. Les réglages des ventilateurs DC seront alors ignorés lors du calcul du débit d’air et de la puissance électrique estimés.",
           "heating_power": "Puissance du préchauffage ou du post-chauffage en watts."
+        }
+      },
+      "house": {
+        "title": "4 / 4 - Paramètres du bâtiment",
+        "description": "Saisissez les paramètres de votre bâtiment pour calculer les besoins de ventilation. Ils pourront être modifiés ultérieurement.",
+        "data": {
+          "house_area": "Surface habitable du logement (m²)",
+          "house_volume": "Volume du bâtiment (m³)",
+          "isolation_factor": "Facteur d’isolation du logement"
+        },
+        "data_description": {
+          "house_area": "Surface habitable chauffée en mètres carrés.",
+          "house_volume": "Volume d’air total du bâtiment en mètres cubes, par exemple surface × hauteur sous plafond.",
+          "isolation_factor": "Qualité d’isolation : 0,3 = bien isolé, 0,4 = standard, 0,5 = mal isolé."
         }
       },
       "reconfigure": {
@@ -75,25 +83,19 @@
   "options": {
     "step": {
       "init": {
-        "title": "1 / 2 - Paramètres généraux",
-        "description": "Sélectionnez le modèle de ventilation et le jeu de registres, puis saisissez les paramètres du bâtiment. La sélection d’un autre modèle prédéfini préremplit les caractéristiques de l’appareil à l’étape suivante.",
+        "title": "1 / 3 - Paramètres généraux",
+        "description": "Sélectionnez le modèle de ventilation et le jeu de registres. La sélection d’un autre modèle prédéfini préremplit les caractéristiques de l’appareil à l’étape suivante.",
         "data": {
           "device_model": "Modèle de ventilation",
-          "register_set": "Jeu de registres",
-          "house_area": "Surface habitable du logement (m²)",
-          "house_volume": "Volume du bâtiment (m³)",
-          "isolation_factor": "Facteur d’isolation du logement"
+          "register_set": "Jeu de registres"
         },
         "data_description": {
           "device_model": "Les caractéristiques actuelles sont conservées si vous gardez le même modèle ou sélectionnez Custom / Manual input.",
-          "register_set": "Sélectionnez le jeu de registres de votre unité de ventilation. Utilisez les registres de température alternatifs uniquement si les quatre sondes de température de l’air utilisent d’autres adresses de registre.",
-          "house_area": "Surface habitable chauffée en mètres carrés.",
-          "house_volume": "Volume d’air total du bâtiment en mètres cubes, par exemple surface × hauteur sous plafond.",
-          "isolation_factor": "Qualité d’isolation : 0,3 = bien isolé, 0,4 = standard, 0,5 = mal isolé."
+          "register_set": "Sélectionnez le jeu de registres de votre unité de ventilation. Utilisez les registres de température alternatifs uniquement si les quatre sondes de température de l’air utilisent d’autres adresses de registre."
         }
       },
       "details": {
-        "title": "2 / 2 - Caractéristiques de l’appareil",
+        "title": "2 / 3 - Caractéristiques de l’appareil",
         "description": "Modèle de ventilation sélectionné :<br/>{model}\n\nVérifiez ou modifiez les caractéristiques techniques de l’unité de ventilation.",
         "data": {
           "airflow_per_mode": "Débit d’air par vitesse de ventilation (m³/h)",
@@ -106,6 +108,20 @@
           "power_per_mode": "Exactement 8 valeurs entières séparées par des virgules, une par vitesse de ventilation (1–8), p. ex. '10,18,25,34,50,75,117,185'.",
           "ac_motors": "Activez cette option pour les appareils équipés de moteurs de ventilateur à courant alternatif (AC) conventionnels plutôt que de moteurs DC/EC. Les réglages des ventilateurs DC seront alors ignorés lors du calcul du débit d’air et de la puissance électrique estimés.",
           "heating_power": "Puissance du préchauffage ou du post-chauffage en watts."
+        }
+      },
+      "house": {
+        "title": "3 / 3 - Paramètres du bâtiment",
+        "description": "Saisissez les paramètres de votre bâtiment pour calculer les besoins de ventilation. Ils pourront être modifiés ultérieurement.",
+        "data": {
+          "house_area": "Surface habitable du logement (m²)",
+          "house_volume": "Volume du bâtiment (m³)",
+          "isolation_factor": "Facteur d’isolation du logement"
+        },
+        "data_description": {
+          "house_area": "Surface habitable chauffée en mètres carrés.",
+          "house_volume": "Volume d’air total du bâtiment en mètres cubes, par exemple surface × hauteur sous plafond.",
+          "isolation_factor": "Qualité d’isolation : 0,3 = bien isolé, 0,4 = standard, 0,5 = mal isolé."
         }
       }
     },

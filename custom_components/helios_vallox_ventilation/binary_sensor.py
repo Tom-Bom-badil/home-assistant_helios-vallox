@@ -93,9 +93,7 @@ class HeliosConnectionBinarySensor(BinarySensorEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         """Return coordinator run timestamps as ISO datetimes."""
         return {
-            ATTR_LAST_RUN: self._as_iso(
-                self._data_coordinator.last_run
-            ),
+            ATTR_LAST_RUN: self._as_iso(self._data_coordinator.last_run),
             ATTR_LAST_SUCCESSFUL_FULL_RUN: self._as_iso(
                 self._data_coordinator.last_successful_full_run
             ),
@@ -145,9 +143,7 @@ class HeliosBinarySensor(
         self._entry = entry
 
         self._attr_translation_key = sensor_def["key"]
-        self._attr_unique_id = (
-            f"{entry.entry_id}_{sensor_def['key']}"
-        )
+        self._attr_unique_id = f"{entry.entry_id}_{sensor_def['key']}"
         self.entity_id = build_entity_id(
             "binary_sensor",
             entry,
@@ -163,9 +159,7 @@ class HeliosBinarySensor(
 
         entity_category = sensor_def.get("entity_category")
         if entity_category:
-            self._attr_entity_category = EntityCategory(
-                entity_category
-            )
+            self._attr_entity_category = EntityCategory(entity_category)
 
     @property
     def device_info(self) -> DeviceInfo:
@@ -178,9 +172,7 @@ class HeliosBinarySensor(
         if self.coordinator.data is None:
             return None
 
-        return bool(
-            self.coordinator.data.get(self._variable)
-        )
+        return bool(self.coordinator.data.get(self._variable))
 
 
 class HeliosSoftBoostBinarySensor(
@@ -200,9 +192,7 @@ class HeliosSoftBoostBinarySensor(
         self._variable = sensor_def["key"]
 
         self._attr_translation_key = self._variable
-        self._attr_unique_id = (
-            f"{entry.entry_id}_{self._variable}"
-        )
+        self._attr_unique_id = f"{entry.entry_id}_{self._variable}"
         self.entity_id = build_entity_id(
             "binary_sensor",
             entry,
@@ -213,9 +203,7 @@ class HeliosSoftBoostBinarySensor(
 
         entity_category = sensor_def.get("entity_category")
         if entity_category:
-            self._attr_entity_category = EntityCategory(
-                entity_category
-            )
+            self._attr_entity_category = EntityCategory(entity_category)
 
     @property
     def device_info(self) -> DeviceInfo:

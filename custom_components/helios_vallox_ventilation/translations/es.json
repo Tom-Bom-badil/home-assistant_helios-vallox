@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "1 / 3 - Conexión",
+        "title": "1 / 4 - Conexión",
         "description": "Seleccione una interfaz serie que Home Assistant ya conozca.\n\n**O**\n\nIntroduzca manualmente los datos de conexión en uno de los siguientes formatos:\n\n- **socket://direccion_ip:puerto**\nConexión serie transparente sobre TCP, por ejemplo, un adaptador serie-a-Ethernet en modo transparente.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nInterfaz serie local física o virtual, por ejemplo, un adaptador USB-a-serie o un dispositivo `socat`. Normalmente se rellena automáticamente al seleccionar una interfaz conocida.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nConexión serie mediante un ESPHome Serial Proxy utilizando una UART de un ESP remoto. Normalmente se rellena automáticamente al seleccionar una interfaz conocida.\n\nEl protocolo Vallox/Helios DIGIT utiliza siempre 9600 baudios, 8N1.",
         "data": {
           "connection": "Interfaz serie o conexión con la unidad de ventilación"
@@ -12,27 +12,21 @@
         }
       },
       "model": {
-        "title": "2 / 3 - Ajustes generales",
-        "description": "Introduzca un nombre único / prefijo de entidades y seleccione el modelo para rellenar automáticamente los parámetros del dispositivo (elija 'Custom' para entrada manual).\n\nIntroduzca los parámetros del edificio para calcular las necesidades de ventilación. Pueden modificarse más adelante.",
+        "title": "2 / 4 - Ajustes generales",
+        "description": "Introduzca un nombre único / prefijo de entidades y seleccione el modelo para rellenar automáticamente los parámetros del dispositivo (elija 'Custom' para entrada manual).",
         "data": {
           "entity_prefix": "Nombre único (p. ej. 'Ventilación')",
           "device_model": "Modelo de ventilación",
-          "register_set": "Conjunto de registros",
-          "house_area": "Superficie habitable de la vivienda (m²)",
-          "house_volume": "Volumen del edificio (m³)",
-          "isolation_factor": "Factor de aislamiento de la vivienda"
+          "register_set": "Conjunto de registros"
         },
         "data_description": {
           "entity_prefix": "Debe ser único si hay varios dispositivos configurados.",
           "device_model": "Al seleccionar un modelo se rellenarán los parámetros del dispositivo en el siguiente paso.",
-          "register_set": "Selecciona el conjunto de registros de tu unidad de ventilación. Utiliza los registros de temperatura alternativos solo si los cuatro sensores de temperatura del aire usan otras direcciones de registro.",
-          "house_area": "Superficie habitable calefactada en metros cuadrados.",
-          "house_volume": "Volumen total de aire del edificio en metros cúbicos, por ejemplo superficie × altura de la habitación.",
-          "isolation_factor": "Calidad del aislamiento: 0,3 = bien aislado, 0,4 = estándar, 0,5 = mal aislado."
+          "register_set": "Selecciona el conjunto de registros de tu unidad de ventilación. Utiliza los registros de temperatura alternativos solo si los cuatro sensores de temperatura del aire usan otras direcciones de registro."
         }
       },
       "details": {
-        "title": "3 / 3 - Características de la unidad",
+        "title": "3 / 4 - Características de la unidad",
         "description": "Modelo de ventilación seleccionado:<br/>{model}\n\nRevisa o modifica las características técnicas de la unidad de ventilación.",
         "data": {
           "airflow_per_mode": "Caudal de aire por nivel de ventilación (m³/h)",
@@ -45,6 +39,20 @@
           "power_per_mode": "Exactamente 8 valores enteros separados por comas, uno por nivel de ventilación (1–8), p. ej. '10,18,25,34,50,75,117,185'.",
           "ac_motors": "Active esta opción para unidades con motores de ventilador convencionales de corriente alterna (AC) en lugar de motores DC/EC. Los ajustes de los ventiladores DC se ignorarán al calcular el caudal de aire y la potencia eléctrica estimados.",
           "heating_power": "Potencia del precalentador o poscalentador en vatios."
+        }
+      },
+      "house": {
+        "title": "4 / 4 - Parámetros de la vivienda",
+        "description": "Introduzca los parámetros del edificio para calcular las necesidades de ventilación. Pueden modificarse más adelante.",
+        "data": {
+          "house_area": "Superficie habitable de la vivienda (m²)",
+          "house_volume": "Volumen del edificio (m³)",
+          "isolation_factor": "Factor de aislamiento de la vivienda"
+        },
+        "data_description": {
+          "house_area": "Superficie habitable calefactada en metros cuadrados.",
+          "house_volume": "Volumen total de aire del edificio en metros cúbicos, por ejemplo superficie × altura de la habitación.",
+          "isolation_factor": "Calidad del aislamiento: 0,3 = bien aislado, 0,4 = estándar, 0,5 = mal aislado."
         }
       },
       "reconfigure": {
@@ -75,25 +83,19 @@
   "options": {
     "step": {
       "init": {
-        "title": "1 / 2 - Ajustes generales",
-        "description": "Selecciona el modelo de ventilación y el conjunto de registros e introduce los parámetros de la vivienda. Al elegir otro modelo predefinido, se rellenan las características de la unidad en el siguiente paso.",
+        "title": "1 / 3 - Ajustes generales",
+        "description": "Selecciona el modelo de ventilación y el conjunto de registros. Al elegir otro modelo predefinido, se rellenan las características de la unidad en el siguiente paso.",
         "data": {
           "device_model": "Modelo de ventilación",
-          "register_set": "Conjunto de registros",
-          "house_area": "Superficie habitable de la vivienda (m²)",
-          "house_volume": "Volumen del edificio (m³)",
-          "isolation_factor": "Factor de aislamiento de la vivienda"
+          "register_set": "Conjunto de registros"
         },
         "data_description": {
           "device_model": "Las características actuales se conservan si mantienes el mismo modelo o seleccionas Custom / Manual input.",
-          "register_set": "Selecciona el conjunto de registros de tu unidad de ventilación. Utiliza los registros de temperatura alternativos solo si los cuatro sensores de temperatura del aire usan otras direcciones de registro.",
-          "house_area": "Superficie habitable calefactada en metros cuadrados.",
-          "house_volume": "Volumen total de aire del edificio en metros cúbicos, por ejemplo superficie × altura de la habitación.",
-          "isolation_factor": "Calidad del aislamiento: 0,3 = bien aislado, 0,4 = estándar, 0,5 = mal aislado."
+          "register_set": "Selecciona el conjunto de registros de tu unidad de ventilación. Utiliza los registros de temperatura alternativos solo si los cuatro sensores de temperatura del aire usan otras direcciones de registro."
         }
       },
       "details": {
-        "title": "2 / 2 - Características de la unidad",
+        "title": "2 / 3 - Características de la unidad",
         "description": "Modelo de ventilación seleccionado:<br/>{model}\n\nRevisa o modifica las características técnicas de la unidad de ventilación.",
         "data": {
           "airflow_per_mode": "Caudal de aire por nivel de ventilación (m³/h)",
@@ -106,6 +108,20 @@
           "power_per_mode": "Exactamente 8 valores enteros separados por comas, uno por nivel de ventilación (1–8), p. ej. '10,18,25,34,50,75,117,185'.",
           "ac_motors": "Active esta opción para unidades con motores de ventilador convencionales de corriente alterna (AC) en lugar de motores DC/EC. Los ajustes de los ventiladores DC se ignorarán al calcular el caudal de aire y la potencia eléctrica estimados.",
           "heating_power": "Potencia del precalentador o poscalentador en vatios."
+        }
+      },
+      "house": {
+        "title": "3 / 3 - Parámetros de la vivienda",
+        "description": "Introduzca los parámetros del edificio para calcular las necesidades de ventilación. Pueden modificarse más adelante.",
+        "data": {
+          "house_area": "Superficie habitable de la vivienda (m²)",
+          "house_volume": "Volumen del edificio (m³)",
+          "isolation_factor": "Factor de aislamiento de la vivienda"
+        },
+        "data_description": {
+          "house_area": "Superficie habitable calefactada en metros cuadrados.",
+          "house_volume": "Volumen total de aire del edificio en metros cúbicos, por ejemplo superficie × altura de la habitación.",
+          "isolation_factor": "Calidad del aislamiento: 0,3 = bien aislado, 0,4 = estándar, 0,5 = mal aislado."
         }
       }
     },

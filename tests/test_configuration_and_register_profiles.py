@@ -13,15 +13,21 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 import pytest_asyncio
-
 from homeassistant import loader
 from homeassistant.config_entries import ConfigEntries, ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
-from homeassistant.helpers import device_registry, entity_registry, issue_registry, translation
+from homeassistant.helpers import (
+    device_registry,
+    entity_registry,
+    issue_registry,
+    translation,
+)
 
-from custom_components.helios_vallox_ventilation import async_migrate_entry
-from custom_components.helios_vallox_ventilation import config_flow as cf
+from custom_components.helios_vallox_ventilation import (
+    async_migrate_entry,
+    config_flow as cf,
+)
 from custom_components.helios_vallox_ventilation.api import HeliosBase
 from custom_components.helios_vallox_ventilation.connection import (
     effective_connection,
@@ -32,19 +38,20 @@ from custom_components.helios_vallox_ventilation.constants import (
     DEVICE_PRESETS,
     DOMAIN,
     NTC5K_TEMPERATURES,
-    REGISTERS_AND_COILS,
     REGISTER_SET_ALTERNATIVE_TEMPERATURE_REGISTERS as ALTERNATIVE,
     REGISTER_SET_DEFAULT as DEFAULT,
+    REGISTERS_AND_COILS,
 )
 from custom_components.helios_vallox_ventilation.device_info import build_device_info
 from custom_components.helios_vallox_ventilation.sensor import HeliosConfigurationSensor
-
 
 BASE_MODEL = "Helios EC300 Pro"
 AC_MODEL = "Vallox Digit SE (AC motors)"
 GENERAL = {
     "device_model": BASE_MODEL,
     CONF_REGISTER_SET: DEFAULT,
+}
+HOUSE = {
     "house_area": 143,
     "house_volume": 384,
     "isolation_factor": 0.3,
@@ -81,15 +88,26 @@ async def ha(tmp_path):
             await hass.async_stop(force=True)
 
 
-async def add_entry(hass, *, data=None, options=None, version=2, minor=2,
-                    unique_id="old:5000", title="Ventilation"):
+async def add_entry(
+    hass,
+    *,
+    data=None,
+    options=None,
+    version=2,
+    minor=2,
+    unique_id="old:5000",
+    title="Ventilation",
+):
     entry = ConfigEntry(
         domain=DOMAIN,
         version=version,
         minor_version=minor,
         title=title,
-        data=data if data is not None else {
+        data=data
+        if data is not None
+        else {
             **GENERAL,
+            **HOUSE,
             **DETAILS,
             "airflow_per_mode": "0," + DETAILS["airflow_per_mode"],
             "power_per_mode": "0," + DETAILS["power_per_mode"],
@@ -114,14 +132,22 @@ async def test_initial_setup(ha):
     flows = hass.config_entries.flow
     result = await flows.async_init(DOMAIN, context={"source": "user"})
     assert result["step_id"] == "user"
-    result = await flows.async_configure(result["flow_id"], {"connection": "socket://new:5000"})
+    result = await flows.async_configure(
+        result["flow_id"], {"connection": "socket://new:5000"}
+    )
     assert result["step_id"] == "model"
     assert result["data_schema"]({})[CONF_REGISTER_SET] == DEFAULT
+    assert set(result["data_schema"]({})) == {*GENERAL, "entity_prefix"}
 
-    result = await flows.async_configure(result["flow_id"], {
-        **GENERAL, "entity_prefix": "Ventilation", "device_model": AC_MODEL,
-        CONF_REGISTER_SET: ALTERNATIVE,
-    })
+    result = await flows.async_configure(
+        result["flow_id"],
+        {
+            **GENERAL,
+            "entity_prefix": "Ventilation",
+            "device_model": AC_MODEL,
+            CONF_REGISTER_SET: ALTERNATIVE,
+        },
+    )
     assert result["step_id"] == "details"
     assert result["description_placeholders"] == {"model": AC_MODEL}
     defaults = result["data_schema"]({})
@@ -132,7 +158,18 @@ async def test_initial_setup(ha):
     result = await flows.async_configure(result["flow_id"], invalid)
     assert result["errors"]["airflow_per_mode"] == "invalid_csv_count"
     assert result["data_schema"]({})["heating_power"] == 123
-    result = await flows.async_configure(result["flow_id"], {**defaults, "heating_power": 123})
+    result = await flows.async_configure(
+        result["flow_id"], {**defaults, "heating_power": 123}
+    )
+    assert result["step_id"] == "house"
+    assert result["last_step"]
+    assert result["data_schema"]({}) == {
+        "house_area": 0,
+        "house_volume": 0,
+        "isolation_factor": 0.3,
+    }
+    assert not hass.config_entries.async_entries(DOMAIN)
+    result = await flows.async_configure(result["flow_id"], HOUSE)
     assert result["type"] is FlowResultType.CREATE_ENTRY
     entry = result["result"]
     assert entry.version == entry.minor_version == 2
@@ -142,16 +179,20 @@ async def test_initial_setup(ha):
     assert entry.data["max_airflow"] == 414
     assert entry.data["max_power"] == 305
     assert entry.data["heating_power"] == 123
+    assert {key: entry.data[key] for key in HOUSE} == HOUSE
     assert entry.unique_id == "new:5000"
     probe.assert_awaited_once()
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("model, expected_preset", [
-    (BASE_MODEL, False),
-    (CUSTOM_MODEL, False),
-    (AC_MODEL, True),
-])
+@pytest.mark.parametrize(
+    "model, expected_preset",
+    [
+        (BASE_MODEL, False),
+        (CUSTOM_MODEL, False),
+        (AC_MODEL, True),
+    ],
+)
 async def test_options_presets_and_persistence(ha, model, expected_preset):
     hass, probe, reload = ha
     entry = await add_entry(hass, options={"unrelated": "keep"})
@@ -161,9 +202,14 @@ async def test_options_presets_and_persistence(ha, model, expected_preset):
     assert result["step_id"] == "init"
     general = result["data_schema"]({})
     assert general == GENERAL
-    result = await flows.async_configure(result["flow_id"], {
-        **general, "device_model": model, CONF_REGISTER_SET: ALTERNATIVE,
-    })
+    result = await flows.async_configure(
+        result["flow_id"],
+        {
+            **general,
+            "device_model": model,
+            CONF_REGISTER_SET: ALTERNATIVE,
+        },
+    )
     assert result["step_id"] == "details"
     assert result["description_placeholders"] == {"model": model}
     values = result["data_schema"]({})
@@ -173,27 +219,43 @@ async def test_options_presets_and_persistence(ha, model, expected_preset):
     assert dict(entry.data) == original_data
     assert dict(entry.options) == {"unrelated": "keep"}
 
-    result = await flows.async_configure(result["flow_id"], {
-        **values, "power_per_mode": "not,valid,1,2,3,4,5,6",
-    })
+    result = await flows.async_configure(
+        result["flow_id"],
+        {
+            **values,
+            "power_per_mode": "not,valid,1,2,3,4,5,6",
+        },
+    )
     assert result["errors"]["power_per_mode"] == "invalid_csv_values"
     assert dict(entry.options) == {"unrelated": "keep"}
 
     result = await flows.async_configure(result["flow_id"], values)
+    assert result["step_id"] == "house"
+    assert result["last_step"]
+    assert result["data_schema"]({}) == HOUSE
+    assert dict(entry.options) == {"unrelated": "keep"}
+    reload.assert_not_called()
+    result = await flows.async_configure(
+        result["flow_id"], {**HOUSE, "house_area": 144}
+    )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert entry.options["device_model"] == model
     assert entry.options[CONF_REGISTER_SET] == ALTERNATIVE
     assert entry.options["unrelated"] == "keep"
     assert "connection" not in entry.options
-    assert entry.options["house_area"] == 143
+    assert entry.options["house_area"] == 144
     assert entry.options["airflow_per_mode"] == "0," + values["airflow_per_mode"]
-    assert entry.options["max_airflow"] == max(map(int, values["airflow_per_mode"].split(",")))
+    assert entry.options["max_airflow"] == max(
+        map(int, values["airflow_per_mode"].split(","))
+    )
     assert dict(entry.data) == original_data
     assert build_device_info(entry)["model"] == model
     attrs = HeliosConfigurationSensor(entry).extra_state_attributes
     assert attrs["device_model"] == model
     assert attrs["register_set"] == ALTERNATIVE
-    assert attrs["airflow_per_mode"][-8:] == list(map(int, values["airflow_per_mode"].split(",")))
+    assert attrs["airflow_per_mode"][-8:] == list(
+        map(int, values["airflow_per_mode"].split(","))
+    )
     probe.assert_not_awaited()
     reload.assert_called_once_with(entry.entry_id)
 
@@ -206,13 +268,16 @@ async def test_options_presets_and_persistence(ha, model, expected_preset):
 @pytest.mark.asyncio
 async def test_options_prefers_existing_overrides(ha):
     hass, probe, _ = ha
-    entry = await add_entry(hass, options={
-        "device_model": AC_MODEL,
-        "airflow_per_mode": "0,1,2,3,4,5,6,7,8",
-        "power_per_mode": "0,11,12,13,14,15,16,17,18",
-        "heating_power": 543,
-        "ac_motors": True,
-    })
+    entry = await add_entry(
+        hass,
+        options={
+            "device_model": AC_MODEL,
+            "airflow_per_mode": "0,1,2,3,4,5,6,7,8",
+            "power_per_mode": "0,11,12,13,14,15,16,17,18",
+            "heating_power": 543,
+            "ac_motors": True,
+        },
+    )
     flows = hass.config_entries.options
     result = await flows.async_init(entry.entry_id)
     result = await flows.async_configure(result["flow_id"], result["data_schema"]({}))
@@ -221,25 +286,34 @@ async def test_options_prefers_existing_overrides(ha):
     assert values["power_per_mode"] == "11,12,13,14,15,16,17,18"
     assert values["heating_power"] == 543
     assert values["ac_motors"] is True
+    result = await flows.async_configure(result["flow_id"], values)
+    assert result["data_schema"]({}) == HOUSE
     probe.assert_not_awaited()
 
 
 @pytest.mark.asyncio
 async def test_reconfigure_changes_only_connection(ha):
     hass, probe, reload = ha
-    entry = await add_entry(hass, options={
-        "connection": "socket://actual:5000",
-        "device_model": AC_MODEL,
-        CONF_REGISTER_SET: ALTERNATIVE,
-        "unrelated": "keep",
-    })
+    entry = await add_entry(
+        hass,
+        options={
+            "connection": "socket://actual:5000",
+            "device_model": AC_MODEL,
+            CONF_REGISTER_SET: ALTERNATIVE,
+            "unrelated": "keep",
+        },
+    )
     initial_data = dict(entry.data)
     initial_options = dict(entry.options)
     entry_id = entry.entry_id
     flows = hass.config_entries.flow
-    result = await flows.async_init(DOMAIN, context={
-        "source": "reconfigure", "entry_id": entry_id,
-    })
+    result = await flows.async_init(
+        DOMAIN,
+        context={
+            "source": "reconfigure",
+            "entry_id": entry_id,
+        },
+    )
     assert result["step_id"] == "reconfigure"
     field = next(iter(result["data_schema"].schema))
     assert field.description["suggested_value"] == "socket://actual:5000"
@@ -247,7 +321,9 @@ async def test_reconfigure_changes_only_connection(ha):
     result = await flows.async_configure(result["flow_id"], {"connection": "bad"})
     assert result["errors"]["connection"] == "invalid_connection"
     probe.assert_not_awaited()
-    result = await flows.async_configure(result["flow_id"], {"connection": "/dev/ttyUSB0"})
+    result = await flows.async_configure(
+        result["flow_id"], {"connection": "/dev/ttyUSB0"}
+    )
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reconfigure_successful"
     assert entry.entry_id == entry_id
@@ -263,12 +339,20 @@ async def test_reconfigure_changes_only_connection(ha):
 async def test_reconfigure_detects_legacy_duplicate_and_probe_failure(ha):
     hass, probe, reload = ha
     entry = await add_entry(hass)
-    await add_entry(hass, data={"connection": "socket://some-old:5000"},
-                    options={"connection": "socket://occupied:5000"},
-                    unique_id="some-old:5000", title="Other")
+    await add_entry(
+        hass,
+        data={"connection": "socket://some-old:5000"},
+        options={"connection": "socket://occupied:5000"},
+        unique_id="some-old:5000",
+        title="Other",
+    )
     flows = hass.config_entries.flow
-    r = await flows.async_init(DOMAIN, context={"source": "reconfigure", "entry_id": entry.entry_id})
-    r = await flows.async_configure(r["flow_id"], {"connection": "socket://occupied:5000"})
+    r = await flows.async_init(
+        DOMAIN, context={"source": "reconfigure", "entry_id": entry.entry_id}
+    )
+    r = await flows.async_configure(
+        r["flow_id"], {"connection": "socket://occupied:5000"}
+    )
     assert r["errors"]["connection"] == "connection_in_use"
     probe.assert_not_awaited()
     probe.return_value = False
@@ -282,9 +366,13 @@ async def test_reconfigure_detects_legacy_duplicate_and_probe_failure(ha):
 @pytest.mark.asyncio
 async def test_reconfigure_current_target_does_not_open_busy_serial_port(ha):
     hass, probe, reload = ha
-    entry = await add_entry(hass, data={"connection": "/dev/ttyUSB0"}, unique_id="/dev/ttyUSB0")
+    entry = await add_entry(
+        hass, data={"connection": "/dev/ttyUSB0"}, unique_id="/dev/ttyUSB0"
+    )
     flows = hass.config_entries.flow
-    r = await flows.async_init(DOMAIN, context={"source": "reconfigure", "entry_id": entry.entry_id})
+    r = await flows.async_init(
+        DOMAIN, context={"source": "reconfigure", "entry_id": entry.entry_id}
+    )
     r = await flows.async_configure(r["flow_id"], {"connection": "/dev/ttyUSB0"})
     assert r["reason"] == "reconfigure_successful"
     probe.assert_not_awaited()
@@ -292,16 +380,46 @@ async def test_reconfigure_current_target_does_not_open_busy_serial_port(ha):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("version, data, options, expected", [
-    (1, {"ip_address": "192.168.1.1", "port": 5000}, {}, "socket://192.168.1.1:5000"),
-    (1, {"ip_address": "192.168.1.1", "port": 5000}, {"ip_address": "192.168.1.2"}, "socket://192.168.1.2:5000"),
-    (1, {"ip_address": "2001:db8::1", "port": 5000}, {"port": 5001}, "socket://[2001:db8::1]:5001"),
-    (2, {"connection": "socket://old:5000"}, {"connection": "/dev/ttyUSB0"}, "/dev/ttyUSB0"),
-    (2, {"connection": "esphome-hass://esphome/abc?port_name=UART"}, {}, "esphome-hass://esphome/abc?port_name=UART"),
-])
-async def test_migration_preserves_effective_connection_and_options(ha, version, data, options, expected):
+@pytest.mark.parametrize(
+    "version, data, options, expected",
+    [
+        (
+            1,
+            {"ip_address": "192.168.1.1", "port": 5000},
+            {},
+            "socket://192.168.1.1:5000",
+        ),
+        (
+            1,
+            {"ip_address": "192.168.1.1", "port": 5000},
+            {"ip_address": "192.168.1.2"},
+            "socket://192.168.1.2:5000",
+        ),
+        (
+            1,
+            {"ip_address": "2001:db8::1", "port": 5000},
+            {"port": 5001},
+            "socket://[2001:db8::1]:5001",
+        ),
+        (
+            2,
+            {"connection": "socket://old:5000"},
+            {"connection": "/dev/ttyUSB0"},
+            "/dev/ttyUSB0",
+        ),
+        (
+            2,
+            {"connection": "esphome-hass://esphome/abc?port_name=UART"},
+            {},
+            "esphome-hass://esphome/abc?port_name=UART",
+        ),
+    ],
+)
+async def test_migration_preserves_effective_connection_and_options(
+    ha, version, data, options, expected
+):
     hass, probe, _ = ha
-    data = {**GENERAL, **DETAILS, **data}
+    data = {**GENERAL, **HOUSE, **DETAILS, **data}
     options = {**options, "heating_power": 123, "unrelated": True}
     entry = await add_entry(hass, data=data, options=options, version=version, minor=1)
     assert effective_connection(data, options) == expected
@@ -322,10 +440,16 @@ async def test_migration_preserves_effective_connection_and_options(ha, version,
 @pytest.mark.asyncio
 async def test_migration_defaults_and_identity_conflict(ha):
     hass, _, _ = ha
-    await add_entry(hass, data={"connection": "socket://used:5000"}, unique_id="used:5000")
-    entry = await add_entry(hass, data={"connection": "socket://old:5000"},
-                            options={"connection": "socket://used:5000"},
-                            unique_id="old:5000", minor=1)
+    await add_entry(
+        hass, data={"connection": "socket://used:5000"}, unique_id="used:5000"
+    )
+    entry = await add_entry(
+        hass,
+        data={"connection": "socket://old:5000"},
+        options={"connection": "socket://used:5000"},
+        unique_id="old:5000",
+        minor=1,
+    )
     assert await async_migrate_entry(hass, entry)
     assert entry.unique_id == "old:5000"  # Never duplicate another unique_id.
     assert entry.data["connection"] == "socket://used:5000"
@@ -344,18 +468,25 @@ async def test_initial_duplicate_connection_detected_before_opening(ha):
     probe.assert_not_awaited()
 
 
-@pytest.mark.parametrize("register_set, expected", [
-    (DEFAULT, (0x32, 0x35, 0x34, 0x33)),
-    (ALTERNATIVE, (0x58, 0x5B, 0x5A, 0x5C)),
-    ("unknown", (0x32, 0x35, 0x34, 0x33)),
-])
+@pytest.mark.parametrize(
+    "register_set, expected",
+    [
+        (DEFAULT, (0x32, 0x35, 0x34, 0x33)),
+        (ALTERNATIVE, (0x58, 0x5B, 0x5A, 0x5C)),
+        ("unknown", (0x32, 0x35, 0x34, 0x33)),
+    ],
+)
 def test_register_mapping_and_reads(register_set, expected):
     original = copy.deepcopy(REGISTERS_AND_COILS)
     api = HeliosBase(config_data={CONF_REGISTER_SET: register_set})
     default_api = HeliosBase()
     assert default_api._registers_and_coils == original
-    keys = ("temperature_outdoor_air", "temperature_supply_air",
-            "temperature_extract_air", "temperature_exhaust_air")
+    keys = (
+        "temperature_outdoor_air",
+        "temperature_supply_air",
+        "temperature_extract_air",
+        "temperature_exhaust_air",
+    )
     assert len(api._registers_and_coils) == len(original)
     assert set(api._registers_and_coils) == set(original)
 
@@ -377,7 +508,10 @@ def test_register_mapping_and_reads(register_set, expected):
     assert addresses == {item["varid"] for item in api._registers_and_coils.values()}
     assert api._sendTelegram.call_count == len(addresses)
 
-    assert api._registers_and_coils["post_heating_setpoint"] == original["post_heating_setpoint"]
+    assert (
+        api._registers_and_coils["post_heating_setpoint"]
+        == original["post_heating_setpoint"]
+    )
     assert api._registers_and_coils["fanspeed"] == original["fanspeed"]
     assert api.normalizeWriteValue("powerstate", 1) is True
     assert api.normalizeWriteValue("powerstate", "off") is False
@@ -388,7 +522,12 @@ def test_register_mapping_and_reads(register_set, expected):
     api._registers_and_coils[keys[0]]["varid"] = 0x00
     assert REGISTERS_AND_COILS == original
     assert default_api._registers_and_coils == original
-    assert HeliosBase(config_data={CONF_REGISTER_SET: register_set})._registers_and_coils[keys[0]]["varid"] == expected[0]
+    assert (
+        HeliosBase(config_data={CONF_REGISTER_SET: register_set})._registers_and_coils[
+            keys[0]
+        ]["varid"]
+        == expected[0]
+    )
 
 
 def test_translations_match_schemas():
@@ -400,7 +539,10 @@ def test_translations_match_schemas():
             assert d[flow_name]["step"].keys() == strings[flow_name]["step"].keys()
             assert d[flow_name]["error"].keys() == strings[flow_name]["error"].keys()
             for step_name, step in d[flow_name]["step"].items():
-                assert step["data"].keys() == strings[flow_name]["step"][step_name]["data"].keys()
+                assert (
+                    step["data"].keys()
+                    == strings[flow_name]["step"][step_name]["data"].keys()
+                )
                 assert step["data_description"].keys() == step["data"].keys()
             desc = d[flow_name]["step"]["details"]["description"]
             assert "<br/>{model}" in desc
@@ -412,8 +554,12 @@ def test_translations_match_schemas():
 async def test_core_loads_localized_selector_and_details_description(ha):
     hass, _, _ = ha
     for language in ("en", "de", "fi"):
-        options = await translation.async_get_translations(hass, language, "options", {DOMAIN})
-        labels = await translation.async_get_translations(hass, language, "selector", {DOMAIN})
+        options = await translation.async_get_translations(
+            hass, language, "options", {DOMAIN}
+        )
+        labels = await translation.async_get_translations(
+            hass, language, "selector", {DOMAIN}
+        )
         description = options[f"component.{DOMAIN}.options.step.details.description"]
         assert "<br/>{model}" in description
         assert labels[f"component.{DOMAIN}.selector.register_set.options.{ALTERNATIVE}"]
@@ -422,9 +568,58 @@ async def test_core_loads_localized_selector_and_details_description(ha):
 @pytest.mark.asyncio
 async def test_migration_with_missing_connection_does_not_overwrite_data(ha):
     hass, _, _ = ha
-    entry = await add_entry(hass, data={"entity_prefix": "Ventilation"},
-                            options={"heating_power": 15}, version=2, minor=1)
+    entry = await add_entry(
+        hass,
+        data={"entity_prefix": "Ventilation"},
+        options={"heating_power": 15},
+        version=2,
+        minor=1,
+    )
     assert not await async_migrate_entry(hass, entry)
     assert entry.minor_version == 1
     assert dict(entry.data) == {"entity_prefix": "Ventilation"}
     assert dict(entry.options) == {"heating_power": 15}
+
+
+@pytest.mark.asyncio
+async def test_options_house_defaults_and_cancellation(ha):
+    hass, probe, reload = ha
+    entry = await add_entry(hass, options={"house_volume": 456})
+    flows = hass.config_entries.options
+    result = await flows.async_init(entry.entry_id)
+    result = await flows.async_configure(result["flow_id"], result["data_schema"]({}))
+    result = await flows.async_configure(result["flow_id"], result["data_schema"]({}))
+    assert result["step_id"] == "house"
+    assert result["data_schema"]({}) == {**HOUSE, "house_volume": 456}
+    flows.async_abort(result["flow_id"])
+    assert dict(entry.options) == {"house_volume": 456}
+    probe.assert_not_awaited()
+    reload.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_prefix_conflict_on_final_page_preserves_pending_values(ha):
+    hass, _, _ = ha
+    flows = hass.config_entries.flow
+    result = await flows.async_init(DOMAIN, context={"source": "user"})
+    result = await flows.async_configure(
+        result["flow_id"], {"connection": "socket://new:5000"}
+    )
+    result = await flows.async_configure(
+        result["flow_id"], {**GENERAL, "entity_prefix": "Ventilation"}
+    )
+    result = await flows.async_configure(result["flow_id"], DETAILS)
+    assert result["step_id"] == "house"
+    await add_entry(hass, title="Ventilation")
+    result = await flows.async_configure(result["flow_id"], HOUSE)
+    assert result["step_id"] == "model"
+    assert result["errors"]["base"] == "entity_prefix_in_use"
+    result = await flows.async_configure(
+        result["flow_id"], {**GENERAL, "entity_prefix": "Second"}
+    )
+    assert result["data_schema"]({}) == DETAILS
+    result = await flows.async_configure(result["flow_id"], DETAILS)
+    assert result["data_schema"]({}) == HOUSE
+    result = await flows.async_configure(result["flow_id"], HOUSE)
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].title == "Second"

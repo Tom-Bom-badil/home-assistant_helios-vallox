@@ -3,3 +3,9 @@ __pycache__/
 
 # ignore local-only files (eg developer mode switch)
 **/_local_dev_overrides/
+
+# Local test environments and tooling caches
+.venv-test/
+.venv-test-core/
+.pytest_cache/
+.ruff_cache/

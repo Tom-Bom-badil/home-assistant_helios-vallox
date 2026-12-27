@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "1 / 3 - Forbindelse",
+        "title": "1 / 4 - Forbindelse",
         "description": "Vælg en seriel grænseflade, som Home Assistant allerede kender.\n\n**ELLER**\n\nIndtast forbindelsesdata manuelt i et af følgende formater:\n\n- **socket://ip_adresse:port**\nTransparent seriel forbindelse over TCP, f.eks. en seriel-til-Ethernet-adapter i transparent tilstand.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nFysisk eller virtuel lokal seriel grænseflade, f.eks. en USB-til-seriel-adapter eller `socat`-enhed. Dette udfyldes normalt automatisk ved valg af en kendt grænseflade.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nSeriel forbindelse via en ESPHome Serial Proxy, der bruger en UART på en ekstern ESP. Dette udfyldes normalt automatisk ved valg af en kendt grænseflade.\n\nVallox/Helios DIGIT-protokollen bruger altid 9600 baud, 8N1.",
         "data": {
           "connection": "Seriel grænseflade eller forbindelse til ventilationsanlægget"
@@ -12,27 +12,21 @@
         }
       },
       "model": {
-        "title": "2 / 3 - Generelle indstillinger",
-        "description": "Indtast et unikt enhedsnavn / entitetspræfiks, og vælg din model for at udfylde enhedsparametre automatisk (vælg 'Custom' for manuel indtastning).\n\nIndtast parametrene for din bygning for at beregne ventilationsbehovet. De kan ændres senere igen.",
+        "title": "2 / 4 - Generelle indstillinger",
+        "description": "Indtast et unikt enhedsnavn / entitetspræfiks, og vælg din model for at udfylde enhedsparametre automatisk (vælg 'Custom' for manuel indtastning).",
         "data": {
           "entity_prefix": "Unikt navn (f.eks. 'Ventilation')",
           "device_model": "Ventilationsmodel",
-          "register_set": "Registersæt",
-          "house_area": "Husets boligareal (m²)",
-          "house_volume": "Bygningsvolumen (m³)",
-          "isolation_factor": "Husets isoleringsfaktor"
+          "register_set": "Registersæt"
         },
         "data_description": {
           "entity_prefix": "Skal være unikt, hvis flere enheder er konfigureret.",
           "device_model": "Valg af model udfylder enhedsparametrene i næste trin.",
-          "register_set": "Vælg det registersæt, ventilationsaggregatet bruger. Brug kun alternative temperaturregistre, hvis de fire lufttemperaturfølere anvender andre registeradresser.",
-          "house_area": "Det opvarmede boligareal i kvadratmeter.",
-          "house_volume": "Bygningens samlede luftvolumen i kubikmeter, f.eks. areal × rumhøjde.",
-          "isolation_factor": "Isoleringskvalitet: 0,3 = godt isoleret, 0,4 = standard, 0,5 = dårligt isoleret."
+          "register_set": "Vælg det registersæt, ventilationsaggregatet bruger. Brug kun alternative temperaturregistre, hvis de fire lufttemperaturfølere anvender andre registeradresser."
         }
       },
       "details": {
-        "title": "3 / 3 - Enhedsparametre",
+        "title": "3 / 4 - Enhedsparametre",
         "description": "Valgt ventilationsmodel:<br/>{model}\n\nKontrollér eller tilpas ventilationsaggregatets tekniske parametre.",
         "data": {
           "airflow_per_mode": "Luftmængde pr. ventilatortrin (m³/h)",
@@ -45,6 +39,20 @@
           "power_per_mode": "Præcis 8 heltalsværdier adskilt med komma, én pr. ventilatortrin (1–8), f.eks. '10,18,25,34,50,75,117,185'.",
           "ac_motors": "Aktivér denne indstilling for aggregater med traditionelle AC-ventilatormotorer i stedet for DC/EC-motorer. Indstillingerne for justering af DC-ventilatorerne ignoreres derefter ved beregningen af estimeret luftmængde og elektrisk effekt.",
           "heating_power": "Effekten for forvarme- eller eftervarmeelementet i watt."
+        }
+      },
+      "house": {
+        "title": "4 / 4 - Bygningsparametre",
+        "description": "Indtast parametrene for din bygning for at beregne ventilationsbehovet. De kan ændres senere igen.",
+        "data": {
+          "house_area": "Husets boligareal (m²)",
+          "house_volume": "Bygningsvolumen (m³)",
+          "isolation_factor": "Husets isoleringsfaktor"
+        },
+        "data_description": {
+          "house_area": "Det opvarmede boligareal i kvadratmeter.",
+          "house_volume": "Bygningens samlede luftvolumen i kubikmeter, f.eks. areal × rumhøjde.",
+          "isolation_factor": "Isoleringskvalitet: 0,3 = godt isoleret, 0,4 = standard, 0,5 = dårligt isoleret."
         }
       },
       "reconfigure": {
@@ -75,25 +83,19 @@
   "options": {
     "step": {
       "init": {
-        "title": "1 / 2 - Generelle indstillinger",
-        "description": "Vælg ventilationsmodel og registersæt, og indtast bygningsparametrene. Valg af en anden foruddefineret model udfylder enhedsparametrene i næste trin.",
+        "title": "1 / 3 - Generelle indstillinger",
+        "description": "Vælg ventilationsmodel og registersæt. Valg af en anden foruddefineret model udfylder enhedsparametrene i næste trin.",
         "data": {
           "device_model": "Ventilationsmodel",
-          "register_set": "Registersæt",
-          "house_area": "Husets boligareal (m²)",
-          "house_volume": "Bygningsvolumen (m³)",
-          "isolation_factor": "Husets isoleringsfaktor"
+          "register_set": "Registersæt"
         },
         "data_description": {
           "device_model": "De nuværende enhedsparametre bevares, hvis du beholder samme model eller vælger Custom / Manual input.",
-          "register_set": "Vælg det registersæt, ventilationsaggregatet bruger. Brug kun alternative temperaturregistre, hvis de fire lufttemperaturfølere anvender andre registeradresser.",
-          "house_area": "Det opvarmede boligareal i kvadratmeter.",
-          "house_volume": "Bygningens samlede luftvolumen i kubikmeter, f.eks. areal × rumhøjde.",
-          "isolation_factor": "Isoleringskvalitet: 0,3 = godt isoleret, 0,4 = standard, 0,5 = dårligt isoleret."
+          "register_set": "Vælg det registersæt, ventilationsaggregatet bruger. Brug kun alternative temperaturregistre, hvis de fire lufttemperaturfølere anvender andre registeradresser."
         }
       },
       "details": {
-        "title": "2 / 2 - Enhedsparametre",
+        "title": "2 / 3 - Enhedsparametre",
         "description": "Valgt ventilationsmodel:<br/>{model}\n\nKontrollér eller tilpas ventilationsaggregatets tekniske parametre.",
         "data": {
           "airflow_per_mode": "Luftmængde pr. ventilatortrin (m³/h)",
@@ -106,6 +108,20 @@
           "power_per_mode": "Præcis 8 heltalsværdier adskilt med komma, én pr. ventilatortrin (1–8), f.eks. '10,18,25,34,50,75,117,185'.",
           "ac_motors": "Aktivér denne indstilling for aggregater med traditionelle AC-ventilatormotorer i stedet for DC/EC-motorer. Indstillingerne for justering af DC-ventilatorerne ignoreres derefter ved beregningen af estimeret luftmængde og elektrisk effekt.",
           "heating_power": "Effekten for forvarme- eller eftervarmeelementet i watt."
+        }
+      },
+      "house": {
+        "title": "3 / 3 - Bygningsparametre",
+        "description": "Indtast parametrene for din bygning for at beregne ventilationsbehovet. De kan ændres senere igen.",
+        "data": {
+          "house_area": "Husets boligareal (m²)",
+          "house_volume": "Bygningsvolumen (m³)",
+          "isolation_factor": "Husets isoleringsfaktor"
+        },
+        "data_description": {
+          "house_area": "Det opvarmede boligareal i kvadratmeter.",
+          "house_volume": "Bygningens samlede luftvolumen i kubikmeter, f.eks. areal × rumhøjde.",
+          "isolation_factor": "Isoleringskvalitet: 0,3 = godt isoleret, 0,4 = standard, 0,5 = dårligt isoleret."
         }
       }
     },

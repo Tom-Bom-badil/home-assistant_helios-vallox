@@ -1,22 +1,23 @@
 import logging
+
 from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity import EntityCategory
-from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
-from .device_info import build_device_info, build_entity_id
+
 from .constants import (
+    CO2_NUMBER_KEYS,
     DOMAIN,
     NUMBER_ENTITIES,
-    UI_NUMBER_ENTITIES,
     RH_NUMBER_KEYS,
-    CO2_NUMBER_KEYS,
     SOFTBOOST_NUMBER_ENTITIES,
+    UI_NUMBER_ENTITIES,
 )
-
+from .device_info import build_device_info, build_entity_id
 
 _LOGGER = logging.getLogger("helios_vallox.number")
 
@@ -49,7 +50,10 @@ async def async_setup_entry(
     for number_def in UI_NUMBER_ENTITIES:
         storage_key = number_def["storage_key"]
         existing_entity = hass.data[DOMAIN].get(storage_key)
-        if existing_entity is None or getattr(existing_entity, "platform", None) is None:
+        if (
+            existing_entity is None
+            or getattr(existing_entity, "platform", None) is None
+        ):
             entity = Helios_Vallox_Ui_Numbers(number_def)
             hass.data[DOMAIN][storage_key] = entity
             entities.append(entity)
@@ -65,7 +69,6 @@ async def async_setup_entry(
 
 
 class HeliosNumber(CoordinatorEntity, NumberEntity):
-
     _attr_has_entity_name = True
 
     def __init__(self, coordinator, entry, number_def):
@@ -80,8 +83,12 @@ class HeliosNumber(CoordinatorEntity, NumberEntity):
         self._attr_native_max_value = number_def.get("max", 255)
         self._attr_native_step = number_def.get("step", 1)
         self._attr_icon = number_def.get("icon")
-        self._attr_mode = NumberMode.SLIDER if number_def.get("mode") == "slider" else NumberMode.BOX
-        self._attr_entity_registry_enabled_default = number_def.get("enabled_default", True)
+        self._attr_mode = (
+            NumberMode.SLIDER if number_def.get("mode") == "slider" else NumberMode.BOX
+        )
+        self._attr_entity_registry_enabled_default = number_def.get(
+            "enabled_default", True
+        )
         self._description = number_def.get("description")
         self._factory_setting = number_def.get("factory_setting")
         entity_category = number_def.get("entity_category")
@@ -142,9 +149,7 @@ class HeliosSoftBoostNumber(RestoreEntity, NumberEntity):
         self._attr_native_step = number_def["step"]
         self._attr_icon = number_def.get("icon")
         self._attr_mode = (
-            NumberMode.SLIDER
-            if number_def.get("mode") == "slider"
-            else NumberMode.BOX
+            NumberMode.SLIDER if number_def.get("mode") == "slider" else NumberMode.BOX
         )
 
         self._default_value = number_def["initial"]

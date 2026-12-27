@@ -1,24 +1,25 @@
 import logging
+
 from homeassistant.components.select import SelectEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceInfo
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.helpers.entity import EntityCategory
+from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
+from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import slugify
-from .device_info import build_device_info, build_entity_id, get_entity_prefix
+
 from .constants import (
     DOMAIN,
-    SELECT_ENTITIES,
-    RH_SELECT_KEYS,
     LOVELACE_DEVICE_SELECT_KEY,
     LOVELACE_DEVICE_SELECT_NAME,
-    LOVELACE_DEVICE_SELECT_UNIQUE_ID,
     LOVELACE_DEVICE_SELECT_OBJECT_ID,
+    LOVELACE_DEVICE_SELECT_UNIQUE_ID,
+    RH_SELECT_KEYS,
+    SELECT_ENTITIES,
 )
-
+from .device_info import build_device_info, build_entity_id, get_entity_prefix
 
 _LOGGER = logging.getLogger("helios_vallox.select")
 
@@ -180,7 +181,6 @@ class Helios_Vallox_UI_Select(RestoreEntity, SelectEntity):
 
 
 class HeliosSelect(CoordinatorEntity, SelectEntity):
-
     _attr_has_entity_name = True
 
     def __init__(self, coordinator, entry, select_def):
@@ -191,9 +191,13 @@ class HeliosSelect(CoordinatorEntity, SelectEntity):
         self._attr_unique_id = f"{entry.entry_id}_{select_def['key']}"
         self.entity_id = build_entity_id("select", entry, select_def["key"])
         self._attr_icon = select_def.get("icon")
-        self._attr_entity_registry_enabled_default = select_def.get("enabled_default", True)
+        self._attr_entity_registry_enabled_default = select_def.get(
+            "enabled_default", True
+        )
         # options mapping: raw int value -> display name
-        self._value_to_name = select_def["options"]  # e.g. {0: "Fireplace", 1: "Normal"}
+        self._value_to_name = select_def[
+            "options"
+        ]  # e.g. {0: "Fireplace", 1: "Normal"}
         self._name_to_value = {v: k for k, v in self._value_to_name.items()}
         self._attr_options = list(self._value_to_name.values())
         entity_category = select_def.get("entity_category")

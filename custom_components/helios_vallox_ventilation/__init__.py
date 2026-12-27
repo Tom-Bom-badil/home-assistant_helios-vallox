@@ -212,10 +212,7 @@ async def async_setup_entry(
     # Backward-compatible fallback. Normally version 1 entries have already
     # been migrated before setup reaches this point.
     if connection is None:
-        connection = (
-            f"socket://{config_data[CONF_IP_ADDRESS]}:"
-            f"{config_data[CONF_PORT]}"
-        )
+        connection = f"socket://{config_data[CONF_IP_ADDRESS]}:{config_data[CONF_PORT]}"
 
     coordinator = HeliosCoordinator(
         hass=hass,
@@ -265,28 +262,15 @@ async def async_setup_entry(
 
             if target_entry_id:
                 # 1) Try real config entry_id first
-                coord = hass.data[DOMAIN].get(
-                    target_entry_id
-                )
+                coord = hass.data[DOMAIN].get(target_entry_id)
 
                 # 2) Fallback: treat entry_id as unique device name
                 if coord is None:
-                    target_slug = slugify(
-                        target_entry_id
-                    )
+                    target_slug = slugify(target_entry_id)
 
-                    for entry in hass.config_entries.async_entries(
-                        DOMAIN
-                    ):
-                        if (
-                            slugify(
-                                get_entity_prefix(entry)
-                            )
-                            == target_slug
-                        ):
-                            coord = hass.data[DOMAIN].get(
-                                entry.entry_id
-                            )
+                    for entry in hass.config_entries.async_entries(DOMAIN):
+                        if slugify(get_entity_prefix(entry)) == target_slug:
+                            coord = hass.data[DOMAIN].get(entry.entry_id)
                             break
 
             else:
@@ -336,14 +320,12 @@ async def async_setup_entry(
                 )
 
                 raise HomeAssistantError(
-                    f"Failed to write {variable}={value} "
-                    "to ventilation unit"
+                    f"Failed to write {variable}={value} to ventilation unit"
                 ) from err
 
             if not success:
                 raise HomeAssistantError(
-                    f"Failed to write {variable}={value} "
-                    "to ventilation unit"
+                    f"Failed to write {variable}={value} to ventilation unit"
                 )
 
         hass.services.async_register(
@@ -360,17 +342,13 @@ async def async_unload_entry(
     hass: HomeAssistant,
     entry: ConfigEntry,
 ) -> bool:
-    unload_ok = (
-        await hass.config_entries.async_unload_platforms(
-            entry,
-            PLATFORMS,
-        )
+    unload_ok = await hass.config_entries.async_unload_platforms(
+        entry,
+        PLATFORMS,
     )
 
     if unload_ok:
-        coordinator = hass.data[DOMAIN].get(
-            entry.entry_id
-        )
+        coordinator = hass.data[DOMAIN].get(entry.entry_id)
 
         if (
             coordinator is not None

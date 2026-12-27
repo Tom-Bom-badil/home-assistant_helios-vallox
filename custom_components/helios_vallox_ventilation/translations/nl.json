@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "1 / 3 - Verbinding",
+        "title": "1 / 4 - Verbinding",
         "description": "Selecteer een seriële interface die al bij Home Assistant bekend is.\n\n**OF**\n\nVoer de verbindingsgegevens handmatig in een van de volgende formaten in:\n\n- **socket://ip_adres:poort**\nTransparante seriële verbinding via TCP, bijvoorbeeld een serieel-naar-Ethernet-adapter in transparante modus.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nFysieke of virtuele lokale seriële interface, bijvoorbeeld een USB-naar-serieel-adapter of `socat`-apparaat. Dit wordt meestal automatisch ingevuld wanneer een bekende interface wordt geselecteerd.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nSeriële verbinding via een ESPHome Serial Proxy met een UART van een externe ESP. Dit wordt meestal automatisch ingevuld wanneer een bekende interface wordt geselecteerd.\n\nHet Vallox/Helios DIGIT-protocol gebruikt altijd 9600 baud, 8N1.",
         "data": {
           "connection": "Seriële interface of verbinding met de ventilatie-unit"
@@ -12,27 +12,21 @@
         }
       },
       "model": {
-        "title": "2 / 3 - Algemene instellingen",
-        "description": "Voer een unieke apparaatnaam / entiteitsvoorvoegsel in en selecteer je model om apparaatparameters automatisch in te vullen (kies 'Custom' voor handmatige invoer).\n\nVoer de parameters van je gebouw in om de ventilatiebehoefte te berekenen. Ze kunnen later opnieuw worden gewijzigd.",
+        "title": "2 / 4 - Algemene instellingen",
+        "description": "Voer een unieke apparaatnaam / entiteitsvoorvoegsel in en selecteer je model om apparaatparameters automatisch in te vullen (kies 'Custom' voor handmatige invoer).",
         "data": {
           "entity_prefix": "Unieke naam (bijv. 'Ventilatie')",
           "device_model": "Ventilatiemodel",
-          "register_set": "Registerset",
-          "house_area": "Woonoppervlak van het huis (m²)",
-          "house_volume": "Gebouwvolume (m³)",
-          "isolation_factor": "Isolatiefactor van het huis"
+          "register_set": "Registerset"
         },
         "data_description": {
           "entity_prefix": "Moet uniek zijn als meerdere apparaten zijn geconfigureerd.",
           "device_model": "Het selecteren van een model vult de apparaatparameters in de volgende stap vooraf in.",
-          "register_set": "Selecteer de registerset die je ventilatie-unit gebruikt. Gebruik de alternatieve temperatuurregisters alleen als de vier luchttemperatuursensoren andere registeradressen gebruiken.",
-          "house_area": "Het verwarmde woonoppervlak in vierkante meters.",
-          "house_volume": "Het totale luchtvolume van het gebouw in kubieke meters, bijv. oppervlak × kamerhoogte.",
-          "isolation_factor": "Isolatiekwaliteit: 0,3 = goed geïsoleerd, 0,4 = standaard, 0,5 = slecht geïsoleerd."
+          "register_set": "Selecteer de registerset die je ventilatie-unit gebruikt. Gebruik de alternatieve temperatuurregisters alleen als de vier luchttemperatuursensoren andere registeradressen gebruiken."
         }
       },
       "details": {
-        "title": "3 / 3 - Apparaatkenmerken",
+        "title": "3 / 4 - Apparaatkenmerken",
         "description": "Geselecteerd ventilatiemodel:<br/>{model}\n\nControleer of wijzig de technische kenmerken van de ventilatie-unit.",
         "data": {
           "airflow_per_mode": "Luchtdebiet per ventilatiestand (m³/h)",
@@ -45,6 +39,20 @@
           "power_per_mode": "Exact 8 gehele waarden gescheiden door komma’s, één per ventilatiestand (1–8), bijv. '10,18,25,34,50,75,117,185'.",
           "ac_motors": "Schakel deze optie in voor units met conventionele AC-ventilatormotoren in plaats van DC/EC-motoren. De instellingen voor de DC-ventilatoren worden dan genegeerd bij de berekening van het geschatte luchtdebiet en elektrisch vermogen.",
           "heating_power": "Het vermogen van het voor- of naverwarmingselement in watt."
+        }
+      },
+      "house": {
+        "title": "4 / 4 - Gebouwparameters",
+        "description": "Voer de parameters van je gebouw in om de ventilatiebehoefte te berekenen. Ze kunnen later opnieuw worden gewijzigd.",
+        "data": {
+          "house_area": "Woonoppervlak van het huis (m²)",
+          "house_volume": "Gebouwvolume (m³)",
+          "isolation_factor": "Isolatiefactor van het huis"
+        },
+        "data_description": {
+          "house_area": "Het verwarmde woonoppervlak in vierkante meters.",
+          "house_volume": "Het totale luchtvolume van het gebouw in kubieke meters, bijv. oppervlak × kamerhoogte.",
+          "isolation_factor": "Isolatiekwaliteit: 0,3 = goed geïsoleerd, 0,4 = standaard, 0,5 = slecht geïsoleerd."
         }
       },
       "reconfigure": {
@@ -75,25 +83,19 @@
   "options": {
     "step": {
       "init": {
-        "title": "1 / 2 - Algemene instellingen",
-        "description": "Selecteer het ventilatiemodel en de registerset en voer de gebouwparameters in. Als je een ander vooraf gedefinieerd model kiest, worden de apparaatkenmerken in de volgende stap vooraf ingevuld.",
+        "title": "1 / 3 - Algemene instellingen",
+        "description": "Selecteer het ventilatiemodel en de registerset. Als je een ander vooraf gedefinieerd model kiest, worden de apparaatkenmerken in de volgende stap vooraf ingevuld.",
         "data": {
           "device_model": "Ventilatiemodel",
-          "register_set": "Registerset",
-          "house_area": "Woonoppervlak van het huis (m²)",
-          "house_volume": "Gebouwvolume (m³)",
-          "isolation_factor": "Isolatiefactor van het huis"
+          "register_set": "Registerset"
         },
         "data_description": {
           "device_model": "De huidige apparaatkenmerken blijven behouden als je hetzelfde model behoudt of Custom / Manual input kiest.",
-          "register_set": "Selecteer de registerset die je ventilatie-unit gebruikt. Gebruik de alternatieve temperatuurregisters alleen als de vier luchttemperatuursensoren andere registeradressen gebruiken.",
-          "house_area": "Het verwarmde woonoppervlak in vierkante meters.",
-          "house_volume": "Het totale luchtvolume van het gebouw in kubieke meters, bijv. oppervlak × kamerhoogte.",
-          "isolation_factor": "Isolatiekwaliteit: 0,3 = goed geïsoleerd, 0,4 = standaard, 0,5 = slecht geïsoleerd."
+          "register_set": "Selecteer de registerset die je ventilatie-unit gebruikt. Gebruik de alternatieve temperatuurregisters alleen als de vier luchttemperatuursensoren andere registeradressen gebruiken."
         }
       },
       "details": {
-        "title": "2 / 2 - Apparaatkenmerken",
+        "title": "2 / 3 - Apparaatkenmerken",
         "description": "Geselecteerd ventilatiemodel:<br/>{model}\n\nControleer of wijzig de technische kenmerken van de ventilatie-unit.",
         "data": {
           "airflow_per_mode": "Luchtdebiet per ventilatiestand (m³/h)",
@@ -106,6 +108,20 @@
           "power_per_mode": "Exact 8 gehele waarden gescheiden door komma’s, één per ventilatiestand (1–8), bijv. '10,18,25,34,50,75,117,185'.",
           "ac_motors": "Schakel deze optie in voor units met conventionele AC-ventilatormotoren in plaats van DC/EC-motoren. De instellingen voor de DC-ventilatoren worden dan genegeerd bij de berekening van het geschatte luchtdebiet en elektrisch vermogen.",
           "heating_power": "Het vermogen van het voor- of naverwarmingselement in watt."
+        }
+      },
+      "house": {
+        "title": "3 / 3 - Gebouwparameters",
+        "description": "Voer de parameters van je gebouw in om de ventilatiebehoefte te berekenen. Ze kunnen later opnieuw worden gewijzigd.",
+        "data": {
+          "house_area": "Woonoppervlak van het huis (m²)",
+          "house_volume": "Gebouwvolume (m³)",
+          "isolation_factor": "Isolatiefactor van het huis"
+        },
+        "data_description": {
+          "house_area": "Het verwarmde woonoppervlak in vierkante meters.",
+          "house_volume": "Het totale luchtvolume van het gebouw in kubieke meters, bijv. oppervlak × kamerhoogte.",
+          "isolation_factor": "Isolatiekwaliteit: 0,3 = goed geïsoleerd, 0,4 = standaard, 0,5 = slecht geïsoleerd."
         }
       }
     },

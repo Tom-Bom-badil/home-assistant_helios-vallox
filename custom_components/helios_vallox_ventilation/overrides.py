@@ -6,15 +6,15 @@ differences from that reference belong here.
 
 try:
     from .constants import (
-        REGISTERS_AND_COILS,
-        REGISTER_SET_DEFAULT,
         REGISTER_SET_ALTERNATIVE_TEMPERATURE_REGISTERS,
+        REGISTER_SET_DEFAULT,
+        REGISTERS_AND_COILS,
     )
 except ImportError:
     from constants import (
-        REGISTERS_AND_COILS,
-        REGISTER_SET_DEFAULT,
         REGISTER_SET_ALTERNATIVE_TEMPERATURE_REGISTERS,
+        REGISTER_SET_DEFAULT,
+        REGISTERS_AND_COILS,
     )
 
 

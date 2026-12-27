@@ -1,6 +1,7 @@
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.util import slugify
 from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.util import slugify
+
 from .constants import (
     CONF_DEVICE_MODEL,
     CONF_ENTITY_PREFIX,

@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "1 / 3 - Připojení",
+        "title": "1 / 4 - Připojení",
         "description": "Vyberte sériové rozhraní, které je již známé Home Assistantu.\n\n**NEBO**\n\nZadejte údaje připojení ručně v jednom z následujících formátů:\n\n- **socket://ip_adresa:port**\nTransparentní sériové připojení přes TCP, např. sériový-Ethernet adaptér v transparentním režimu.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nFyzické nebo virtuální místní sériové rozhraní, např. USB-sériový adaptér nebo zařízení `socat`. Toto se obvykle vyplní automaticky výběrem známého rozhraní.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nSériové připojení přes ESPHome Serial Proxy využívající UART vzdáleného ESP. Toto se obvykle vyplní automaticky výběrem známého rozhraní.\n\nProtokol Vallox/Helios DIGIT vždy používá 9600 baud, 8N1.",
         "data": {
           "connection": "Sériové rozhraní nebo připojení k ventilační jednotce"
@@ -12,27 +12,21 @@
         }
       },
       "model": {
-        "title": "2 / 3 - Obecná nastavení",
-        "description": "Zadejte jedinečný název zařízení / prefix entit a vyberte model pro automatické předvyplnění parametrů zařízení (pro ruční zadání zvolte „Custom“).\n\nZadejte parametry budovy pro výpočet požadavků na větrání. Později je lze znovu změnit.",
+        "title": "2 / 4 - Obecná nastavení",
+        "description": "Zadejte jedinečný název zařízení / prefix entit a vyberte model pro automatické předvyplnění parametrů zařízení (pro ruční zadání zvolte „Custom“).",
         "data": {
           "entity_prefix": "Jedinečný název (např. „Ventilace“)",
           "device_model": "Model větrací jednotky",
-          "register_set": "Sada registrů",
-          "house_area": "Obytná plocha domu (m²)",
-          "house_volume": "Objem budovy (m³)",
-          "isolation_factor": "Faktor izolace domu"
+          "register_set": "Sada registrů"
         },
         "data_description": {
           "entity_prefix": "Při konfiguraci více zařízení musí být jedinečný (např. „Ventilace sklep“, „Ventilace patro“ apod.).",
           "device_model": "Výběrem modelu se v dalším kroku předvyplní parametry zařízení.",
-          "register_set": "Vyberte sadu registrů větrací jednotky. Alternativní teplotní registry používejte pouze tehdy, pokud čtyři snímače teploty vzduchu používají jiné adresy registrů.",
-          "house_area": "Celková vytápěná obytná plocha v metrech čtverečních.",
-          "house_volume": "Celkový objem vzduchu v budově v metrech krychlových, např. plocha × výška místnosti.",
-          "isolation_factor": "Faktor kvality tepelné izolace budovy: 0,3 = dobře izolovaná, 0,4 = standardní, 0,5 = špatně izolovaná."
+          "register_set": "Vyberte sadu registrů větrací jednotky. Alternativní teplotní registry používejte pouze tehdy, pokud čtyři snímače teploty vzduchu používají jiné adresy registrů."
         }
       },
       "details": {
-        "title": "3 / 3 - Parametry zařízení",
+        "title": "3 / 4 - Parametry zařízení",
         "description": "Vybraný model větrací jednotky:<br/>{model}\n\nZkontrolujte nebo upravte technické parametry větrací jednotky.",
         "data": {
           "airflow_per_mode": "Průtok vzduchu pro každý stupeň ventilátoru (m³/h)",
@@ -45,6 +39,20 @@
           "power_per_mode": "Přesně 8 celočíselných hodnot oddělených čárkami, jedna pro každý stupeň ventilátoru (1–8), např. „10,18,25,34,50,75,117,185“.",
           "ac_motors": "Tuto možnost aktivujte u jednotek s klasickými střídavými (AC) motory ventilátorů namísto motorů DC/EC. Nastavení regulace DC ventilátorů se pak při výpočtu odhadovaného průtoku vzduchu a elektrického příkonu nezohledňuje.",
           "heating_power": "Výkon předehřívacího nebo dohřívacího tělesa ve wattech."
+        }
+      },
+      "house": {
+        "title": "4 / 4 - Parametry budovy",
+        "description": "Zadejte parametry budovy pro výpočet požadavků na větrání. Později je lze znovu změnit.",
+        "data": {
+          "house_area": "Obytná plocha domu (m²)",
+          "house_volume": "Objem budovy (m³)",
+          "isolation_factor": "Faktor izolace domu"
+        },
+        "data_description": {
+          "house_area": "Celková vytápěná obytná plocha v metrech čtverečních.",
+          "house_volume": "Celkový objem vzduchu v budově v metrech krychlových, např. plocha × výška místnosti.",
+          "isolation_factor": "Faktor kvality tepelné izolace budovy: 0,3 = dobře izolovaná, 0,4 = standardní, 0,5 = špatně izolovaná."
         }
       },
       "reconfigure": {
@@ -75,25 +83,19 @@
   "options": {
     "step": {
       "init": {
-        "title": "1 / 2 - Obecná nastavení",
-        "description": "Vyberte model větrací jednotky a sadu registrů a zadejte parametry budovy. Výběrem jiného předdefinovaného modelu se v dalším kroku předvyplní parametry zařízení.",
+        "title": "1 / 3 - Obecná nastavení",
+        "description": "Vyberte model větrací jednotky a sadu registrů. Výběrem jiného předdefinovaného modelu se v dalším kroku předvyplní parametry zařízení.",
         "data": {
           "device_model": "Model větrací jednotky",
-          "register_set": "Sada registrů",
-          "house_area": "Obytná plocha domu (m²)",
-          "house_volume": "Objem budovy (m³)",
-          "isolation_factor": "Faktor izolace domu"
+          "register_set": "Sada registrů"
         },
         "data_description": {
           "device_model": "Pokud model nezměníte nebo zvolíte Custom / Manual input, aktuální parametry zařízení zůstanou zachovány.",
-          "register_set": "Vyberte sadu registrů větrací jednotky. Alternativní teplotní registry používejte pouze tehdy, pokud čtyři snímače teploty vzduchu používají jiné adresy registrů.",
-          "house_area": "Celková vytápěná obytná plocha v metrech čtverečních.",
-          "house_volume": "Celkový objem vzduchu v budově v metrech krychlových, např. plocha × výška místnosti.",
-          "isolation_factor": "Faktor kvality tepelné izolace budovy: 0,3 = dobře izolovaná, 0,4 = standardní, 0,5 = špatně izolovaná."
+          "register_set": "Vyberte sadu registrů větrací jednotky. Alternativní teplotní registry používejte pouze tehdy, pokud čtyři snímače teploty vzduchu používají jiné adresy registrů."
         }
       },
       "details": {
-        "title": "2 / 2 - Parametry zařízení",
+        "title": "2 / 3 - Parametry zařízení",
         "description": "Vybraný model větrací jednotky:<br/>{model}\n\nZkontrolujte nebo upravte technické parametry větrací jednotky.",
         "data": {
           "airflow_per_mode": "Průtok vzduchu pro každý stupeň ventilátoru (m³/h)",
@@ -106,6 +108,20 @@
           "power_per_mode": "Přesně 8 celočíselných hodnot oddělených čárkami, jedna pro každý stupeň ventilátoru (1–8), např. „10,18,25,34,50,75,117,185“.",
           "ac_motors": "Tuto možnost aktivujte u jednotek s klasickými střídavými (AC) motory ventilátorů namísto motorů DC/EC. Nastavení regulace DC ventilátorů se pak při výpočtu odhadovaného průtoku vzduchu a elektrického příkonu nezohledňuje.",
           "heating_power": "Výkon předehřívacího nebo dohřívacího tělesa ve wattech."
+        }
+      },
+      "house": {
+        "title": "3 / 3 - Parametry budovy",
+        "description": "Zadejte parametry budovy pro výpočet požadavků na větrání. Později je lze znovu změnit.",
+        "data": {
+          "house_area": "Obytná plocha domu (m²)",
+          "house_volume": "Objem budovy (m³)",
+          "isolation_factor": "Faktor izolace domu"
+        },
+        "data_description": {
+          "house_area": "Celková vytápěná obytná plocha v metrech čtverečních.",
+          "house_volume": "Celkový objem vzduchu v budově v metrech krychlových, např. plocha × výška místnosti.",
+          "isolation_factor": "Faktor kvality tepelné izolace budovy: 0,3 = dobře izolovaná, 0,4 = standardní, 0,5 = špatně izolovaná."
         }
       }
     },

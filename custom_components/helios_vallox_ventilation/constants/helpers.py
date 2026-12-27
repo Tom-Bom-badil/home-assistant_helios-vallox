@@ -88,8 +88,26 @@ SOFTBOOST_DEFAULT_DURATION = 45 * 60
 SOFTBOOST_FIREPLACE_RESTORE_DELAY = (15 * 60) - 5
 
 SOFTBOOST_NUMBER_ENTITIES = [
-    {"key": "softboost_level", "unit": None, "min": 1, "max": 8, "step": 1, "mode": "slider", "icon": "mdi:fan", "initial": SOFTBOOST_DEFAULT_LEVEL},
-    {"key": "softboost_duration", "unit": "min", "min": 15, "max": 90, "step": 15, "mode": "box", "icon": "mdi:timer-outline", "initial": SOFTBOOST_DEFAULT_DURATION // 60},
+    {
+        "key": "softboost_level",
+        "unit": None,
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "mode": "slider",
+        "icon": "mdi:fan",
+        "initial": SOFTBOOST_DEFAULT_LEVEL,
+    },
+    {
+        "key": "softboost_duration",
+        "unit": "min",
+        "min": 15,
+        "max": 90,
+        "step": 15,
+        "mode": "box",
+        "icon": "mdi:timer-outline",
+        "initial": SOFTBOOST_DEFAULT_DURATION // 60,
+    },
 ]
 
 SOFTBOOST_BINARY_SENSOR_ENTITIES = [

@@ -1,6 +1,5 @@
-import logging
 import asyncio
-
+import logging
 from collections.abc import Awaitable, Callable
 from datetime import datetime, timedelta
 from time import monotonic
@@ -16,15 +15,12 @@ from homeassistant.util import dt as dt_util
 
 from .api import HeliosBase
 
-
 _LOGGER = logging.getLogger("helios_vallox.coordinator")
 RunFinishedCallback = Callable[[], None]
 UpdateMethod = Callable[[], Awaitable[dict[str, Any]]]
 
 
-class HeliosDataUpdateCoordinator(
-    DataUpdateCoordinator[dict[str, Any]]
-):
+class HeliosDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     """Data coordinator with timestamps for every completed full read."""
 
     def __init__(
@@ -138,9 +134,7 @@ class HeliosCoordinator:
         )
 
         try:
-            data = await self._hass.async_add_executor_job(
-                self._helios.readAllValues
-            )
+            data = await self._hass.async_add_executor_job(self._helios.readAllValues)
         except Exception as err:
             elapsed = monotonic() - started
 
@@ -166,15 +160,9 @@ class HeliosCoordinator:
                 read_elapsed,
             )
 
-            raise UpdateFailed(
-                "Ventilation unit returned no data during full read"
-            )
+            raise UpdateFailed("Ventilation unit returned no data during full read")
 
-        unavailable_values = sorted(
-            key
-            for key, value in data.items()
-            if value is None
-        )
+        unavailable_values = sorted(key for key, value in data.items() if value is None)
 
         _LOGGER.debug(
             "Coordinator full read completed for '%s' in %.2f s: "
@@ -196,8 +184,7 @@ class HeliosCoordinator:
         )
 
         _LOGGER.debug(
-            "Coordinator update finished successfully for '%s' "
-            "in %.2f s.",
+            "Coordinator update finished successfully for '%s' in %.2f s.",
             self._config_entry.title,
             monotonic() - started,
         )
@@ -216,10 +203,7 @@ class HeliosCoordinator:
         data = data or {}
 
         return {
-            "co2": any(
-                data.get(f"co2_sensor{i}_present")
-                for i in range(1, 6)
-            ),
+            "co2": any(data.get(f"co2_sensor{i}_present") for i in range(1, 6)),
             "rh": any(
                 HeliosCoordinator._is_valid_rh_raw(data.get(key))
                 for key in (
@@ -285,9 +269,7 @@ class HeliosCoordinator:
                 service_interval = None
 
                 if self._coordinator.data:
-                    service_interval = self._coordinator.data.get(
-                        "service_interval"
-                    )
+                    service_interval = self._coordinator.data.get("service_interval")
 
                 self._update_local_data(
                     {
@@ -308,11 +290,7 @@ class HeliosCoordinator:
 
     def _update_local_data(self, values: dict) -> None:
         """Update cached values after a write without performing a bus read."""
-        new_data = (
-            self._coordinator.data.copy()
-            if self._coordinator.data
-            else {}
-        )
+        new_data = self._coordinator.data.copy() if self._coordinator.data else {}
 
         new_data.update(values)
 
