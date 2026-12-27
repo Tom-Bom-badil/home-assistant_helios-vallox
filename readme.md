@@ -5,7 +5,7 @@
 [![Custom integration](https://img.shields.io/badge/Custom%20Integration-%2341BDF5.svg)](https://www.home-assistant.io/getting-started/concepts-terminology)
 [![HACS Listing](https://img.shields.io/badge/HACS%20Listing-default-green.svg)](https://github.com/hacs)
 [![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://GitHub.com/Tom-Bom-badil/home-assistant_helios-vallox/graphs/commit-activity)
-[![HA Analytics](https://img.shields.io/badge/dynamic/json?url=https://analytics.home-assistant.io/custom_integrations.json&query=$.helios_vallox_ventilation.total&label=HA%20Analytics&suffix=%20installations%20%2A&color=green)](https://analytics.home-assistant.io/)
+[![HA Analytics](https://img.shields.io/badge/dynamic/json?url=https://analytics.home-assistant.io/custom_integrations.json&query=$.helios_vallox_ventilation.total&label=HA%20Analytics&suffix=%20active%20installations%20%2A&color=green)](https://analytics.home-assistant.io/)
 
 <sup><sub>* It is estimated that less than ¼ of all HA users have opted in to HA Analytics to share their usage data, so the actual number of installations is likely way higher.</sub></sup>
 
@@ -26,20 +26,26 @@ As I migrated to HA a while ago, I reworked the plugin to be a HA custom integra
 
 👉 Main features of the integration are:
 
-- 🔥 New 🔥 Full `serialx` local and remote serial interface support
-- 🔥 New 🔥 Looking for an ESP-based plug&play solution? Check [this guide](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/esp-plug-and-play-solution)!
-- ~70 predefined entities for common ventilation registers and derived values
-- auto-detection of rH and CO2 sensors (if installed)
-- support of multiple ventilation units
-- write access to any writable register with plausibility and validity checks
-- a callable register write service for your automations and helpers
-- extensive derived calculations (airflow, power, efficiency, temperature balance)
-- DIN-based calculation of the required 'design' airflow (individual to your house)
-- extra fan entity for integration in Apple Home, Google Home, Alexa, HA Assist etc
-- ready-to-use example dashboard, available for copy/paste in the Wiki
-- mobile-friendly, multi-language software remote replacing your hardware remote
+- 🔥 _New_ 🔥 Support for ventilation units with AC motors.
+- 🔥 _New_ 🔥 Support for ventilation units with alternative register sets.
 
-The software-based remote control is especially useful when your wall-mounted device<br/>became unreadable, or the remote itself is broken or no longer available.<br/>You can simply use your Smartphone to control the ventilation - including a new, much<br/>simplified 'software boost mode':
+- ~70 pre-defined entities for common ventilation registers and derived values.
+- Auto-detection of rH and CO2 sensors.
+- Support of multiple ventilation units in the same setup.
+- Full `serialx` local and remote serial support (e.g. for ESPHome).
+- Write access to any writable register with plausibility and validity checks.
+- A callable register write service for your automations and helpers.
+- Derived calculations from raw values (airflow, efficiency, temperature balance, electrical power consumption).
+- DIN-based calculation of the required 'design' airflow (individually to your house).
+- Extra fan entity for integration in Apple Home, Google Home, Alexa, HA Assist etc.
+- Ready-to-use, multi-language example dashboard, available for copy/paste in the Wiki.
+- Mobile-friendly software remote control, replacing your hardware remote.
+- Looking for an easy ESP-based plug&play solution without soldering? Check [this guide](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/esp-plug-and-play-solution)!
+
+The software-based remote control is especially useful when your wall-mounted 
+device became unreadable, e.g. due to a display or the remote itself is broken
+or no longer available.<br/>You can now simply use your Smartphone to control
+the ventilation - including a new, much simplified 'software boost mode':
 
 <a href="https://raw.githubusercontent.com/wiki/Tom-Bom-badil/home-assistant_helios-vallox/images/mobile-dashboard.png">
   <img width=70% alt="img1" src="https://raw.githubusercontent.com/wiki/Tom-Bom-badil/home-assistant_helios-vallox/images/mobile-dashboard.png" />
@@ -57,7 +63,7 @@ If your ventilation system has this remote control, it is almost certainly compa
 ![image](https://github.com/user-attachments/assets/9e7d9699-751b-4856-8c68-797182ef8303)
 
 👉 Over the years, users have reported the successful installation for:<br/>
-_`Helios EC 200/300/500 Pro`, `Vallox Digit SE`, `Vallox 130 D`,<br/>
+_`Helios EC/ET 200/300/500 Pro`, `Vallox Digit SE`, `Vallox 130 D`,<br/>
 `Vallox 080/090/096/110/121/145/150 SE`, `ValloPlus 350/500/510/910 SE`._<br/>
 _(the 130D requires changing a few register numbers due to different addresses; see [old wiki](https://github.com/Tom-Bom-badil/SmartHomeNG-Helios/wiki))._
 
