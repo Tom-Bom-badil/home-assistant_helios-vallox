@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "1 / 4 - Pripojenie",
+        "title": "1 / 3 - Pripojenie",
         "description": "Vyberte sériové rozhranie, ktoré už Home Assistant pozná.\n\n**ALEBO**\n\nZadajte údaje pripojenia ručne v jednom z nasledujúcich formátov:\n\n- **socket://ip_adresa:port**\nTransparentné sériové pripojenie cez TCP, napr. sériový-Ethernet adaptér v transparentnom režime.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nFyzické alebo virtuálne lokálne sériové rozhranie, napr. USB-sériový adaptér alebo zariadenie `socat`. Toto sa zvyčajne vyplní automaticky výberom známeho rozhrania.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nSériové pripojenie cez ESPHome Serial Proxy využívajúce UART vzdialeného ESP. Toto sa zvyčajne vyplní automaticky výberom známeho rozhrania.\n\nProtokol Vallox/Helios DIGIT vždy používa 9600 baud, 8N1.",
         "data": {
           "connection": "Sériové rozhranie alebo pripojenie k ventilačnej jednotke"
@@ -12,17 +12,28 @@
         }
       },
       "model": {
-        "title": "2 / 4 - Názov a model zariadenia",
-        "description": "Zadajte jedinečný názov / prefix entít a vyberte model na automatické predvyplnenie parametrov zariadenia (pre ručné zadanie zvoľte „Custom“).",
-        "data": {"entity_prefix": "Jedinečný názov (napr. „Vetranie“)", "device_model": "Model zariadenia"},
+        "title": "2 / 3 - Všeobecné nastavenia",
+        "description": "Zadajte jedinečný názov / prefix entít a vyberte model na automatické predvyplnenie parametrov zariadenia (pre ručné zadanie zvoľte „Custom“).\n\nZadajte parametre budovy na výpočet potreby vetrania. Možno ich neskôr zmeniť.",
+        "data": {
+          "entity_prefix": "Jedinečný názov (napr. „Vetranie“)",
+          "device_model": "Model vetracej jednotky",
+          "register_set": "Sada registrov",
+          "house_area": "Obytná plocha domu (m²)",
+          "house_volume": "Objem budovy (m³)",
+          "isolation_factor": "Faktor izolácie domu"
+        },
         "data_description": {
           "entity_prefix": "Pri konfigurácii viacerých zariadení musí byť jedinečný.",
-          "device_model": "Výberom modelu sa v ďalšom kroku predvyplnia parametre zariadenia."
+          "device_model": "Výberom modelu sa v ďalšom kroku predvyplnia parametre zariadenia.",
+          "register_set": "Vyberte sadu registrov, ktorú používa vetracia jednotka. Alternatívne teplotné registre používajte iba vtedy, ak štyri snímače teploty vzduchu používajú iné adresy registrov.",
+          "house_area": "Celková vykurovaná obytná plocha v metroch štvorcových.",
+          "house_volume": "Celkový objem vzduchu v budove v metroch kubických, napr. plocha × výška miestnosti.",
+          "isolation_factor": "Kvalita izolácie: 0,3 = dobrá, 0,4 = štandardná, 0,5 = slabá."
         }
       },
       "details": {
-        "title": "3 / 4 - Parametre zariadenia",
-        "description": "Nastavte parametre vetrania. Hodnoty boli predvyplnené podľa vybraného modelu a možno ich neskôr zmeniť.",
+        "title": "3 / 3 - Parametre zariadenia",
+        "description": "Vybraný model vetracej jednotky:<br/>{model}\n\nSkontrolujte alebo upravte technické parametre vetracej jednotky.",
         "data": {
           "airflow_per_mode": "Prietok vzduchu pre každý stupeň ventilátora (m³/h)",
           "power_per_mode": "Príkon pre každý stupeň ventilátora (W)",
@@ -36,59 +47,15 @@
           "heating_power": "Výkon predohrevného alebo dohrievacieho telesa vo wattoch."
         }
       },
-      "house": {
-        "title": "4 / 4 - Parametre budovy",
-        "description": "Zadajte parametre budovy na výpočet potreby vetrania. Možno ich neskôr zmeniť.",
-        "data": {"house_area": "Obytná plocha (m²)", "house_volume": "Objem budovy (m³)", "isolation_factor": "Faktor izolácie"},
-        "data_description": {
-          "house_area": "Celková vykurovaná obytná plocha v metroch štvorcových.",
-          "house_volume": "Celkový objem vzduchu v budove v metroch kubických, napr. plocha × výška miestnosti.",
-          "isolation_factor": "Kvalita izolácie: 0,3 = dobrá, 0,4 = štandardná, 0,5 = slabá."
-        }
-      }
-    },
-    "error": {
-      "cannot_connect": "K ventilačnej jednotke sa nedá pripojiť. Skontrolujte pripojenie a dostupnosť adaptéra.",
-      "connection_required": "Vyberte alebo zadajte pripojenie.",
-      "invalid_connection": "Pripojenie je neplatné. Použite `socket://host:port`, `/dev/...` alebo ESPHome Serial Proxy.",
-      "invalid_csv_count": "Vyžaduje sa presne 8 hodnôt, jedna pre každý stupeň ventilátora, oddelených čiarkami.",
-      "invalid_csv_values": "Všetky hodnoty musia byť celé čísla."
-    },
-    "abort": {"already_configured": "Toto zariadenie je už nakonfigurované."}
-  },
-  "options": {
-    "step": {
-      "init": {
-        "title": "1 / 2 - Pripojenie",
-        "description": "Vyberte sériové rozhranie, ktoré už Home Assistant pozná.\n\n**ALEBO**\n\nZadajte údaje pripojenia ručne v jednom z nasledujúcich formátov:\n\n- **socket://ip_adresa:port**\nTransparentné sériové pripojenie cez TCP, napr. sériový-Ethernet adaptér v transparentnom režime.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nFyzické alebo virtuálne lokálne sériové rozhranie, napr. USB-sériový adaptér alebo zariadenie `socat`. Toto sa zvyčajne vyplní automaticky výberom známeho rozhrania.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nSériové pripojenie cez ESPHome Serial Proxy využívajúce UART vzdialeného ESP. Toto sa zvyčajne vyplní automaticky výberom známeho rozhrania.",
+      "reconfigure": {
+        "title": "Znova nakonfigurovať pripojenie",
+        "description": "Vyberte sériové rozhranie, ktoré už Home Assistant pozná.\n\n**ALEBO**\n\nZadajte údaje pripojenia ručne v jednom z nasledujúcich formátov:\n\n- **socket://ip_adresa:port**\nTransparentné sériové pripojenie cez TCP, napr. sériový-Ethernet adaptér v transparentnom režime.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nFyzické alebo virtuálne lokálne sériové rozhranie, napr. USB-sériový adaptér alebo zariadenie `socat`. Toto sa zvyčajne vyplní automaticky výberom známeho rozhrania.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nSériové pripojenie cez ESPHome Serial Proxy využívajúce UART vzdialeného ESP. Toto sa zvyčajne vyplní automaticky výberom známeho rozhrania.\n\nProtokol Vallox/Helios DIGIT vždy používa 9600 baud, 8N1.",
         "data": {
           "connection": "Sériové rozhranie alebo pripojenie k ventilačnej jednotke"
         },
         "data_description": {
           "connection": "Napríklad: `socket://192.168.178.36:502`, `/dev/ttyUSB0` alebo `/dev/serial/by-id/...`."
         }
-      },
-      "advanced": {
-        "title": "2 / 2 - Rozšírené nastavenia",
-        "description": "Upravte parametre zariadenia a budovy používané na výpočty prietoku vzduchu, výkonu a potreby vetrania.",
-        "data": {
-          "airflow_per_mode": "Prietok vzduchu pre každý stupeň ventilátora (m³/h)",
-          "power_per_mode": "Príkon pre každý stupeň ventilátora (W)",
-          "ac_motors": "Moja vetracia jednotka je vybavená striedavými (AC) motormi ventilátorov",
-          "heating_power": "Výkon predohrevu/dohrevu (W)",
-          "house_area": "Obytná plocha (m²)",
-          "house_volume": "Objem budovy (m³)",
-          "isolation_factor": "Faktor izolácie"
-        },
-        "data_description": {
-          "airflow_per_mode": "Presne 8 celočíselných hodnôt oddelených čiarkami, jedna pre každý stupeň ventilátora (1–8), napr. „60,90,120,150,180,210,240,270“.",
-          "power_per_mode": "Presne 8 celočíselných hodnôt oddelených čiarkami, jedna pre každý stupeň ventilátora (1–8), napr. „10,18,25,34,50,75,117,185“.",
-          "ac_motors": "Túto možnosť aktivujte pri jednotkách s klasickými striedavými (AC) motormi ventilátorov namiesto motorov DC/EC. Nastavenia regulácie DC ventilátorov sa potom pri výpočte odhadovaného prietoku vzduchu a elektrického príkonu nezohľadňujú.",
-          "heating_power": "Výkon predohrevného alebo dohrievacieho telesa vo wattoch.",
-          "house_area": "Celková vykurovaná obytná plocha v metroch štvorcových.",
-          "house_volume": "Celkový objem vzduchu v budove v metroch kubických, napr. plocha × výška miestnosti.",
-          "isolation_factor": "Kvalita izolácie: 0,3 = dobrá, 0,4 = štandardná, 0,5 = slabá."
-        }
       }
     },
     "error": {
@@ -96,7 +63,63 @@
       "connection_required": "Vyberte alebo zadajte pripojenie.",
       "invalid_connection": "Pripojenie je neplatné. Použite `socket://host:port`, `/dev/...` alebo ESPHome Serial Proxy.",
       "invalid_csv_count": "Vyžaduje sa presne 8 hodnôt, jedna pre každý stupeň ventilátora, oddelených čiarkami.",
+      "invalid_csv_values": "Všetky hodnoty musia byť celé čísla.",
+      "connection_in_use": "Toto pripojenie už používa iná nakonfigurovaná vetracia jednotka.",
+      "invalid_entity_prefix": "Zadajte platný jedinečný názov zariadenia.",
+      "entity_prefix_in_use": "Tento názov zariadenia sa už používa."
+    },
+    "abort": {
+      "already_configured": "Toto zariadenie je už nakonfigurované."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "1 / 2 - Všeobecné nastavenia",
+        "description": "Vyberte model vetracej jednotky a sadu registrov a zadajte parametre budovy. Výberom iného preddefinovaného modelu sa v ďalšom kroku predvyplnia parametre zariadenia.",
+        "data": {
+          "device_model": "Model vetracej jednotky",
+          "register_set": "Sada registrov",
+          "house_area": "Obytná plocha domu (m²)",
+          "house_volume": "Objem budovy (m³)",
+          "isolation_factor": "Faktor izolácie domu"
+        },
+        "data_description": {
+          "device_model": "Aktuálne parametre zariadenia zostanú zachované, ak ponecháte rovnaký model alebo zvolíte Custom / Manual input.",
+          "register_set": "Vyberte sadu registrov, ktorú používa vetracia jednotka. Alternatívne teplotné registre používajte iba vtedy, ak štyri snímače teploty vzduchu používajú iné adresy registrov.",
+          "house_area": "Celková vykurovaná obytná plocha v metroch štvorcových.",
+          "house_volume": "Celkový objem vzduchu v budove v metroch kubických, napr. plocha × výška miestnosti.",
+          "isolation_factor": "Kvalita izolácie: 0,3 = dobrá, 0,4 = štandardná, 0,5 = slabá."
+        }
+      },
+      "details": {
+        "title": "2 / 2 - Parametre zariadenia",
+        "description": "Vybraný model vetracej jednotky:<br/>{model}\n\nSkontrolujte alebo upravte technické parametre vetracej jednotky.",
+        "data": {
+          "airflow_per_mode": "Prietok vzduchu pre každý stupeň ventilátora (m³/h)",
+          "power_per_mode": "Príkon pre každý stupeň ventilátora (W)",
+          "ac_motors": "Moja vetracia jednotka je vybavená striedavými (AC) motormi ventilátorov",
+          "heating_power": "Výkon predohrevu/dohrevu (W)"
+        },
+        "data_description": {
+          "airflow_per_mode": "Presne 8 celočíselných hodnôt oddelených čiarkami, jedna pre každý stupeň ventilátora (1–8), napr. „60,90,120,150,180,210,240,270“.",
+          "power_per_mode": "Presne 8 celočíselných hodnôt oddelených čiarkami, jedna pre každý stupeň ventilátora (1–8), napr. „10,18,25,34,50,75,117,185“.",
+          "ac_motors": "Túto možnosť aktivujte pri jednotkách s klasickými striedavými (AC) motormi ventilátorov namiesto motorov DC/EC. Nastavenia regulácie DC ventilátorov sa potom pri výpočte odhadovaného prietoku vzduchu a elektrického príkonu nezohľadňujú.",
+          "heating_power": "Výkon predohrevného alebo dohrievacieho telesa vo wattoch."
+        }
+      }
+    },
+    "error": {
+      "invalid_csv_count": "Vyžaduje sa presne 8 hodnôt, jedna pre každý stupeň ventilátora, oddelených čiarkami.",
       "invalid_csv_values": "Všetky hodnoty musia byť celé čísla."
+    }
+  },
+  "selector": {
+    "register_set": {
+      "options": {
+        "default": "Predvolené",
+        "alternative_temperature_registers": "Alternatívne teplotné registre"
+      }
     }
   },
   "entity": {

@@ -9,7 +9,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util import slugify
 
-from .constants import CONF_CONNECTION, DOMAIN
+from .connection import connection_in_use, connection_unique_id, effective_connection
+from .constants import CONF_CONNECTION, CONF_REGISTER_SET, DOMAIN, REGISTER_SET_DEFAULT
 from .coordinator import HeliosCoordinator
 from .device_info import get_entity_prefix
 from .schema import SERVICE_WRITE_VALUE_SCHEMA
@@ -133,7 +134,7 @@ async def async_migrate_entry(
     hass: HomeAssistant,
     entry: ConfigEntry,
 ) -> bool:
-    """Migrate legacy IP/port configuration to a connection URL."""
+    """Consolidate old connection settings, preserving all other values."""
     if entry.version > 2:
         _LOGGER.error(
             "Unsupported config entry version %s",
@@ -141,81 +142,59 @@ async def async_migrate_entry(
         )
         return False
 
-    if entry.version == 1:
-        old_data = dict(entry.data)
-        old_options = dict(entry.options)
+    # Only a backward-compatible minor version is needed. The old integration
+    # understands URLs in entry.data and can still use the migrated entry.
+    if entry.version == 2 and entry.minor_version >= 2:
+        return True
 
-        data = dict(old_data)
-        options = dict(old_options)
-
-        if CONF_CONNECTION not in data:
-            ip_address = old_data.get(CONF_IP_ADDRESS)
-            port = old_data.get(CONF_PORT)
-
-            if ip_address is not None and port is not None:
-                data[CONF_CONNECTION] = (
-                    f"socket://{ip_address}:{port}"
-                )
-
-        if (
-            CONF_CONNECTION not in options
-            and (
-                CONF_IP_ADDRESS in old_options
-                or CONF_PORT in old_options
-            )
-        ):
-            ip_address = old_options.get(
-                CONF_IP_ADDRESS,
-                old_data.get(CONF_IP_ADDRESS),
-            )
-            port = old_options.get(
-                CONF_PORT,
-                old_data.get(CONF_PORT),
-            )
-
-            if ip_address is not None and port is not None:
-                options[CONF_CONNECTION] = (
-                    f"socket://{ip_address}:{port}"
-                )
-
-        for store in (
-            data,
-            options,
-        ):
-            store.pop(
-                CONF_IP_ADDRESS,
-                None,
-            )
-            store.pop(
-                CONF_PORT,
-                None,
-            )
-
-        connection = options.get(
-            CONF_CONNECTION,
-            data.get(CONF_CONNECTION),
+    data = dict(entry.data)
+    options = dict(entry.options)
+    connection = effective_connection(data, options)
+    if not connection:
+        _LOGGER.error(
+            "Cannot migrate config entry %s: no valid legacy connection found",
+            entry.entry_id,
         )
+        return False
 
-        if not connection:
-            _LOGGER.error(
-                "Cannot migrate config entry %s: "
-                "no valid legacy connection found",
+    for store in (data, options):
+        for key in (CONF_CONNECTION, CONF_IP_ADDRESS, CONF_PORT):
+            store.pop(key, None)
+    data[CONF_CONNECTION] = connection
+    data.setdefault(CONF_REGISTER_SET, REGISTER_SET_DEFAULT)
+
+    # Old options flows changed the connection without changing the unique ID.
+    # Do not overwrite another entry's identity if old configurations conflict.
+    unique_id = entry.unique_id
+    try:
+        if not connection_in_use(
+            hass.config_entries.async_entries(DOMAIN),
+            connection,
+            exclude_entry_id=entry.entry_id,
+        ):
+            unique_id = connection_unique_id(connection)
+        else:
+            _LOGGER.warning(
+                "Connection for config entry %s conflicts with another entry; "
+                "keeping its unique ID. Use Reconfigure to resolve the conflict.",
                 entry.entry_id,
             )
-            return False
-
-        hass.config_entries.async_update_entry(
-            entry,
-            data=data,
-            options=options,
-            version=2,
+    except ValueError:
+        _LOGGER.warning(
+            "Connection for config entry %s is invalid; keeping its unique ID.",
+            entry.entry_id,
         )
 
-        _LOGGER.info(
-            "Migrated Helios/Vallox connection "
-            "to the new serialx connection format"
-        )
+    hass.config_entries.async_update_entry(
+        entry,
+        data=data,
+        options=options,
+        unique_id=unique_id,
+        version=2,
+        minor_version=2,
+    )
 
+    _LOGGER.info("Migrated Helios/Vallox connection settings")
     return True
 
 

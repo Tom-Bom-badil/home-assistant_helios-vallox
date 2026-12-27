@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "1 / 4 - Anslutning",
+        "title": "1 / 3 - Anslutning",
         "description": "Välj ett seriellt gränssnitt som Home Assistant redan känner till.\n\n**ELLER**\n\nAnge anslutningsdata manuellt i något av följande format:\n\n- **socket://ip_adress:port**\nTransparent seriell anslutning över TCP, t.ex. en seriell-till-Ethernet-adapter i transparent läge.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nFysiskt eller virtuellt lokalt seriellt gränssnitt, t.ex. en USB-till-seriell-adapter eller `socat`-enhet. Detta fylls vanligtvis i automatiskt när ett känt gränssnitt väljs.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nSeriell anslutning via en ESPHome Serial Proxy som använder en UART på en fjärr-ESP. Detta fylls vanligtvis i automatiskt när ett känt gränssnitt väljs.\n\nVallox/Helios DIGIT-protokollet använder alltid 9600 baud, 8N1.",
         "data": {
           "connection": "Seriellt gränssnitt eller anslutning till ventilationsaggregatet"
@@ -12,17 +12,28 @@
         }
       },
       "model": {
-        "title": "2 / 4 - Enhetsnamn och modell",
-        "description": "Ange ett unikt enhetsnamn / entitetsprefix och välj modell för att automatiskt förifylla enhetsparametrar (välj 'Custom' för manuell inmatning).",
-        "data": {"entity_prefix": "Unikt namn (t.ex. 'Ventilation')", "device_model": "Enhetsmodell"},
+        "title": "2 / 3 - Allmänna inställningar",
+        "description": "Ange ett unikt enhetsnamn / entitetsprefix och välj modell för att automatiskt förifylla enhetsparametrar (välj 'Custom' för manuell inmatning).\n\nAnge parametrarna för byggnaden för att beräkna ventilationsbehovet. De kan ändras senare.",
+        "data": {
+          "entity_prefix": "Unikt namn (t.ex. 'Ventilation')",
+          "device_model": "Ventilationsmodell",
+          "register_set": "Registeruppsättning",
+          "house_area": "Husets boyta (m²)",
+          "house_volume": "Byggnadsvolym (m³)",
+          "isolation_factor": "Husets isoleringsfaktor"
+        },
         "data_description": {
           "entity_prefix": "Måste vara unikt om flera enheter är konfigurerade.",
-          "device_model": "Val av modell förifyller enhetsparametrarna i nästa steg."
+          "device_model": "Val av modell förifyller enhetsparametrarna i nästa steg.",
+          "register_set": "Välj den registeruppsättning som ventilationsaggregatet använder. Använd alternativa temperaturregister endast om de fyra lufttemperaturgivarna använder andra registeradresser.",
+          "house_area": "Den uppvärmda boytan i kvadratmeter.",
+          "house_volume": "Byggnadens totala luftvolym i kubikmeter, t.ex. yta × rumshöjd.",
+          "isolation_factor": "Isoleringskvalitet: 0,3 = välisolerad, 0,4 = standard, 0,5 = dåligt isolerad."
         }
       },
       "details": {
-        "title": "3 / 4 - Enhetsparametrar",
-        "description": "Konfigurera ventilationsparametrarna. Värdena är förifyllda från den valda modellen och kan ändras senare.",
+        "title": "3 / 3 - Enhetsegenskaper",
+        "description": "Vald ventilationsmodell:<br/>{model}\n\nKontrollera eller ändra ventilationsaggregatets tekniska egenskaper.",
         "data": {
           "airflow_per_mode": "Luftflöde per fläkthastighet (m³/h)",
           "power_per_mode": "Effektförbrukning per fläkthastighet (W)",
@@ -36,59 +47,15 @@
           "heating_power": "Effekten för förvärmnings- eller eftervärmningselementet i watt."
         }
       },
-      "house": {
-        "title": "4 / 4 - Byggnadsparametrar",
-        "description": "Ange parametrarna för byggnaden för att beräkna ventilationsbehovet. De kan ändras senare.",
-        "data": {"house_area": "Boyta (m²)", "house_volume": "Byggnadsvolym (m³)", "isolation_factor": "Isoleringsfaktor"},
-        "data_description": {
-          "house_area": "Den uppvärmda boytan i kvadratmeter.",
-          "house_volume": "Byggnadens totala luftvolym i kubikmeter, t.ex. yta × rumshöjd.",
-          "isolation_factor": "Isoleringskvalitet: 0,3 = välisolerad, 0,4 = standard, 0,5 = dåligt isolerad."
-        }
-      }
-    },
-    "error": {
-      "cannot_connect": "Kan inte ansluta till ventilationsaggregatet. Kontrollera anslutningen och att adaptern är tillgänglig.",
-      "connection_required": "Välj eller ange en anslutning.",
-      "invalid_connection": "Anslutningen är ogiltig. Använd `socket://host:port`, `/dev/...` eller en ESPHome Serial Proxy.",
-      "invalid_csv_count": "Exakt 8 värden krävs, ett per fläkthastighet, separerade med kommatecken.",
-      "invalid_csv_values": "Alla värden måste vara heltal."
-    },
-    "abort": {"already_configured": "Den här enheten är redan konfigurerad."}
-  },
-  "options": {
-    "step": {
-      "init": {
-        "title": "1 / 2 - Anslutning",
-        "description": "Välj ett seriellt gränssnitt som Home Assistant redan känner till.\n\n**ELLER**\n\nAnge anslutningsdata manuellt i något av följande format:\n\n- **socket://ip_adress:port**\nTransparent seriell anslutning över TCP, t.ex. en seriell-till-Ethernet-adapter i transparent läge.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nFysiskt eller virtuellt lokalt seriellt gränssnitt, t.ex. en USB-till-seriell-adapter eller `socat`-enhet. Detta fylls vanligtvis i automatiskt när ett känt gränssnitt väljs.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nSeriell anslutning via en ESPHome Serial Proxy som använder en UART på en fjärr-ESP. Detta fylls vanligtvis i automatiskt när ett känt gränssnitt väljs.",
+      "reconfigure": {
+        "title": "Konfigurera om anslutningen",
+        "description": "Välj ett seriellt gränssnitt som Home Assistant redan känner till.\n\n**ELLER**\n\nAnge anslutningsdata manuellt i något av följande format:\n\n- **socket://ip_adress:port**\nTransparent seriell anslutning över TCP, t.ex. en seriell-till-Ethernet-adapter i transparent läge.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nFysiskt eller virtuellt lokalt seriellt gränssnitt, t.ex. en USB-till-seriell-adapter eller `socat`-enhet. Detta fylls vanligtvis i automatiskt när ett känt gränssnitt väljs.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nSeriell anslutning via en ESPHome Serial Proxy som använder en UART på en fjärr-ESP. Detta fylls vanligtvis i automatiskt när ett känt gränssnitt väljs.\n\nVallox/Helios DIGIT-protokollet använder alltid 9600 baud, 8N1.",
         "data": {
           "connection": "Seriellt gränssnitt eller anslutning till ventilationsaggregatet"
         },
         "data_description": {
           "connection": "Till exempel: `socket://192.168.178.36:502`, `/dev/ttyUSB0` eller `/dev/serial/by-id/...`."
         }
-      },
-      "advanced": {
-        "title": "2 / 2 - Avancerade inställningar",
-        "description": "Redigera enhets- och byggnadsparametrar som används för beräkningar av luftflöde, effekt och ventilationsbehov.",
-        "data": {
-          "airflow_per_mode": "Luftflöde per fläkthastighet (m³/h)",
-          "power_per_mode": "Effektförbrukning per fläkthastighet (W)",
-          "ac_motors": "Mitt ventilationsaggregat är utrustat med AC-fläktmotorer",
-          "heating_power": "För-/eftervärmningseffekt (W)",
-          "house_area": "Boyta (m²)",
-          "house_volume": "Byggnadsvolym (m³)",
-          "isolation_factor": "Isoleringsfaktor"
-        },
-        "data_description": {
-          "airflow_per_mode": "Exakt 8 heltalsvärden separerade med kommatecken, ett per fläkthastighet (1–8), t.ex. '60,90,120,150,180,210,240,270'.",
-          "power_per_mode": "Exakt 8 heltalsvärden separerade med kommatecken, ett per fläkthastighet (1–8), t.ex. '10,18,25,34,50,75,117,185'.",
-          "ac_motors": "Aktivera det här alternativet för aggregat med konventionella AC-fläktmotorer i stället för DC/EC-motorer. Inställningarna för DC-fläktarna ignoreras då vid beräkning av uppskattat luftflöde och elektrisk effekt.",
-          "heating_power": "Effekten för förvärmnings- eller eftervärmningselementet i watt.",
-          "house_area": "Den uppvärmda boytan i kvadratmeter.",
-          "house_volume": "Byggnadens totala luftvolym i kubikmeter, t.ex. yta × rumshöjd.",
-          "isolation_factor": "Isoleringskvalitet: 0,3 = välisolerad, 0,4 = standard, 0,5 = dåligt isolerad."
-        }
       }
     },
     "error": {
@@ -96,7 +63,63 @@
       "connection_required": "Välj eller ange en anslutning.",
       "invalid_connection": "Anslutningen är ogiltig. Använd `socket://host:port`, `/dev/...` eller en ESPHome Serial Proxy.",
       "invalid_csv_count": "Exakt 8 värden krävs, ett per fläkthastighet, separerade med kommatecken.",
+      "invalid_csv_values": "Alla värden måste vara heltal.",
+      "connection_in_use": "Den här anslutningen används redan av ett annat konfigurerat ventilationsaggregat.",
+      "invalid_entity_prefix": "Ange ett giltigt unikt enhetsnamn.",
+      "entity_prefix_in_use": "Detta enhetsnamn används redan."
+    },
+    "abort": {
+      "already_configured": "Den här enheten är redan konfigurerad."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "1 / 2 - Allmänna inställningar",
+        "description": "Välj ventilationsmodell och registeruppsättning och ange byggnadens parametrar. Om du väljer en annan fördefinierad modell fylls enhetsegenskaperna i i nästa steg.",
+        "data": {
+          "device_model": "Ventilationsmodell",
+          "register_set": "Registeruppsättning",
+          "house_area": "Husets boyta (m²)",
+          "house_volume": "Byggnadsvolym (m³)",
+          "isolation_factor": "Husets isoleringsfaktor"
+        },
+        "data_description": {
+          "device_model": "De aktuella enhetsegenskaperna behålls om du behåller samma modell eller väljer Custom / Manual input.",
+          "register_set": "Välj den registeruppsättning som ventilationsaggregatet använder. Använd alternativa temperaturregister endast om de fyra lufttemperaturgivarna använder andra registeradresser.",
+          "house_area": "Den uppvärmda boytan i kvadratmeter.",
+          "house_volume": "Byggnadens totala luftvolym i kubikmeter, t.ex. yta × rumshöjd.",
+          "isolation_factor": "Isoleringskvalitet: 0,3 = välisolerad, 0,4 = standard, 0,5 = dåligt isolerad."
+        }
+      },
+      "details": {
+        "title": "2 / 2 - Enhetsegenskaper",
+        "description": "Vald ventilationsmodell:<br/>{model}\n\nKontrollera eller ändra ventilationsaggregatets tekniska egenskaper.",
+        "data": {
+          "airflow_per_mode": "Luftflöde per fläkthastighet (m³/h)",
+          "power_per_mode": "Effektförbrukning per fläkthastighet (W)",
+          "ac_motors": "Mitt ventilationsaggregat är utrustat med AC-fläktmotorer",
+          "heating_power": "För-/eftervärmningseffekt (W)"
+        },
+        "data_description": {
+          "airflow_per_mode": "Exakt 8 heltalsvärden separerade med kommatecken, ett per fläkthastighet (1–8), t.ex. '60,90,120,150,180,210,240,270'.",
+          "power_per_mode": "Exakt 8 heltalsvärden separerade med kommatecken, ett per fläkthastighet (1–8), t.ex. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Aktivera det här alternativet för aggregat med konventionella AC-fläktmotorer i stället för DC/EC-motorer. Inställningarna för DC-fläktarna ignoreras då vid beräkning av uppskattat luftflöde och elektrisk effekt.",
+          "heating_power": "Effekten för förvärmnings- eller eftervärmningselementet i watt."
+        }
+      }
+    },
+    "error": {
+      "invalid_csv_count": "Exakt 8 värden krävs, ett per fläkthastighet, separerade med kommatecken.",
       "invalid_csv_values": "Alla värden måste vara heltal."
+    }
+  },
+  "selector": {
+    "register_set": {
+      "options": {
+        "default": "Standard",
+        "alternative_temperature_registers": "Alternativa temperaturregister"
+      }
     }
   },
   "entity": {

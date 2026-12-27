@@ -23,20 +23,24 @@ import serialx
 
 try:
     from .constants import ( # HA
-        REGISTERS_AND_COILS,
+        CONF_REGISTER_SET,
+        REGISTER_SET_DEFAULT,
         NTC5K_TEMPERATURES,
         BUS_ADDRESSES,
         FANSPEEDS,
         COMPONENT_FAULTS
     )
+    from .overrides import REGISTER_OVERRIDES, build_register_map
 except ImportError:
     from constants import ( # Shell / CLI for testing
-        REGISTERS_AND_COILS,
+        CONF_REGISTER_SET,
+        REGISTER_SET_DEFAULT,
         NTC5K_TEMPERATURES,
         BUS_ADDRESSES,
         FANSPEEDS,
         COMPONENT_FAULTS
     )
+    from overrides import REGISTER_OVERRIDES, build_register_map
 
 
 # CONSTS (seconds)
@@ -75,7 +79,14 @@ class HeliosBase:
         self._hass = hass
         self._ip = ip
         self._port = port
-        self._config_data = config_data or {}
+        # Register selection is separate from the calculation parameters.
+        self._config_data = dict(config_data or {})
+        register_set = self._config_data.pop(
+            CONF_REGISTER_SET, REGISTER_SET_DEFAULT
+        )
+        if register_set not in REGISTER_OVERRIDES:
+            self.logger.warning("Unknown register set %r; using default.", register_set)
+        self._registers_and_coils = build_register_map(register_set)
 
         # Backward-compatible transition:
         # Existing HA config entries still provide IP + port. Convert them
@@ -102,7 +113,7 @@ class HeliosBase:
         try:
             if not self._connect():
                 return {}
-            self._cache.pop(REGISTERS_AND_COILS[varname]["varid"], None)
+            self._cache.pop(self._registers_and_coils[varname]["varid"], None)
             value = self._performRead(varname)
             return {varname: value}
         except TransportError as e:
@@ -124,7 +135,7 @@ class HeliosBase:
                 return {}
             self._all_values, self._cache = {}, {}
             start_time = time.time()
-            for varname in REGISTERS_AND_COILS:
+            for varname in self._registers_and_coils:
                 value = self._performRead(varname)
                 self._all_values[varname] = value
             self._all_values = self._addCalculationsToReadings(self._all_values)
@@ -166,7 +177,7 @@ class HeliosBase:
             if not self._connect():
                 return False
             service_interval = self._all_values.get("service_interval")
-            current_a3 = self._cache.get(REGISTERS_AND_COILS["service_requested"]["varid"])
+            current_a3 = self._cache.get(self._registers_and_coils["service_requested"]["varid"])
             if service_interval is None:
                 self.logger.error("Service reminder reset failed: missing cached service_interval.")
                 return False
@@ -176,7 +187,7 @@ class HeliosBase:
             service_interval = int(service_interval)
             current_a3 = int(current_a3)
             # Clear only bit 7 (service reminder), preserve all other A3 indicator bits.
-            new_a3 = current_a3 & ~(1 << REGISTERS_AND_COILS["service_requested"]["bitposition"])
+            new_a3 = current_a3 & ~(1 << self._registers_and_coils["service_requested"]["bitposition"])
             self._logDebugOrDeveloperInfo(
                 "Resetting service reminder: service_interval=%s, A3 0x%02X -> 0x%02X",
                 service_interval,
@@ -185,19 +196,19 @@ class HeliosBase:
             )
             if not self._sendWriteSequence(
                 "service_due_months",
-                REGISTERS_AND_COILS["service_due_months"]["varid"],
+                self._registers_and_coils["service_due_months"]["varid"],
                 service_interval,
             ):
                 return False
             if not self._sendWriteSequence(
                 "reset_service_reminder",
-                REGISTERS_AND_COILS["service_requested"]["varid"],
+                self._registers_and_coils["service_requested"]["varid"],
                 new_a3,
             ):
                 return False
             self._all_values["service_due_months"] = service_interval
             self._all_values["service_requested"] = False
-            self._cache[REGISTERS_AND_COILS["service_requested"]["varid"]] = new_a3
+            self._cache[self._registers_and_coils["service_requested"]["varid"]] = new_a3
             return True
 
         except TransportError as e:
@@ -220,8 +231,8 @@ class HeliosBase:
 
     # read from a single register, cache registers containing single bits ('coils')
     def _performRead(self, varname):
-        varid = REGISTERS_AND_COILS[varname]["varid"]
-        if REGISTERS_AND_COILS[varname]["type"] == "bit" and varid in self._cache:
+        varid = self._registers_and_coils[varname]["varid"]
+        if self._registers_and_coils[varname]["type"] == "bit" and varid in self._cache:
             return self._convertFromRaw(varname, self._cache[varid])
         try:
             sender, receiver = BUS_ADDRESSES["_HA"], BUS_ADDRESSES["MB1"]
@@ -234,7 +245,7 @@ class HeliosBase:
                     continue
                 value = self._receiveTelegram(receiver, sender, varid)  # read response
                 if value is not None:
-                    if REGISTERS_AND_COILS[varname]["type"] == "bit":
+                    if self._registers_and_coils[varname]["type"] == "bit":
                         self._cache[varid] = value
                     if retry_count > 1:  # log multiple re-reads (a single one is ok)
                         self._logDebugOrDeveloperInfo(f"Retries for {varname}: {retry_count}.")
@@ -440,7 +451,7 @@ class HeliosBase:
     def _performWrite(self, varname, value):
         try:
             # preparations
-            vardef = REGISTERS_AND_COILS[varname]
+            vardef = self._registers_and_coils[varname]
             if vardef["type"] == "bit":
                 currentval = self._cache.get(vardef["varid"])
             else:
@@ -618,7 +629,7 @@ class HeliosBase:
 
     # return entity value from a raw int received from the bus
     def _convertFromRaw(self, varname, rawvalue):
-        vardef = REGISTERS_AND_COILS[varname]
+        vardef = self._registers_and_coils[varname]
         conversion_map = {
             "temperature": lambda v: int(NTC5K_TEMPERATURES[v]),
             "fanspeed": lambda v: int(FANSPEEDS.get(v, 1)),
@@ -629,17 +640,16 @@ class HeliosBase:
         return conversion_map.get(vardef["type"], lambda _: None)(rawvalue)
 
 
-    @staticmethod
-    def normalizeWriteValue(varname, value):
+    def normalizeWriteValue(self, varname, value):
         """Use the same value type for cached bit writes as for bus reads."""
-        if REGISTERS_AND_COILS[varname]["type"] == "bit":
+        if self._registers_and_coils[varname]["type"] == "bit":
             return str(value).lower() in {"true", "1", "on"}
         return value
 
 
     # return a raw value from int/bool for writing to the bus
     def _convertToRaw(self, varname, value, currentval):
-        vardef = REGISTERS_AND_COILS[varname]
+        vardef = self._registers_and_coils[varname]
         conversion_map = {
             "temperature": lambda v: int(NTC5K_TEMPERATURES.index(int(v))),
             "fanspeed": lambda v: int({v: k for k, v in FANSPEEDS.items()}.get(int(v), 0)),
@@ -760,23 +770,23 @@ class HeliosBase:
     # Plausibility checks before writing to the bus
     def _validateBeforeWrite(self, varname, value, min_value=None, max_value=None):
         # Check for valid variable name
-        if REGISTERS_AND_COILS.get(varname) is None:
+        if self._registers_and_coils.get(varname) is None:
             self.logger.error(f"Writing stopped: Invalid variable '{varname}'.")
             return False
 
         # Prevent writing to register 06h (may cause irrepairable damage)
-        if REGISTERS_AND_COILS[varname]["varid"] == 0x06:
+        if self._registers_and_coils[varname]["varid"] == 0x06:
             self.logger.critical("Writing stopped: 06h writes are prohibited.")
             return False
 
         # Prevent writing read-only variables
-        if REGISTERS_AND_COILS[varname]["write"] != True:
+        if self._registers_and_coils[varname]["write"] != True:
             self.logger.error(f"Writing stopped: '{varname}' is read-only.")
             return False
 
         # Make sure value is int or bool
         if not isinstance(value, (int, bool)):
-            if REGISTERS_AND_COILS[varname]["type"] == "bit":
+            if self._registers_and_coils[varname]["type"] == "bit":
                 if value in ['1', True, 'True', 'true', 'On', 'on', 'ON'] or \
                 value in ['0', False, 'False', 'false', 'Off', 'off', 'OFF']:
                     self.logger.debug(f"Valid bool '{value}' detected.")
@@ -788,7 +798,7 @@ class HeliosBase:
                 return False
 
         # Check if value is within allowed limits
-        if REGISTERS_AND_COILS[varname]["type"] != "bit" and min_value is not None and max_value is not None:
+        if self._registers_and_coils[varname]["type"] != "bit" and min_value is not None and max_value is not None:
             min_value = int(min_value)
             max_value = int(max_value)
             self.logger.debug(f"Validating '{varname}': value={value}, min={min_value}, max={max_value}")
@@ -831,6 +841,13 @@ def main():
         help="Port of the device (legacy shortcut)",
     )
 
+    parser.add_argument(
+        "--register-set",
+        choices=list(REGISTER_OVERRIDES),
+        default=REGISTER_SET_DEFAULT,
+        help="Register profile used for the ventilation unit",
+    )
+
     parser.add_argument("--read", type=str, help="Variable name to read")
     parser.add_argument("--readall", action="store_true", help="Read all values")
 
@@ -843,10 +860,11 @@ def main():
 
     args = parser.parse_args()
 
+    config_data = {CONF_REGISTER_SET: args.register_set}
     if args.connection:
-        helios = HeliosBase(connection=args.connection)
+        helios = HeliosBase(connection=args.connection, config_data=config_data)
     elif args.ip is not None and args.port is not None:
-        helios = HeliosBase(ip=args.ip, port=args.port)
+        helios = HeliosBase(ip=args.ip, port=args.port, config_data=config_data)
     else:
         parser.error(
             "Either --connection or both --ip and --port must be specified."
@@ -862,7 +880,7 @@ def main():
 
     elif args.write:
         varname, value = args.write
-        vardef = REGISTERS_AND_COILS.get(varname)
+        vardef = helios._registers_and_coils.get(varname)
 
         if vardef is not None:
             if (

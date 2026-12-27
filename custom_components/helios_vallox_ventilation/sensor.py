@@ -26,6 +26,8 @@ from .constants import (
     CONF_MAX_AIRFLOW,
     CONF_MAX_POWER,
     CONF_POWER_PER_MODE,
+    CONF_REGISTER_SET,
+    REGISTER_SET_DEFAULT,
     CUSTOM_MODEL,
     DEFAULT_ENTITY_PREFIX,
 )
@@ -208,6 +210,9 @@ class HeliosConfigurationSensor(SensorEntity):
             "device_model": self._get_entry_value(
                 CONF_DEVICE_MODEL,
                 CUSTOM_MODEL,
+            ),
+            "register_set": self._get_entry_value(
+                CONF_REGISTER_SET, REGISTER_SET_DEFAULT,
             ),
             "house_area": self._as_float_or_none(
                 self._get_entry_value(CONF_HOUSE_AREA)

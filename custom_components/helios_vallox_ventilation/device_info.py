@@ -36,7 +36,10 @@ def build_entity_id(entity_domain: str, entry: ConfigEntry, entity_key: str) -> 
 
 def build_device_info(entry: ConfigEntry) -> DeviceInfo:
     """Build device info for one configured ventilation unit."""
-    model = entry.data.get(CONF_DEVICE_MODEL, CUSTOM_MODEL)
+    model = entry.options.get(
+        CONF_DEVICE_MODEL,
+        entry.data.get(CONF_DEVICE_MODEL, CUSTOM_MODEL),
+    )
     return DeviceInfo(
         identifiers={(DOMAIN, entry.entry_id)},
         manufacturer="Helios/Vallox",

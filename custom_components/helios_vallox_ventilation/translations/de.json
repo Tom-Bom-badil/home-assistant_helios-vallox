@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "1 / 4 - Verbindung",
+        "title": "1 / 3 - Verbindung",
         "description": "Wählen Sie eine Home Assistant bereits bekannte serielle Schnittstelle aus.\n\n**ODER**\n\nGeben Sie die Verbindungsdaten manuell in einem der folgenden Formate ein:\n\n- **socket://ip_adresse:port**\nTransparente serielle Verbindung über TCP, z. B. ein Seriell-Ethernet-Adapter im transparenten Modus.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nPhysische oder virtuelle lokale serielle Schnittstelle, z. B. ein USB-Seriell-Adapter oder `socat`-Gerät. Dies wird normalerweise automatisch ausgefüllt, wenn eine bekannte Schnittstelle ausgewählt wird.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nSerielle Verbindung über einen ESPHome Serial Proxy unter Verwendung eines UART-Ports auf einem entfernten ESP. Dies wird normalerweise automatisch ausgefüllt, wenn eine bekannte Schnittstelle ausgewählt wird.\n\nDas Vallox/Helios DIGIT-Protokoll verwendet immer 9600 Baud, 8N1.",
         "data": {
           "connection": "Serielle Schnittstelle oder Verbindung zur Lüftungsanlage"
@@ -12,17 +12,28 @@
         }
       },
       "model": {
-        "title": "2 / 4 - Gerätename und -modell",
-        "description": "Wählen Sie einen eindeutigen Gerätenamen / Entity Prefix und Ihr Lüftungsmodell (oder 'Custom' für manuelle Eingabe).",
-        "data": {"entity_prefix": "Eindeutiger Name (z.B. 'KWL')", "device_model": "Gerätemodell"},
+        "title": "2 / 3 - Allgemeine Einstellungen",
+        "description": "Wählen Sie einen eindeutigen Gerätenamen / Entity Prefix und Ihr Lüftungsmodell (oder 'Custom' für manuelle Eingabe).\n\nGeben Sie die Parameter Ihres Gebäudes zur Berechnung des Lüftungsbedarfs ein. Kann später erneut geändert werden.",
+        "data": {
+          "entity_prefix": "Eindeutiger Name (z.B. 'KWL')",
+          "device_model": "Lüftungsanlagenmodell",
+          "register_set": "Registersatz",
+          "house_area": "Wohnfläche des Hauses (m²)",
+          "house_volume": "Gebäudevolumen (m³)",
+          "isolation_factor": "Dämmfaktor des Hauses"
+        },
         "data_description": {
           "entity_prefix": "Darf bei mehreren Geräten nur einmal existieren - dann z.B. 'KWL Keller', 'KWL oben' usw.",
-          "device_model": "Die Auswahl eines Modells belegt die Geräteparameter im nächsten Schritt vor."
+          "device_model": "Die Auswahl eines Modells belegt die Geräteparameter im nächsten Schritt vor.",
+          "register_set": "Wähle den Registersatz deiner Lüftungsanlage. Verwende alternative Temperaturregister nur, wenn die vier Lufttemperaturfühler andere Registeradressen verwenden.",
+          "house_area": "Die gesamte beheizte Wohnfläche in Quadratmetern.",
+          "house_volume": "Das gesamte Luftvolumen des Gebäudes in Kubikmetern, z. B. Fläche × Raumhöhe.",
+          "isolation_factor": "Dämmqualität: 0,3 = gut gedämmt, 0,4 = Standard, 0,5 = schlecht gedämmt."
         }
       },
       "details": {
-        "title": "3 / 4 - Geräteparameter",
-        "description": "Konfigurieren Sie die Lüftungsparameter. Die Werte wurden anhand des gewählten Modells vorbelegt. Kann später erneut geändert werden.",
+        "title": "3 / 3 - Geräteparameter",
+        "description": "Ausgewähltes Lüftungsanlagenmodell:<br/>{model}\n\nPrüfe oder passe die technischen Parameter der Lüftungsanlage an.",
         "data": {
           "airflow_per_mode": "Luftmenge pro Lüftungsstufe (m³/h)",
           "power_per_mode": "Elektrische Leistung pro Lüftungsstufe (W)",
@@ -36,14 +47,14 @@
           "heating_power": "Leistung des Vor- oder Nachheizers in Watt."
         }
       },
-      "house": {
-        "title": "4 / 4 - Gebäudeparameter",
-        "description": "Geben Sie die Parameter Ihres Gebäudes zur Berechnung des Lüftungsbedarfs ein. Kann später erneut geändert werden.",
-        "data": {"house_area": "Wohnfläche (m²)", "house_volume": "Gebäudevolumen (m³)", "isolation_factor": "Dämmfaktor"},
+      "reconfigure": {
+        "title": "Verbindung neu konfigurieren",
+        "description": "Wählen Sie eine Home Assistant bereits bekannte serielle Schnittstelle aus.\n\n**ODER**\n\nGeben Sie die Verbindungsdaten manuell in einem der folgenden Formate ein:\n\n- **socket://ip_adresse:port**\nTransparente serielle Verbindung über TCP, z. B. ein Seriell-Ethernet-Adapter im transparenten Modus.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nPhysische oder virtuelle lokale serielle Schnittstelle, z. B. ein USB-Seriell-Adapter oder `socat`-Gerät. Dies wird normalerweise automatisch ausgefüllt, wenn eine bekannte Schnittstelle ausgewählt wird.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nSerielle Verbindung über einen ESPHome Serial Proxy unter Verwendung eines UART-Ports auf einem entfernten ESP. Dies wird normalerweise automatisch ausgefüllt, wenn eine bekannte Schnittstelle ausgewählt wird.\n\nDas Vallox/Helios DIGIT-Protokoll verwendet immer 9600 Baud, 8N1.",
+        "data": {
+          "connection": "Serielle Schnittstelle oder Verbindung zur Lüftungsanlage"
+        },
         "data_description": {
-          "house_area": "Die gesamte beheizte Wohnfläche in Quadratmetern (z.B. 143).",
-          "house_volume": "Das gesamte Luftvolumen des Gebäudes in Kubikmetern (Fläche x Raumhöhe, z.B. 384).",
-          "isolation_factor": "Dämmqualität: 0,3 = gut gedämmt, 0,4 = Standard, 0,5 = schlecht gedämmt."
+          "connection": "Zum Beispiel: `socket://192.168.178.36:502`, `/dev/ttyUSB0` oder `/dev/serial/by-id/...`."
         }
       }
     },
@@ -52,51 +63,63 @@
       "connection_required": "Wählen Sie eine Verbindung aus oder geben Sie eine ein.",
       "invalid_connection": "Die Verbindung ist ungültig. Verwenden Sie `socket://host:port`, `/dev/...` oder einen ESPHome Serial Proxy.",
       "invalid_csv_count": "Es werden genau 8 Werte benötigt (je einer pro Lüftungsstufe), kommagetrennt.",
-      "invalid_csv_values": "Alle Werte müssen ganze Zahlen sein."
+      "invalid_csv_values": "Alle Werte müssen ganze Zahlen sein.",
+      "connection_in_use": "Diese Verbindung wird bereits von einer anderen konfigurierten Lüftungsanlage verwendet.",
+      "invalid_entity_prefix": "Gib einen gültigen eindeutigen Gerätenamen ein.",
+      "entity_prefix_in_use": "Dieser Gerätename wird bereits verwendet."
     },
-    "abort": {"already_configured": "Dieses Gerät ist bereits konfiguriert."}
+    "abort": {
+      "already_configured": "Dieses Gerät ist bereits konfiguriert."
+    }
   },
   "options": {
     "step": {
       "init": {
-        "title": "1 / 2 - Verbindung",
-        "description": "Wählen Sie eine Home Assistant bereits bekannte serielle Schnittstelle aus.\n\n**ODER**\n\nGeben Sie die Verbindungsdaten manuell in einem der folgenden Formate ein:\n\n- **socket://ip_adresse:port**\nTransparente serielle Verbindung über TCP, z. B. ein Seriell-Ethernet-Adapter im transparenten Modus.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nPhysische oder virtuelle lokale serielle Schnittstelle, z. B. ein USB-Seriell-Adapter oder `socat`-Gerät. Dies wird normalerweise automatisch ausgefüllt, wenn eine bekannte Schnittstelle ausgewählt wird.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nSerielle Verbindung über einen ESPHome Serial Proxy unter Verwendung eines UART-Ports auf einem entfernten ESP. Dies wird normalerweise automatisch ausgefüllt, wenn eine bekannte Schnittstelle ausgewählt wird.",
+        "title": "1 / 2 - Allgemeine Einstellungen",
+        "description": "Wähle das Lüftungsanlagenmodell und den Registersatz und gib die Gebäudeparameter ein. Bei der Auswahl eines anderen vordefinierten Modells werden die Geräteparameter im nächsten Schritt vorausgefüllt.",
         "data": {
-          "connection": "Serielle Schnittstelle oder Verbindung zur Lüftungsanlage"
+          "device_model": "Lüftungsanlagenmodell",
+          "register_set": "Registersatz",
+          "house_area": "Wohnfläche des Hauses (m²)",
+          "house_volume": "Gebäudevolumen (m³)",
+          "isolation_factor": "Dämmfaktor des Hauses"
         },
         "data_description": {
-          "connection": "Zum Beispiel: `socket://192.168.178.36:502`, `/dev/ttyUSB0` oder `/dev/serial/by-id/...`."
+          "device_model": "Bei unverändertem Modell oder bei Auswahl von Custom / Manual input bleiben die bisherigen Geräteparameter erhalten.",
+          "register_set": "Wähle den Registersatz deiner Lüftungsanlage. Verwende alternative Temperaturregister nur, wenn die vier Lufttemperaturfühler andere Registeradressen verwenden.",
+          "house_area": "Die gesamte beheizte Wohnfläche in Quadratmetern.",
+          "house_volume": "Das gesamte Luftvolumen des Gebäudes in Kubikmetern, z. B. Fläche × Raumhöhe.",
+          "isolation_factor": "Dämmqualität: 0,3 = gut gedämmt, 0,4 = Standard, 0,5 = schlecht gedämmt."
         }
       },
-      "advanced": {
-        "title": "2 / 2 - Erweiterte Einstellungen",
-        "description": "Bearbeiten Sie die Geräte- und Gebäudeparameter für Luftmengen-, Leistungs- und Lüftungsbedarfsberechnungen.",
+      "details": {
+        "title": "2 / 2 - Geräteparameter",
+        "description": "Ausgewähltes Lüftungsanlagenmodell:<br/>{model}\n\nPrüfe oder passe die technischen Parameter der Lüftungsanlage an.",
         "data": {
           "airflow_per_mode": "Luftmenge pro Lüftungsstufe (m³/h)",
           "power_per_mode": "Elektrische Leistung pro Lüftungsstufe (W)",
           "ac_motors": "Meine Lüftungsanlage ist mit AC-Lüftermotoren ausgestattet",
-          "heating_power": "Vor-/Nachheizleistung (W)",
-          "house_area": "Wohnfläche (m²)",
-          "house_volume": "Gebäudevolumen (m³)",
-          "isolation_factor": "Dämmfaktor"
+          "heating_power": "Vor-/Nachheizleistung (W)"
         },
         "data_description": {
           "airflow_per_mode": "Genau 8 ganzzahlige Werte, kommagetrennt, je einer pro Lüftungsstufe 1–8. Beispiel: 60,90,120,150,180,210,240,270",
           "power_per_mode": "Genau 8 ganzzahlige Werte, kommagetrennt, je einer pro Lüftungsstufe 1–8. Beispiel: 10,18,25,34,50,75,117,185",
           "ac_motors": "Aktivieren Sie diese Option bei Geräten mit herkömmlichen Wechselstrommotoren anstelle von DC-/EC-Motoren. Die DC-Lüftereinstellungen werden dann bei der Berechnung des geschätzten Luftvolumenstroms und der elektrischen Leistungsaufnahme nicht berücksichtigt.",
-          "heating_power": "Leistung des Vor- oder Nachheizers in Watt.",
-          "house_area": "Die gesamte beheizte Wohnfläche in Quadratmetern.",
-          "house_volume": "Das gesamte Luftvolumen des Gebäudes in Kubikmetern, z. B. Fläche × Raumhöhe.",
-          "isolation_factor": "Dämmqualität: 0,3 = gut gedämmt, 0,4 = Standard, 0,5 = schlecht gedämmt."
+          "heating_power": "Leistung des Vor- oder Nachheizers in Watt."
         }
       }
     },
     "error": {
-      "cannot_connect": "Verbindung fehlgeschlagen. Bitte die Verbindung und die Erreichbarkeit des Adapters prüfen.",
-      "connection_required": "Wählen Sie eine Verbindung aus oder geben Sie eine ein.",
-      "invalid_connection": "Die Verbindung ist ungültig. Verwenden Sie `socket://host:port`, `/dev/...` oder einen ESPHome Serial Proxy.",
       "invalid_csv_count": "Es werden genau 8 Werte benötigt, je einer pro Lüftungsstufe, kommagetrennt.",
       "invalid_csv_values": "Alle Werte müssen ganze Zahlen sein."
+    }
+  },
+  "selector": {
+    "register_set": {
+      "options": {
+        "default": "Standard",
+        "alternative_temperature_registers": "Alternative Temperaturregister"
+      }
     }
   },
   "entity": {

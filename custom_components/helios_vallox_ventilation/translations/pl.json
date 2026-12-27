@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "1 / 4 - Połączenie",
+        "title": "1 / 3 - Połączenie",
         "description": "Wybierz interfejs szeregowy już znany Home Assistant.\n\n**LUB**\n\nWprowadź ręcznie dane połączenia w jednym z następujących formatów:\n\n- **socket://adres_ip:port**\nPrzezroczyste połączenie szeregowe przez TCP, np. adapter szeregowy-Ethernet w trybie transparentnym.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nFizyczny lub wirtualny lokalny interfejs szeregowy, np. adapter USB-szeregowy lub urządzenie `socat`. To pole jest zwykle wypełniane automatycznie po wybraniu znanego interfejsu.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nPołączenie szeregowe przez ESPHome Serial Proxy wykorzystujące UART zdalnego ESP. To pole jest zwykle wypełniane automatycznie po wybraniu znanego interfejsu.\n\nProtokół Vallox/Helios DIGIT zawsze używa 9600 baud, 8N1.",
         "data": {
           "connection": "Interfejs szeregowy lub połączenie z centralą wentylacyjną"
@@ -12,17 +12,28 @@
         }
       },
       "model": {
-        "title": "2 / 4 - Nazwa i model urządzenia",
-        "description": "Wprowadź unikalną nazwę / prefiks encji i wybierz model, aby automatycznie uzupełnić parametry urządzenia (wybierz 'Custom' dla wpisu ręcznego).",
-        "data": {"entity_prefix": "Unikalna nazwa (np. 'Wentylacja')", "device_model": "Model urządzenia"},
+        "title": "2 / 3 - Ustawienia ogólne",
+        "description": "Wprowadź unikalną nazwę / prefiks encji i wybierz model, aby automatycznie uzupełnić parametry urządzenia (wybierz 'Custom' dla wpisu ręcznego).\n\nWprowadź parametry budynku do obliczenia zapotrzebowania na wentylację. Można je później zmienić.",
+        "data": {
+          "entity_prefix": "Unikalna nazwa (np. 'Wentylacja')",
+          "device_model": "Model centrali wentylacyjnej",
+          "register_set": "Zestaw rejestrów",
+          "house_area": "Powierzchnia mieszkalna domu (m²)",
+          "house_volume": "Kubatura budynku (m³)",
+          "isolation_factor": "Współczynnik izolacji domu"
+        },
         "data_description": {
           "entity_prefix": "Musi być unikalna, jeśli skonfigurowano kilka urządzeń.",
-          "device_model": "Wybór modelu wstępnie uzupełni parametry urządzenia w następnym kroku."
+          "device_model": "Wybór modelu wstępnie uzupełni parametry urządzenia w następnym kroku.",
+          "register_set": "Wybierz zestaw rejestrów używany przez centralę wentylacyjną. Alternatywnych rejestrów temperatury używaj tylko wtedy, gdy cztery czujniki temperatury powietrza korzystają z innych adresów rejestrów.",
+          "house_area": "Ogrzewana powierzchnia mieszkalna w metrach kwadratowych.",
+          "house_volume": "Całkowita objętość powietrza w budynku w metrach sześciennych, np. powierzchnia × wysokość pomieszczenia.",
+          "isolation_factor": "Jakość izolacji: 0,3 = dobra, 0,4 = standardowa, 0,5 = słaba."
         }
       },
       "details": {
-        "title": "3 / 4 - Parametry urządzenia",
-        "description": "Skonfiguruj parametry wentylacji. Wartości zostały wstępnie uzupełnione na podstawie wybranego modelu i można je później zmienić.",
+        "title": "3 / 3 - Parametry urządzenia",
+        "description": "Wybrany model centrali wentylacyjnej:<br/>{model}\n\nSprawdź lub zmień parametry techniczne centrali wentylacyjnej.",
         "data": {
           "airflow_per_mode": "Przepływ powietrza dla każdego stopnia wentylatora (m³/h)",
           "power_per_mode": "Pobór mocy dla każdego stopnia wentylatora (W)",
@@ -36,59 +47,15 @@
           "heating_power": "Moc nagrzewnicy wstępnej lub wtórnej w watach."
         }
       },
-      "house": {
-        "title": "4 / 4 - Parametry budynku",
-        "description": "Wprowadź parametry budynku do obliczenia zapotrzebowania na wentylację. Można je później zmienić.",
-        "data": {"house_area": "Powierzchnia mieszkalna (m²)", "house_volume": "Kubatura budynku (m³)", "isolation_factor": "Współczynnik izolacji"},
-        "data_description": {
-          "house_area": "Ogrzewana powierzchnia mieszkalna w metrach kwadratowych.",
-          "house_volume": "Całkowita objętość powietrza w budynku w metrach sześciennych, np. powierzchnia × wysokość pomieszczenia.",
-          "isolation_factor": "Jakość izolacji: 0,3 = dobra, 0,4 = standardowa, 0,5 = słaba."
-        }
-      }
-    },
-    "error": {
-      "cannot_connect": "Nie można połączyć się z centralą wentylacyjną. Sprawdź połączenie i dostępność adaptera.",
-      "connection_required": "Wybierz lub wprowadź połączenie.",
-      "invalid_connection": "Połączenie jest nieprawidłowe. Użyj `socket://host:port`, `/dev/...` lub ESPHome Serial Proxy.",
-      "invalid_csv_count": "Wymaganych jest dokładnie 8 wartości, po jednej dla każdego stopnia wentylatora, oddzielonych przecinkami.",
-      "invalid_csv_values": "Wszystkie wartości muszą być liczbami całkowitymi."
-    },
-    "abort": {"already_configured": "To urządzenie jest już skonfigurowane."}
-  },
-  "options": {
-    "step": {
-      "init": {
-        "title": "1 / 2 - Połączenie",
-        "description": "Wybierz interfejs szeregowy już znany Home Assistant.\n\n**LUB**\n\nWprowadź ręcznie dane połączenia w jednym z następujących formatów:\n\n- **socket://adres_ip:port**\nPrzezroczyste połączenie szeregowe przez TCP, np. adapter szeregowy-Ethernet w trybie transparentnym.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nFizyczny lub wirtualny lokalny interfejs szeregowy, np. adapter USB-szeregowy lub urządzenie `socat`. To pole jest zwykle wypełniane automatycznie po wybraniu znanego interfejsu.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nPołączenie szeregowe przez ESPHome Serial Proxy wykorzystujące UART zdalnego ESP. To pole jest zwykle wypełniane automatycznie po wybraniu znanego interfejsu.",
+      "reconfigure": {
+        "title": "Skonfiguruj ponownie połączenie",
+        "description": "Wybierz interfejs szeregowy już znany Home Assistant.\n\n**LUB**\n\nWprowadź ręcznie dane połączenia w jednym z następujących formatów:\n\n- **socket://adres_ip:port**\nPrzezroczyste połączenie szeregowe przez TCP, np. adapter szeregowy-Ethernet w trybie transparentnym.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nFizyczny lub wirtualny lokalny interfejs szeregowy, np. adapter USB-szeregowy lub urządzenie `socat`. To pole jest zwykle wypełniane automatycznie po wybraniu znanego interfejsu.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nPołączenie szeregowe przez ESPHome Serial Proxy wykorzystujące UART zdalnego ESP. To pole jest zwykle wypełniane automatycznie po wybraniu znanego interfejsu.\n\nProtokół Vallox/Helios DIGIT zawsze używa 9600 baud, 8N1.",
         "data": {
           "connection": "Interfejs szeregowy lub połączenie z centralą wentylacyjną"
         },
         "data_description": {
           "connection": "Na przykład: `socket://192.168.178.36:502`, `/dev/ttyUSB0` lub `/dev/serial/by-id/...`."
         }
-      },
-      "advanced": {
-        "title": "2 / 2 - Ustawienia zaawansowane",
-        "description": "Edytuj parametry urządzenia i budynku używane do obliczeń przepływu powietrza, mocy i zapotrzebowania na wentylację.",
-        "data": {
-          "airflow_per_mode": "Przepływ powietrza dla każdego stopnia wentylatora (m³/h)",
-          "power_per_mode": "Pobór mocy dla każdego stopnia wentylatora (W)",
-          "ac_motors": "Moja centrala wentylacyjna jest wyposażona w silniki wentylatorów AC",
-          "heating_power": "Moc nagrzewnicy wstępnej/dogrzewania (W)",
-          "house_area": "Powierzchnia mieszkalna (m²)",
-          "house_volume": "Kubatura budynku (m³)",
-          "isolation_factor": "Współczynnik izolacji"
-        },
-        "data_description": {
-          "airflow_per_mode": "Dokładnie 8 wartości całkowitych oddzielonych przecinkami, po jednej dla każdego stopnia wentylatora (1–8), np. '60,90,120,150,180,210,240,270'.",
-          "power_per_mode": "Dokładnie 8 wartości całkowitych oddzielonych przecinkami, po jednej dla każdego stopnia wentylatora (1–8), np. '10,18,25,34,50,75,117,185'.",
-          "ac_motors": "Włącz tę opcję w przypadku central z tradycyjnymi silnikami wentylatorów prądu przemiennego (AC) zamiast silników DC/EC. Ustawienia regulacji wentylatorów DC będą wtedy pomijane przy obliczaniu szacowanego przepływu powietrza i poboru mocy elektrycznej.",
-          "heating_power": "Moc nagrzewnicy wstępnej lub wtórnej w watach.",
-          "house_area": "Ogrzewana powierzchnia mieszkalna w metrach kwadratowych.",
-          "house_volume": "Całkowita objętość powietrza w budynku w metrach sześciennych, np. powierzchnia × wysokość pomieszczenia.",
-          "isolation_factor": "Jakość izolacji: 0,3 = dobra, 0,4 = standardowa, 0,5 = słaba."
-        }
       }
     },
     "error": {
@@ -96,7 +63,63 @@
       "connection_required": "Wybierz lub wprowadź połączenie.",
       "invalid_connection": "Połączenie jest nieprawidłowe. Użyj `socket://host:port`, `/dev/...` lub ESPHome Serial Proxy.",
       "invalid_csv_count": "Wymaganych jest dokładnie 8 wartości, po jednej dla każdego stopnia wentylatora, oddzielonych przecinkami.",
+      "invalid_csv_values": "Wszystkie wartości muszą być liczbami całkowitymi.",
+      "connection_in_use": "To połączenie jest już używane przez inną skonfigurowaną centralę wentylacyjną.",
+      "invalid_entity_prefix": "Wprowadź prawidłową unikalną nazwę urządzenia.",
+      "entity_prefix_in_use": "Ta nazwa urządzenia jest już używana."
+    },
+    "abort": {
+      "already_configured": "To urządzenie jest już skonfigurowane."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "1 / 2 - Ustawienia ogólne",
+        "description": "Wybierz model centrali wentylacyjnej i zestaw rejestrów oraz wprowadź parametry budynku. Wybranie innego predefiniowanego modelu uzupełni parametry urządzenia w następnym kroku.",
+        "data": {
+          "device_model": "Model centrali wentylacyjnej",
+          "register_set": "Zestaw rejestrów",
+          "house_area": "Powierzchnia mieszkalna domu (m²)",
+          "house_volume": "Kubatura budynku (m³)",
+          "isolation_factor": "Współczynnik izolacji domu"
+        },
+        "data_description": {
+          "device_model": "Bieżące parametry urządzenia pozostają bez zmian, jeśli zachowasz ten sam model lub wybierzesz Custom / Manual input.",
+          "register_set": "Wybierz zestaw rejestrów używany przez centralę wentylacyjną. Alternatywnych rejestrów temperatury używaj tylko wtedy, gdy cztery czujniki temperatury powietrza korzystają z innych adresów rejestrów.",
+          "house_area": "Ogrzewana powierzchnia mieszkalna w metrach kwadratowych.",
+          "house_volume": "Całkowita objętość powietrza w budynku w metrach sześciennych, np. powierzchnia × wysokość pomieszczenia.",
+          "isolation_factor": "Jakość izolacji: 0,3 = dobra, 0,4 = standardowa, 0,5 = słaba."
+        }
+      },
+      "details": {
+        "title": "2 / 2 - Parametry urządzenia",
+        "description": "Wybrany model centrali wentylacyjnej:<br/>{model}\n\nSprawdź lub zmień parametry techniczne centrali wentylacyjnej.",
+        "data": {
+          "airflow_per_mode": "Przepływ powietrza dla każdego stopnia wentylatora (m³/h)",
+          "power_per_mode": "Pobór mocy dla każdego stopnia wentylatora (W)",
+          "ac_motors": "Moja centrala wentylacyjna jest wyposażona w silniki wentylatorów AC",
+          "heating_power": "Moc nagrzewnicy wstępnej/dogrzewania (W)"
+        },
+        "data_description": {
+          "airflow_per_mode": "Dokładnie 8 wartości całkowitych oddzielonych przecinkami, po jednej dla każdego stopnia wentylatora (1–8), np. '60,90,120,150,180,210,240,270'.",
+          "power_per_mode": "Dokładnie 8 wartości całkowitych oddzielonych przecinkami, po jednej dla każdego stopnia wentylatora (1–8), np. '10,18,25,34,50,75,117,185'.",
+          "ac_motors": "Włącz tę opcję w przypadku central z tradycyjnymi silnikami wentylatorów prądu przemiennego (AC) zamiast silników DC/EC. Ustawienia regulacji wentylatorów DC będą wtedy pomijane przy obliczaniu szacowanego przepływu powietrza i poboru mocy elektrycznej.",
+          "heating_power": "Moc nagrzewnicy wstępnej lub wtórnej w watach."
+        }
+      }
+    },
+    "error": {
+      "invalid_csv_count": "Wymaganych jest dokładnie 8 wartości, po jednej dla każdego stopnia wentylatora, oddzielonych przecinkami.",
       "invalid_csv_values": "Wszystkie wartości muszą być liczbami całkowitymi."
+    }
+  },
+  "selector": {
+    "register_set": {
+      "options": {
+        "default": "Domyślny",
+        "alternative_temperature_registers": "Alternatywne rejestry temperatury"
+      }
     }
   },
   "entity": {

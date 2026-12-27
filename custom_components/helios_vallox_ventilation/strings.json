@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "1 / 4 - Connection",
+        "title": "1 / 3 - Connection",
         "description": "Pick a serial interface already known to Home Assistant.\n\n**OR**\n\nEnter the connection data manually in one of the following formats:\n\n- **socket://ip_address:port**\nTransparent serial connection over TCP, e.g. a serial-to-Ethernet adapter in transparent mode.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nPhysical or virtual local serial interface, e.g. a USB-to-serial adapter or `socat` device. This is usually auto-filled by selecting a known interface.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nSerial connection via an ESPHome Serial Proxy using a remote ESP UART. This is usually auto-filled by selecting a known interface.\n\nThe Vallox/Helios DIGIT protocol always uses 9600 baud, 8N1.",
         "data": {
           "connection": "Serial interface or connection to the ventilation unit"
@@ -12,17 +12,28 @@
         }
       },
       "model": {
-        "title": "2 / 4 - Device Name and Model",
-        "description": "Enter a unique device name / entities prefix, and select your model to auto-populate device parameters (choose 'Custom' for manual input).",
-        "data": {"entity_prefix": "Unique name (e.g. 'Ventilation')", "device_model": "Device Model"},
+        "title": "2 / 3 - General Settings",
+        "description": "Enter a unique device name / entities prefix, and select your model to auto-populate device parameters (choose 'Custom' for manual input).\n\nEnter the parameters of your house to calculate ventilation requirements. Can be changed later again.",
+        "data": {
+          "entity_prefix": "Unique name (e.g. 'Ventilation')",
+          "device_model": "Ventilation model",
+          "register_set": "Register set",
+          "house_area": "House living area (m²)",
+          "house_volume": "House volume (m³)",
+          "isolation_factor": "House isolation factor"
+        },
         "data_description": {
           "entity_prefix": "Must be unique if multiple devices are configured (e.g. 'KWL', 'Basement vent', 'Upstairs vent', etc.)",
-          "device_model": "Selecting a model will pre-fill the device parameters in the next step."
+          "device_model": "Selecting a model will pre-fill the device parameters in the next step.",
+          "register_set": "Select the register set used by your ventilation unit. Use Alternative Temperatures only if the four air temperature sensors use the alternative register addresses.",
+          "house_area": "The heated living area of your house in square meters.",
+          "house_volume": "The total air volume of the house in cubic meters, e.g. area × room height.",
+          "isolation_factor": "House insulation quality factor: 0.3 = well insulated, 0.4 = standard, 0.5 = poorly insulated."
         }
       },
       "details": {
-        "title": "3 / 4 - Device Parameters",
-        "description": "Configure your ventilation parameters. Values have been pre-populated from the selected model. Can be changed later again.",
+        "title": "3 / 3 - Device Characteristics",
+        "description": "Selected ventilation model:<br/>{model}\n\nReview or adjust the technical characteristics of the ventilation unit.",
         "data": {
           "airflow_per_mode": "Airflow per fan speed (m³/h)",
           "power_per_mode": "Power consumption per fan speed (W)",
@@ -36,14 +47,14 @@
           "heating_power": "The power of the pre-heater or post-heater element in watts."
         }
       },
-      "house": {
-        "title": "4 / 4 - House Parameters",
-        "description": "Enter the parameters of your house to calculate ventilation requirements. Can be changed later again.",
-        "data": {"house_area": "Living area (m²)", "house_volume": "House volume (m³)", "isolation_factor": "Isolation factor"},
+      "reconfigure": {
+        "title": "Reconfigure Connection",
+        "description": "Pick a serial interface already known to Home Assistant.\n\n**OR**\n\nEnter the connection data manually in one of the following formats:\n\n- **socket://ip_address:port**\nTransparent serial connection over TCP, e.g. a serial-to-Ethernet adapter in transparent mode.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nPhysical or virtual local serial interface, e.g. a USB-to-serial adapter or `socat` device. This is usually auto-filled by selecting a known interface.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nSerial connection via an ESPHome Serial Proxy using a remote ESP UART. This is usually auto-filled by selecting a known interface.\n\nThe Vallox/Helios DIGIT protocol always uses 9600 baud, 8N1.",
+        "data": {
+          "connection": "Serial interface or connection to the ventilation unit"
+        },
         "data_description": {
-          "house_area": "The living area of your house in square meters (e.g.: 143).",
-          "house_volume": "The air volume of your house in cubic meters (area x room height, e.g.: 384).",
-          "isolation_factor": "House insulation quality factor: 0.3 = well insulated, 0.4 = standard, 0.5 = poorly insulated."
+          "connection": "For example: `socket://192.168.178.36:502`, `/dev/ttyUSB0`, or `/dev/serial/by-id/...`."
         }
       }
     },
@@ -52,51 +63,63 @@
       "connection_required": "Select or enter a connection.",
       "invalid_connection": "The connection is invalid. Use `socket://host:port`, `/dev/...`, or an ESPHome Serial Proxy.",
       "invalid_csv_count": "Exactly 8 values are required (one per fan speed level), separated by commas.",
-      "invalid_csv_values": "All values must be integers."
+      "invalid_csv_values": "All values must be integers.",
+      "connection_in_use": "This connection is already used by another configured ventilation unit.",
+      "invalid_entity_prefix": "Enter a valid unique device name.",
+      "entity_prefix_in_use": "This device name is already in use."
     },
-    "abort": {"already_configured": "This device is already configured."}
+    "abort": {
+      "already_configured": "This device is already configured."
+    }
   },
   "options": {
     "step": {
       "init": {
-        "title": "1 / 2 - Connection",
-        "description": "Pick a serial interface already known to Home Assistant.\n\n**OR**\n\nEnter the connection data manually in one of the following formats:\n\n- **socket://ip_address:port**\nTransparent serial connection over TCP, e.g. a serial-to-Ethernet adapter in transparent mode.\n\n- **/dev/serial/by-id/...**, **/dev/ttyUSB...**, **/dev/...**\nPhysical or virtual local serial interface, e.g. a USB-to-serial adapter or `socat` device. This is usually auto-filled by selecting a known interface.\n\n- **esphome-hass://esphome/ID?port_name=PORT**\nSerial connection via an ESPHome Serial Proxy using a remote ESP UART. This is usually auto-filled by selecting a known interface.",
+        "title": "1 / 2 - General Settings",
+        "description": "Select the ventilation model and register set and enter the house parameters. Selecting a different predefined model pre-fills the device characteristics in the next step.",
         "data": {
-          "connection": "Serial interface or connection to the ventilation unit"
+          "device_model": "Ventilation model",
+          "register_set": "Register set",
+          "house_area": "House living area (m²)",
+          "house_volume": "House volume (m³)",
+          "isolation_factor": "House isolation factor"
         },
         "data_description": {
-          "connection": "For example: `socket://192.168.178.36:502`, `/dev/ttyUSB0`, or `/dev/serial/by-id/...`."
+          "device_model": "Your current device characteristics are kept if you keep the same model or select Custom / Manual input.",
+          "register_set": "Select the register set used by your ventilation unit. Use Alternative Temperatures only if the four air temperature sensors use the alternative register addresses.",
+          "house_area": "The heated living area of your house in square meters.",
+          "house_volume": "The total air volume of the house in cubic meters, e.g. area × room height.",
+          "isolation_factor": "House insulation quality factor: 0.3 = well insulated, 0.4 = standard, 0.5 = poorly insulated."
         }
       },
-      "advanced": {
-        "title": "2 / 2 - Advanced Settings",
-        "description": "Edit the device and house parameters used for airflow, power and ventilation requirement calculations.",
+      "details": {
+        "title": "2 / 2 - Device Characteristics",
+        "description": "Selected ventilation model:<br/>{model}\n\nReview or adjust the technical characteristics of the ventilation unit.",
         "data": {
           "airflow_per_mode": "Airflow per fan speed (m³/h)",
           "power_per_mode": "Power consumption per fan speed (W)",
           "ac_motors": "My ventilation unit is equipped with AC fan motors",
-          "heating_power": "Pre-/post-heating power (W)",
-          "house_area": "Living area (m²)",
-          "house_volume": "House volume (m³)",
-          "isolation_factor": "Isolation factor"
+          "heating_power": "Pre-/post-heating power (W)"
         },
         "data_description": {
           "airflow_per_mode": "Exactly 8 integer values separated by commas, one per fan speed level 1-8. Example: 60,90,120,150,180,210,240,270",
           "power_per_mode": "Exactly 8 integer values separated by commas, one per fan speed level 1-8. Example: 10,18,25,34,50,75,117,185",
           "ac_motors": "Enable this option for units with conventional AC fan motors instead of DC/EC motors. The DC fan adjustment settings will then be ignored when calculating estimated airflow and electrical power.",
-          "heating_power": "The power of the pre-heater or post-heater element in watts.",
-          "house_area": "The heated living area of your house in square meters.",
-          "house_volume": "The total air volume of the house in cubic meters, e.g. area × room height.",
-          "isolation_factor": "House insulation quality factor: 0.3 = well insulated, 0.4 = standard, 0.5 = poorly insulated."
+          "heating_power": "The power of the pre-heater or post-heater element in watts."
         }
       }
     },
     "error": {
-      "cannot_connect": "Connection failed. Please check the connection and adapter availability.",
-      "connection_required": "Select or enter a connection.",
-      "invalid_connection": "The connection is invalid. Use `socket://host:port`, `/dev/...`, or an ESPHome Serial Proxy.",
       "invalid_csv_count": "Exactly 8 values are required, one per fan speed level, separated by commas.",
       "invalid_csv_values": "All values must be integers."
+    }
+  },
+  "selector": {
+    "register_set": {
+      "options": {
+        "default": "Default",
+        "alternative_temperature_registers": "Alternative Temperatures"
+      }
     }
   },
   "entity": {

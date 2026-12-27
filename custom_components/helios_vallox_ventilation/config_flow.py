@@ -1,5 +1,4 @@
 import logging
-from urllib.parse import parse_qs, urlsplit
 
 import voluptuous as vol
 
@@ -14,6 +13,12 @@ from homeassistant.helpers.selector import (
 from homeassistant.util import slugify
 
 from .api import HeliosBase
+from .connection import (
+    connection_in_use,
+    connection_unique_id as _connection_unique_id,
+    effective_connection,
+    normalize_connection as _normalize_connection,
+)
 from .constants import (
     CONF_AC_MOTORS,
     CONF_AIRFLOW_PER_MODE,
@@ -27,11 +32,14 @@ from .constants import (
     CONF_MAX_AIRFLOW,
     CONF_MAX_POWER,
     CONF_POWER_PER_MODE,
+    CONF_REGISTER_SET,
     CUSTOM_MODEL,
     DEFAULT_ENTITY_PREFIX,
     DEVICE_PRESETS,
     DOMAIN,
+    REGISTER_SET_DEFAULT,
 )
+from .overrides import REGISTER_OVERRIDES
 
 
 _LOGGER = logging.getLogger("helios_vallox.config_flow")
@@ -44,74 +52,6 @@ def _connection_schema() -> vol.Schema:
             vol.Required(CONF_CONNECTION): SerialPortSelector(),
         }
     )
-
-
-def _normalize_connection(value: str) -> str:
-    """Validate and normalize a user-facing connection target."""
-    connection = value.strip()
-    lowered = connection.lower()
-
-    if lowered.startswith("/dev/"):
-        return connection
-
-    if lowered.startswith("socket://"):
-        parsed = urlsplit(connection)
-
-        if (
-            parsed.scheme.lower() != "socket"
-            or parsed.hostname is None
-            or parsed.port is None
-            or parsed.username is not None
-            or parsed.password is not None
-            or parsed.path not in ("", "/")
-            or parsed.query
-            or parsed.fragment
-        ):
-            raise ValueError("Invalid socket connection")
-
-        return connection
-
-    if lowered.startswith("esphome-hass://"):
-        parsed = urlsplit(connection)
-        query = parse_qs(parsed.query)
-
-        if (
-            parsed.scheme.lower() != "esphome-hass"
-            or parsed.hostname != "esphome"
-            or not parsed.path.strip("/")
-            or not query.get("port_name")
-        ):
-            raise ValueError("Invalid Home Assistant ESPHome serial proxy")
-
-        return connection
-
-    raise ValueError("Unsupported connection")
-
-
-def _format_host_port(host: str, port: int) -> str:
-    """Return host:port with brackets around an IPv6 literal."""
-    formatted_host = (
-        f"[{host}]"
-        if ":" in host and not host.startswith("[")
-        else host
-    )
-    return f"{formatted_host}:{port}"
-
-
-def _connection_unique_id(connection: str) -> str:
-    """Return a stable unique ID for a connection target.
-
-    Legacy network config entries used host:port as their unique ID. Keep the
-    same representation for socket connections so an existing adapter cannot
-    accidentally be configured a second time after migration.
-    """
-    if connection.lower().startswith("socket://"):
-        parsed = urlsplit(connection)
-
-        if parsed.hostname is not None and parsed.port is not None:
-            return _format_host_port(parsed.hostname, parsed.port)
-
-    return connection
 
 
 async def _async_can_connect(
@@ -237,6 +177,96 @@ def _normalize_mode_csv_with_off(value: str) -> str:
     return "0," + _normalize_csv_without_off(value)
 
 
+def _general_schema(values, *, include_entity_prefix=False) -> vol.Schema:
+    """General settings shared by initial setup and the options flow."""
+    model = values.get(CONF_DEVICE_MODEL, CUSTOM_MODEL)
+    model_options = list(DEVICE_PRESETS)
+    # Keep a previously saved model available if a preset is renamed/removed.
+    if model not in model_options:
+        model_options.append(model)
+
+    schema = {}
+    if include_entity_prefix:
+        schema[vol.Required(
+            CONF_ENTITY_PREFIX,
+            default=values.get(CONF_ENTITY_PREFIX, DEFAULT_ENTITY_PREFIX),
+        )] = str
+
+    schema.update({
+        vol.Required(
+            CONF_DEVICE_MODEL,
+            default=model,
+        ): SelectSelector(
+            SelectSelectorConfig(
+                options=model_options,
+                mode=SelectSelectorMode.DROPDOWN,
+            )
+        ),
+        vol.Required(
+            CONF_REGISTER_SET,
+            default=values.get(CONF_REGISTER_SET, REGISTER_SET_DEFAULT),
+        ): SelectSelector(
+            SelectSelectorConfig(
+                options=list(REGISTER_OVERRIDES),
+                translation_key=CONF_REGISTER_SET,
+                mode=SelectSelectorMode.DROPDOWN,
+            )
+        ),
+        vol.Required(
+            CONF_HOUSE_AREA,
+            default=values.get(CONF_HOUSE_AREA, 0),
+        ): vol.Coerce(float),
+        vol.Required(
+            CONF_HOUSE_VOLUME,
+            default=values.get(CONF_HOUSE_VOLUME, 0),
+        ): vol.Coerce(float),
+        vol.Required(
+            CONF_ISOLATION_FACTOR,
+            default=values.get(CONF_ISOLATION_FACTOR, 0.3),
+        ): vol.Coerce(float),
+    })
+    return vol.Schema(schema)
+
+
+def _details_schema(values) -> vol.Schema:
+    """Editable technical characteristics, shown without internal speed 0."""
+    return vol.Schema({
+        vol.Required(
+            CONF_AIRFLOW_PER_MODE,
+            default=_csv_without_off(values.get(CONF_AIRFLOW_PER_MODE, "")),
+        ): str,
+        vol.Required(
+            CONF_POWER_PER_MODE,
+            default=_csv_without_off(values.get(CONF_POWER_PER_MODE, "")),
+        ): str,
+        vol.Required(
+            CONF_AC_MOTORS,
+            default=values.get(CONF_AC_MOTORS, False),
+        ): bool,
+        vol.Required(
+            CONF_HEATING_POWER,
+            default=values.get(CONF_HEATING_POWER, 0),
+        ): vol.Coerce(int),
+    })
+
+
+def _validated_details(user_input, errors):
+    """Validate fan tables and recalculate internal values identically in both flows."""
+    airflow = user_input.get(CONF_AIRFLOW_PER_MODE, "")
+    power = user_input.get(CONF_POWER_PER_MODE, "")
+    _validate_mode_csv(errors, CONF_AIRFLOW_PER_MODE, airflow)
+    _validate_mode_csv(errors, CONF_POWER_PER_MODE, power)
+    if errors:
+        return None
+
+    details = dict(user_input)
+    details[CONF_AIRFLOW_PER_MODE] = _normalize_mode_csv_with_off(airflow)
+    details[CONF_POWER_PER_MODE] = _normalize_mode_csv_with_off(power)
+    details[CONF_MAX_AIRFLOW] = max(_parse_csv_values(details[CONF_AIRFLOW_PER_MODE]))
+    details[CONF_MAX_POWER] = max(_parse_csv_values(details[CONF_POWER_PER_MODE]))
+    return details
+
+
 class HeliosValloxConfigFlow(
     config_entries.ConfigFlow,
     domain=DOMAIN,
@@ -244,6 +274,7 @@ class HeliosValloxConfigFlow(
     """Config flow for Helios/Vallox ventilation."""
 
     VERSION = 2
+    MINOR_VERSION = 2
 
     def __init__(self):
         self._data = {}
@@ -265,23 +296,27 @@ class HeliosValloxConfigFlow(
 
             if not connection:
                 errors[CONF_CONNECTION] = "connection_required"
-
             else:
                 try:
                     connection = _normalize_connection(connection)
                 except ValueError:
                     errors[CONF_CONNECTION] = "invalid_connection"
-
                 else:
-                    if await _async_can_connect(
-                        self.hass,
-                        connection,
-                    ):
+                    entries = self.hass.config_entries.async_entries(DOMAIN)
+                    if connection_in_use(entries, connection):
+                        return self.async_abort(reason="already_configured")
+
+                    if await _async_can_connect(self.hass, connection):
                         await self.async_set_unique_id(
                             _connection_unique_id(connection),
                             raise_on_progress=False,
                         )
                         self._abort_if_unique_id_configured()
+                        if connection_in_use(
+                            self.hass.config_entries.async_entries(DOMAIN),
+                            connection,
+                        ):
+                            return self.async_abort(reason="already_configured")
 
                         self._data[CONF_CONNECTION] = connection
                         return await self.async_step_model()
@@ -290,392 +325,189 @@ class HeliosValloxConfigFlow(
 
         return self.async_show_form(
             step_id="user",
-            data_schema=_connection_schema(),
+            data_schema=self.add_suggested_values_to_schema(
+                _connection_schema(), user_input or {}
+            ),
             errors=errors,
+            last_step=False,
         )
 
     async def async_step_model(self, user_input=None):
-        """Step 2: Select a unique device name (=entity ID prefix) and the device model."""
-        errors = {}
+        """Step 2: Device name, model, register profile and house parameters."""
+        if CONF_CONNECTION not in self._data:
+            return await self.async_step_user()
 
+        errors = {}
         if user_input is not None:
             entity_prefix = _normalize_entity_prefix(
-                user_input.get(
-                    CONF_ENTITY_PREFIX,
-                    DEFAULT_ENTITY_PREFIX,
-                )
+                user_input.get(CONF_ENTITY_PREFIX, DEFAULT_ENTITY_PREFIX)
             )
-            entity_prefix_slug = _build_entity_prefix_slug(
-                entity_prefix
-            )
-
-            if not entity_prefix or not entity_prefix_slug:
+            if not entity_prefix or not _build_entity_prefix_slug(entity_prefix):
                 errors["base"] = "invalid_entity_prefix"
-
             elif _is_entity_prefix_in_use(
-                self.hass.config_entries.async_entries(DOMAIN),
-                entity_prefix,
+                self.hass.config_entries.async_entries(DOMAIN), entity_prefix
             ):
                 errors["base"] = "entity_prefix_in_use"
-
             else:
-                model = user_input[CONF_DEVICE_MODEL]
-                self._data[CONF_DEVICE_MODEL] = model
+                self._data.update(user_input)
                 self._data[CONF_ENTITY_PREFIX] = entity_prefix
                 return await self.async_step_details()
 
-        model_options = list(DEVICE_PRESETS.keys())
-
         return self.async_show_form(
             step_id="model",
-            data_schema=vol.Schema(
-                {
-                    vol.Required(
-                        CONF_ENTITY_PREFIX,
-                        default=DEFAULT_ENTITY_PREFIX,
-                    ): str,
-                    vol.Required(
-                        CONF_DEVICE_MODEL,
-                        default=CUSTOM_MODEL,
-                    ): SelectSelector(
-                        SelectSelectorConfig(
-                            options=model_options,
-                            mode=SelectSelectorMode.DROPDOWN,
-                        )
-                    ),
-                }
+            data_schema=_general_schema(
+                {**self._data, **(user_input or {})}, include_entity_prefix=True
             ),
             errors=errors,
+            last_step=False,
         )
 
     async def async_step_details(self, user_input=None):
-        """Step 3: Device parameters (pre-populated from model selection)."""
+        """Step 3: Technical characteristics of the selected model."""
+        if CONF_DEVICE_MODEL not in self._data:
+            return await self.async_step_model()
+
+        model = self._data[CONF_DEVICE_MODEL]
+        preset = DEVICE_PRESETS.get(model, DEVICE_PRESETS[CUSTOM_MODEL])
         errors = {}
-        model = self._data.get(
-            CONF_DEVICE_MODEL,
-            CUSTOM_MODEL,
-        )
-        preset = DEVICE_PRESETS.get(
-            model,
-            DEVICE_PRESETS[CUSTOM_MODEL],
-        )
-
         if user_input is not None:
-            airflow_str = user_input.get(
-                CONF_AIRFLOW_PER_MODE,
-                "",
-            )
-            power_str = user_input.get(
-                CONF_POWER_PER_MODE,
-                "",
-            )
+            details = _validated_details(user_input, errors)
+            if details is not None:
+                # The wizard can stay open while a second instance is set up.
+                entries = self.hass.config_entries.async_entries(DOMAIN)
+                if connection_in_use(entries, self._data[CONF_CONNECTION]):
+                    return self.async_abort(reason="already_configured")
+                if _is_entity_prefix_in_use(entries, self._data[CONF_ENTITY_PREFIX]):
+                    return await self.async_step_model(self._data)
 
-            _validate_mode_csv(
-                errors,
-                CONF_AIRFLOW_PER_MODE,
-                airflow_str,
-            )
-            _validate_mode_csv(
-                errors,
-                CONF_POWER_PER_MODE,
-                power_str,
-            )
-
-            if not errors:
-                user_input[
-                    CONF_AIRFLOW_PER_MODE
-                ] = _normalize_mode_csv_with_off(
-                    airflow_str
+                self._data.update(details)
+                return self.async_create_entry(
+                    title=self._data[CONF_ENTITY_PREFIX],
+                    data=self._data,
                 )
-                user_input[
-                    CONF_POWER_PER_MODE
-                ] = _normalize_mode_csv_with_off(
-                    power_str
-                )
-                user_input[CONF_MAX_AIRFLOW] = max(
-                    _parse_csv_values(
-                        user_input[CONF_AIRFLOW_PER_MODE]
-                    )
-                )
-                user_input[CONF_MAX_POWER] = max(
-                    _parse_csv_values(
-                        user_input[CONF_POWER_PER_MODE]
-                    )
-                )
-
-                self._data.update(user_input)
-                return await self.async_step_house()
 
         return self.async_show_form(
             step_id="details",
-            data_schema=vol.Schema(
-                {
-                    vol.Required(
-                        CONF_AIRFLOW_PER_MODE,
-                        default=preset.get(
-                            CONF_AIRFLOW_PER_MODE,
-                            "0,0,0,0,0,0,0,0",
-                        ),
-                    ): str,
-                    vol.Required(
-                        CONF_POWER_PER_MODE,
-                        default=preset.get(
-                            CONF_POWER_PER_MODE,
-                            "0,0,0,0,0,0,0,0",
-                        ),
-                    ): str,
-                    vol.Required(
-                        CONF_AC_MOTORS,
-                        default=preset.get(
-                            CONF_AC_MOTORS,
-                            False,
-                        ),
-                    ): bool,
-                    vol.Required(
-                        CONF_HEATING_POWER,
-                        default=preset.get(
-                            CONF_HEATING_POWER,
-                            0,
-                        ),
-                    ): vol.Coerce(int),
-                }
-            ),
+            data_schema=_details_schema({**preset, **(user_input or {})}),
+            description_placeholders={"model": model},
             errors=errors,
+            last_step=True,
         )
 
-    async def async_step_house(self, user_input=None):
-        """Step 4: House parameters."""
-        if user_input is not None:
-            self._data.update(user_input)
-
-            return self.async_create_entry(
-                title=self._data.get(
-                    CONF_ENTITY_PREFIX,
-                    DEFAULT_ENTITY_PREFIX,
-                ),
-                data=self._data,
-            )
-
-        model = self._data.get(
-            CONF_DEVICE_MODEL,
-            CUSTOM_MODEL,
-        )
-        preset = DEVICE_PRESETS.get(
-            model,
-            DEVICE_PRESETS[CUSTOM_MODEL],
-        )
-
-        return self.async_show_form(
-            step_id="house",
-            data_schema=vol.Schema(
-                {
-                    vol.Required(
-                        CONF_HOUSE_AREA,
-                        default=preset.get(
-                            CONF_HOUSE_AREA,
-                            0,
-                        ),
-                    ): vol.Coerce(float),
-                    vol.Required(
-                        CONF_HOUSE_VOLUME,
-                        default=preset.get(
-                            CONF_HOUSE_VOLUME,
-                            0,
-                        ),
-                    ): vol.Coerce(float),
-                    vol.Required(
-                        CONF_ISOLATION_FACTOR,
-                        default=preset.get(
-                            CONF_ISOLATION_FACTOR,
-                            0.3,
-                        ),
-                    ): vol.Coerce(float),
-                }
-            ),
-        )
-
-
-class HeliosValloxOptionsFlowHandler(
-    config_entries.OptionsFlowWithReload
-):
-    """Options flow for editable Helios/Vallox configuration values."""
-
-    def __init__(self) -> None:
-        self._pending_connection: str | None = None
-
-    async def async_step_init(self, user_input=None):
-        """Step 1: Edit the connection."""
+    async def async_step_reconfigure(self, user_input=None):
+        """Change only the transport, keeping the existing device and options."""
+        entry = self._get_reconfigure_entry()
+        current_connection = effective_connection(entry.data, entry.options)
         errors = {}
 
         if user_input is not None:
             connection = str(user_input.get(CONF_CONNECTION) or "").strip()
-
             if not connection:
                 errors[CONF_CONNECTION] = "connection_required"
-
             else:
                 try:
                     connection = _normalize_connection(connection)
                 except ValueError:
                     errors[CONF_CONNECTION] = "invalid_connection"
-
                 else:
-                    if await _async_can_connect(
-                        self.hass,
+                    if connection_in_use(
+                        self.hass.config_entries.async_entries(DOMAIN),
                         connection,
+                        exclude_entry_id=entry.entry_id,
                     ):
-                        self._pending_connection = connection
-                        return await self.async_step_advanced()
-
-                    errors["base"] = "cannot_connect"
-
-        current_connection = self._get_entry_value(
-            CONF_CONNECTION,
-            "",
-        )
+                        errors[CONF_CONNECTION] = "connection_in_use"
+                    # A different target must open successfully. The current
+                    # target may be in use by polling, so do not open it twice.
+                    elif connection == current_connection or await _async_can_connect(
+                        self.hass, connection
+                    ):
+                        if connection_in_use(
+                            self.hass.config_entries.async_entries(DOMAIN),
+                            connection,
+                            exclude_entry_id=entry.entry_id,
+                        ):
+                            errors[CONF_CONNECTION] = "connection_in_use"
+                        else:
+                            data = dict(entry.data)
+                            options = dict(entry.options)
+                            for store in (data, options):
+                                for key in (CONF_CONNECTION, "ip_address", "port"):
+                                    store.pop(key, None)
+                            data[CONF_CONNECTION] = connection
+                            return self.async_update_reload_and_abort(
+                                entry,
+                                unique_id=_connection_unique_id(connection),
+                                data=data,
+                                options=options,
+                            )
+                    else:
+                        errors["base"] = "cannot_connect"
 
         return self.async_show_form(
-            step_id="init",
+            step_id="reconfigure",
             data_schema=self.add_suggested_values_to_schema(
                 _connection_schema(),
-                {
-                    CONF_CONNECTION: current_connection,
+                user_input if user_input is not None else {
+                    CONF_CONNECTION: current_connection or "",
                 },
             ),
             errors=errors,
+            last_step=True,
         )
 
-    async def async_step_advanced(self, user_input=None):
-        """Step 2: Edit ventilation and house parameters."""
-        if self._pending_connection is None:
-            return await self.async_step_init()
 
-        errors = {}
+class HeliosValloxOptionsFlowHandler(config_entries.OptionsFlowWithReload):
+    """Edit device and house settings, without opening the bus connection."""
 
+    def __init__(self) -> None:
+        self._pending_general = None
+
+    async def async_step_init(self, user_input=None):
+        """Step 1: General device, register and house settings."""
         if user_input is not None:
-            airflow_str = user_input.get(
-                CONF_AIRFLOW_PER_MODE,
-                "",
-            )
-            power_str = user_input.get(
-                CONF_POWER_PER_MODE,
-                "",
-            )
+            self._pending_general = dict(user_input)
+            return await self.async_step_details()
 
-            _validate_mode_csv(
-                errors,
-                CONF_AIRFLOW_PER_MODE,
-                airflow_str,
-            )
-            _validate_mode_csv(
-                errors,
-                CONF_POWER_PER_MODE,
-                power_str,
-            )
-
-            if not errors:
-                options = dict(self.config_entry.options)
-                options.update(user_input)
-
-                options[
-                    CONF_CONNECTION
-                ] = self._pending_connection
-
-                options[
-                    CONF_AIRFLOW_PER_MODE
-                ] = _normalize_mode_csv_with_off(
-                    airflow_str
-                )
-                options[
-                    CONF_POWER_PER_MODE
-                ] = _normalize_mode_csv_with_off(
-                    power_str
-                )
-
-                options[CONF_MAX_AIRFLOW] = max(
-                    _parse_csv_values(
-                        options[CONF_AIRFLOW_PER_MODE]
-                    )
-                )
-                options[CONF_MAX_POWER] = max(
-                    _parse_csv_values(
-                        options[CONF_POWER_PER_MODE]
-                    )
-                )
-
-                return self.async_create_entry(
-                    title="",
-                    data=options,
-                )
+        values = {**self.config_entry.data, **self.config_entry.options}
+        if values.get(CONF_REGISTER_SET) not in REGISTER_OVERRIDES:
+            values[CONF_REGISTER_SET] = REGISTER_SET_DEFAULT
 
         return self.async_show_form(
-            step_id="advanced",
-            data_schema=vol.Schema(
-                {
-                    vol.Required(
-                        CONF_AIRFLOW_PER_MODE,
-                        default=_csv_without_off(
-                            self._get_entry_value(
-                                CONF_AIRFLOW_PER_MODE,
-                                "",
-                            )
-                        ),
-                    ): str,
-                    vol.Required(
-                        CONF_POWER_PER_MODE,
-                        default=_csv_without_off(
-                            self._get_entry_value(
-                                CONF_POWER_PER_MODE,
-                                "",
-                            )
-                        ),
-                    ): str,
-                    vol.Required(
-                        CONF_AC_MOTORS,
-                        default=self._get_entry_value(
-                            CONF_AC_MOTORS,
-                            False,
-                        ),
-                    ): bool,
-                    vol.Required(
-                        CONF_HEATING_POWER,
-                        default=self._get_entry_value(
-                            CONF_HEATING_POWER,
-                            0,
-                        ),
-                    ): vol.Coerce(int),
-                    vol.Required(
-                        CONF_HOUSE_AREA,
-                        default=self._get_entry_value(
-                            CONF_HOUSE_AREA,
-                            0,
-                        ),
-                    ): vol.Coerce(float),
-                    vol.Required(
-                        CONF_HOUSE_VOLUME,
-                        default=self._get_entry_value(
-                            CONF_HOUSE_VOLUME,
-                            0,
-                        ),
-                    ): vol.Coerce(float),
-                    vol.Required(
-                        CONF_ISOLATION_FACTOR,
-                        default=self._get_entry_value(
-                            CONF_ISOLATION_FACTOR,
-                            0.3,
-                        ),
-                    ): vol.Coerce(float),
-                }
-            ),
-            errors=errors,
+            step_id="init",
+            data_schema=_general_schema(values),
+            last_step=False,
         )
 
-    def _get_entry_value(self, key: str, default=None):
-        """Return option value first, then config data value."""
-        return self.config_entry.options.get(
-            key,
-            self.config_entry.data.get(
-                key,
-                default,
-            ),
+    async def async_step_details(self, user_input=None):
+        """Step 2: Edit the chosen model's technical characteristics."""
+        if self._pending_general is None:
+            return await self.async_step_init()
+
+        current = {**self.config_entry.data, **self.config_entry.options}
+        model = self._pending_general[CONF_DEVICE_MODEL]
+        previous_model = current.get(CONF_DEVICE_MODEL, CUSTOM_MODEL)
+        # Only a deliberate change to a named preset replaces the current
+        # characteristics. A switch to Custom preserves the user's values.
+        if model != previous_model and model != CUSTOM_MODEL:
+            values = DEVICE_PRESETS.get(model, current)
+        else:
+            values = current
+
+        errors = {}
+        if user_input is not None:
+            details = _validated_details(user_input, errors)
+            if details is not None:
+                options = {
+                    **self.config_entry.options,
+                    **self._pending_general,
+                    **details,
+                }
+                return self.async_create_entry(title="", data=options)
+
+        return self.async_show_form(
+            step_id="details",
+            data_schema=_details_schema({**values, **(user_input or {})}),
+            description_placeholders={"model": model},
+            errors=errors,
+            last_step=True,
         )
