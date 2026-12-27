@@ -13,18 +13,17 @@
 
 ## Overview
 
-👉 This is the Home-Assistant adaptation of my _SmartHomeNG Helios Plugin_, which<br/>
-has been running 24/7 since 2014 on my previous home automation system. That plugin<br/>
-used to be the first community-made software for these ventilation models. Over the<br/>
-years, it became the basis for many other system adaptations.<br/>
-<br/>
-As I migrated to HA a while ago, I reworked the plugin to be a HA custom integration:
+👉 This is the Home-Assistant adaptation of my _SmartHomeNG Helios Plugin_,
+which has been running since 2014 on my previous home automation system. That
+plugin used to be the first community-made software for these ventilation models.
+Over the years, it became the basis for many other system adaptations. As I
+migrated to HA, I reworked the plugin to be a HA custom integration:
 
 <a href="https://raw.githubusercontent.com/wiki/Tom-Bom-badil/home-assistant_helios-vallox/images/dashboard.png">
   <img width=70% alt="img1" src="https://raw.githubusercontent.com/wiki/Tom-Bom-badil/home-assistant_helios-vallox/images/dashboard.png" />
 </a>
 
-👉 Main features of the integration are:
+👉 **Main features of the integration are:**
 
 - 🔥 _New_ 🔥 Support for ventilation units with AC motors.
 - 🔥 _New_ 🔥 Support for ventilation units with alternative register sets.
@@ -51,10 +50,10 @@ the ventilation - including a new, much simplified 'software boost mode':
   <img width=70% alt="img1" src="https://raw.githubusercontent.com/wiki/Tom-Bom-badil/home-assistant_helios-vallox/images/mobile-dashboard.png" />
 </a>
 
-The integration has been tested with various RS485 LAN/Wi-Fi adapters.<br/>
-For most of them, no soldering, no additional voltage or step-down boards are required.<br/>
-Simply use the screw / plug-in terminals of the tested adapters (see [here](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/Appendix-1-%E2%80%90-Tested-adaptors)).<br/>
-Some adapters do not even require external power, they are just running on bus power.
+The integration has been tested with various RS485 LAN/Wi-Fi adapters. For most
+of them, no soldering, no additional voltage nor step-down boards are required.
+Simply use the screw / plug-in terminals of the tested adapters (see 
+[here](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/Appendix-1-%E2%80%90-Tested-adaptors)). Some adapters do not even require external power, they are just running on bus power.
 
 ## 📝 Compatible ventilation devices
 
@@ -75,7 +74,7 @@ _`Vallox 150/270 SE`, `Vallox Digit SE2` (likely there are more models)<br/>
 
 A list of tested RS485-to-LAN/WiFi adapters can be found [here](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/Appendix-1-%E2%80%90-Tested-adaptors) on the Wiki.
 
-In addition, [this Wiki page](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/esp-plug-and-play-solution) contains a detailed step-by-step guide on how to utilize an ESP as ser2WiFi adapter, including a ready-made ESPHome YAML configuration.
+ESP users can check out [this Wiki page](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/esp-plug-and-play-solution) that contains a detailed step-by-step guide on how to plug&play a ser2WiFi ESP (the page also contains an extended ESPHome YAML configuration for advanced users).
 
 ## ⚙️ Installation
 
@@ -84,9 +83,9 @@ Please check [this Wiki page](https://github.com/Tom-Bom-badil/home-assistant_he
 
 ## 📝 Notes and feedback
 
-👉 Lots of in-depth insights into how everything works, including descriptions of RS485<br/>
-fundamentals and the protocol in use, installation instructions, RS485 adapter configuration<br/>
-and tests, and a brief project history are available [on the Wiki](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki).<br/>
+👉 Lots of in-depth insights into how everything works, including descriptions
+of RS485 fundamentals and the protocol in use, installation instructions, RS485
+adapter configuration and tests, and a brief project history are available [on the Wiki](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki).<br/>
 <br/>
 The Wiki also contains a 'Tinkerers corner' section with useful hardware and repair information.
 
@@ -96,4 +95,11 @@ The Wiki also contains a 'Tinkerers corner' section with useful hardware and rep
 ✅ If it works for you, please let us know - it's great to hear success stories.<br/>
 📬 Pull requests, improvements and feedback in general are always appreciated!
 
-_Thank you for using this integration, and for your feedback! 😊_
+<br/><br/>
+
+<p align="center">
+  <strong>
+    <b>♥️ Thank you for using this integration, and for your feedback! ♥️</b><br/>
+  </strong>
+  <sub>(If you like the integration, make sure to leave a ⭐, so others know it's useful.)</sub>
+</p>
