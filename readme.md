@@ -34,12 +34,14 @@ migrated to HA, I reworked the plugin to be a HA custom integration:
 - Full `serialx` local and remote serial support (e.g. for ESPHome).
 - Write access to any writable register with plausibility and validity checks.
 - A callable register write service for your automations and helpers.
-- Derived calculations from raw values (airflow, efficiency, temperature balance, electrical power consumption).
+- Derived calculations from raw values (airflow, efficiency, temperature balance,
+  electrical power consumption).
 - DIN-based calculation of the required 'design' airflow (individually to your house).
 - Extra fan entity for integration in Apple Home, Google Home, Alexa, HA Assist etc.
 - Ready-to-use, multi-language example dashboard, available for copy/paste in the Wiki.
 - Mobile-friendly software remote control, replacing your hardware remote.
-- Looking for an easy ESP-based plug&play solution without soldering? Check [this guide](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/esp-plug-and-play-solution)!
+- Looking for an easy ESP-based plug&play solution without soldering?
+  Check [this guide](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/esp-plug-and-play-solution)!
 
 The software-based remote control is especially useful when your wall-mounted 
 device became unreadable, e.g. due to a display or the remote itself is broken
@@ -53,7 +55,8 @@ the ventilation - including a new, much simplified 'software boost mode':
 The integration has been tested with various RS485 LAN/Wi-Fi adapters. For most
 of them, no soldering, no additional voltage nor step-down boards are required.
 Simply use the screw / plug-in terminals of the tested adapters (see 
-[here](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/Appendix-1-%E2%80%90-Tested-adaptors)). Some adapters do not even require external power, they are just running on bus power.
+[here](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/Appendix-1-%E2%80%90-Tested-adaptors)).
+Some adapters do not even require external power, they are just running on bus power.
 
 ## 📝 Compatible ventilation devices
 
@@ -64,36 +67,45 @@ If your ventilation system has this remote control, it is almost certainly compa
 👉 Over the years, users have reported the successful installation for:<br/>
 _`Helios EC/ET 200/300/500 Pro`, `Vallox Digit SE`, `Vallox 130 D`,<br/>
 `Vallox 080/090/096/110/121/145/150 SE`, `ValloPlus 350/500/510/910 SE`._<br/>
-_(the 130D requires changing a few register numbers due to different addresses; see [old wiki](https://github.com/Tom-Bom-badil/SmartHomeNG-Helios/wiki))._
+_(the 130D requires changing a few register numbers due to different addresses;
+see [old wiki](https://github.com/Tom-Bom-badil/SmartHomeNG-Helios/wiki))._
 
 👉 According to docs I came across, the following models should also work:<br/>
-_`Vallox 150/270 SE`, `Vallox Digit SE2` (likely there are more models)<br/>
-(Please report back if you got it working on one of these models, thanks in advance!)_
+_`Vallox 150/270 SE`, `Vallox Digit SE2` (likely there are other models, too)<br/>
+(Please report back if you got it working on a non-listed model, thanks in advance!)_
 
 ## ⚙️ Compatible / tested ser2net adapters
 
-A list of tested RS485-to-LAN/WiFi adapters can be found [here](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/Appendix-1-%E2%80%90-Tested-adaptors) on the Wiki.
+A list of tested RS485-to-LAN/WiFi adapters can be found
+[here](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/Appendix-1-%E2%80%90-Tested-adaptors)
+on the Wiki.
 
-ESP users can check out [this Wiki page](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/esp-plug-and-play-solution) that contains a detailed step-by-step guide on how to plug&play a ser2WiFi ESP (the page also contains an extended ESPHome YAML configuration for advanced users).
+ESP users can check out
+[this Wiki page](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/esp-plug-and-play-solution)
+that contains a detailed step-by-step guide on how to plug&play a ser2WiFi ESP
+(the page also contains an extended ESPHome YAML configuration for advanced users).
 
 ## ⚙️ Installation
 
 Installation can be done either through HACS (recommended) or manually.<br/>
-Please check [this Wiki page](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/Installation-and-setup) for installation and configuration.
+Please check [this Wiki page](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki/Installation-and-setup)
+for installation and configuration.
 
 ## 📝 Notes and feedback
 
 👉 Lots of in-depth insights into how everything works, including descriptions
 of RS485 fundamentals and the protocol in use, installation instructions, RS485
-adapter configuration and tests, and a brief project history are available [on the Wiki](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki).<br/>
-<br/>
+adapter configuration and tests, and a brief project history are available
+[on the Wiki](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/wiki).
+<br/><br/>
 The Wiki also contains a 'Tinkerers corner' section with useful hardware and repair information.
 
 **Contributions welcome!**
 
-💬 Start a [discussion](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/discussions) if you run into issues.<br/>
+💬 Start a [discussion](https://github.com/Tom-Bom-badil/home-assistant_helios-vallox/discussions)
+if you run into issues.<br/>
 ✅ If it works for you, please let us know - it's great to hear success stories.<br/>
-📬 Pull requests, improvements and feedback in general are always appreciated!
+📬 Pull requests, improvements and general feedback are always appreciated!
 
 <br/><br/>
 
