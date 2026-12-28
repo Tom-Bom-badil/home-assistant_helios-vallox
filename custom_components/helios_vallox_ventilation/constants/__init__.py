@@ -4,6 +4,7 @@ from .bus import (
     DOMAIN,
     FANSPEEDS,
     NTC5K_TEMPERATURES,
+    NTC5K_TEMPERATURES_PRECISE,
     REGISTERS_AND_COILS,
 )
 from .config import (

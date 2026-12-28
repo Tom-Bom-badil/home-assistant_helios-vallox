@@ -302,9 +302,9 @@ class HeliosBase:
             supply_air = all_values['temperature_supply_air']
             extract_air = all_values['temperature_extract_air']
             exhaust_air = all_values['temperature_exhaust_air']
-            temperature_reduction = extract_air - exhaust_air
-            temperature_gain = supply_air - outdoor_air
-            temperature_balance = temperature_gain - temperature_reduction
+            temperature_reduction = round(extract_air - exhaust_air, 1)
+            temperature_gain = round(supply_air - outdoor_air, 1)
+            temperature_balance = round(temperature_gain - temperature_reduction, 1)
             efficiency = 100
             delta = extract_air - outdoor_air
             if delta != 0:  # prevent div/0 if temeperatures are the same
@@ -633,7 +633,16 @@ class HeliosBase:
     def _convertFromRaw(self, varname, rawvalue):
         vardef = self._registers_and_coils[varname]
         conversion_map = {
-            "temperature": lambda v: int(NTC5K_TEMPERATURES[v]),
+            "temperature": lambda v: (
+                NTC5K_TEMPERATURES_PRECISE[v]
+                if varname in (
+                    "temperature_outdoor_air",
+                    "temperature_supply_air",
+                    "temperature_extract_air",
+                    "temperature_exhaust_air",
+                )
+                else int(NTC5K_TEMPERATURES[v])
+            ),
             "fanspeed": lambda v: int(FANSPEEDS.get(v, 1)),
             "bit": lambda v: bool(v >> vardef["bitposition"] & 0x01),
             "dec": lambda v: int(v // 3) if varname == "defrost_hysteresis" else int(v),
