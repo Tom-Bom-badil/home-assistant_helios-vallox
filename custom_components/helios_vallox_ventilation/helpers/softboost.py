@@ -12,8 +12,8 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.storage import Store
 
-from .api import log_debug_or_developer_info
-from .constants import (
+from ..api import log_debug_or_developer_info
+from ..constants import (
     DOMAIN,
     SOFTBOOST_DEFAULT_DURATION,
     SOFTBOOST_DEFAULT_LEVEL,
@@ -22,7 +22,7 @@ from .constants import (
     SOFTBOOST_STORAGE_VERSION,
 )
 
-_LOGGER = logging.getLogger(__name__)
+_LOGGER = logging.getLogger("custom_components.helios_vallox_ventilation.softboost")
 
 
 @dataclass(slots=True)

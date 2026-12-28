@@ -1,6 +1,4 @@
-# Entity definitions (replaces vent_conf.yaml)
-# to disable an entity, just add at the end of the definition:     `, "enabled_default": False`
-# to move an entity on the HA device page, use:                    `, "entity_category": "config"` or `"diagnostic"`
+# Entity definitions (replaces former vent_conf.yaml)
 
 SENSOR_ENTITIES = [
     {

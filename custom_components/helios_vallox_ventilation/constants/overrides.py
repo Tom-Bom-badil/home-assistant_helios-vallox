@@ -4,19 +4,11 @@ The original register definitions remain the standard reference. Only
 differences from that reference belong here.
 """
 
-try:
-    from .constants import (
-        REGISTER_SET_ALTERNATIVE_TEMPERATURE_REGISTERS,
-        REGISTER_SET_DEFAULT,
-        REGISTERS_AND_COILS,
-    )
-except ImportError:
-    from constants import (
-        REGISTER_SET_ALTERNATIVE_TEMPERATURE_REGISTERS,
-        REGISTER_SET_DEFAULT,
-        REGISTERS_AND_COILS,
-    )
-
+from .bus import REGISTERS_AND_COILS
+from .config import (
+    REGISTER_SET_ALTERNATIVE_TEMPERATURE_REGISTERS,
+    REGISTER_SET_DEFAULT,
+)
 
 REGISTER_OVERRIDES = {
     REGISTER_SET_DEFAULT: {},

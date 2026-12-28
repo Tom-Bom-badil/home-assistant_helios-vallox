@@ -12,12 +12,6 @@ from homeassistant.helpers.selector import (
 from homeassistant.util import slugify
 
 from .api import HeliosBase
-from .connection import (
-    connection_in_use,
-    connection_unique_id as _connection_unique_id,
-    effective_connection,
-    normalize_connection as _normalize_connection,
-)
 from .constants import (
     CONF_AC_MOTORS,
     CONF_AIRFLOW_PER_MODE,
@@ -38,7 +32,13 @@ from .constants import (
     DOMAIN,
     REGISTER_SET_DEFAULT,
 )
-from .overrides import REGISTER_OVERRIDES
+from .constants.overrides import REGISTER_OVERRIDES
+from .helpers.connection import (
+    connection_in_use,
+    connection_unique_id as _connection_unique_id,
+    effective_connection,
+    normalize_connection as _normalize_connection,
+)
 
 _LOGGER = logging.getLogger("helios_vallox.config_flow")
 

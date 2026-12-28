@@ -12,10 +12,10 @@ if [[ $# -gt 1 || ( "$MODE" != "--basic" && "$MODE" != "--core" ) ]]; then
 fi
 
 VENV=.venv-test
-REQUIREMENTS=requirements-test.txt
+REQUIREMENTS=tests/requirements.txt
 if [[ "$MODE" == "--core" ]]; then
     VENV=.venv-test-core
-    REQUIREMENTS=requirements-test-core.txt
+    REQUIREMENTS=tests/requirements-core.txt
     if ! "$PYTHON_BIN" -c 'import sys; sys.exit(sys.version_info < (3, 14, 2))'; then
         echo "The full HA Core suite requires Python >= 3.14.2 (HA 2026.12.3)." >&2
         echo "Use PYTHON_BIN=python3.14 $0 --core, or run the standalone checks with --basic." >&2

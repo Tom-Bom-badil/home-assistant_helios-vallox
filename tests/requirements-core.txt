@@ -1,3 +1,3 @@
--r requirements-test.txt
+-r requirements.txt
 # Known-good backend for the actual HA integration tests. Requires Python >=3.14.2.
 homeassistant==2026.12.3

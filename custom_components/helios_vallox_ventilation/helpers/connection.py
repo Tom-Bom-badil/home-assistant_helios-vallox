@@ -2,7 +2,7 @@
 
 from urllib.parse import parse_qs, urlsplit
 
-from .constants import CONF_CONNECTION
+from ..constants import CONF_CONNECTION
 
 
 def normalize_connection(value: str) -> str:

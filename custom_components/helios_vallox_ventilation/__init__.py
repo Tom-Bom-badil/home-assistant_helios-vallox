@@ -10,12 +10,16 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util import slugify
 
-from .connection import connection_in_use, connection_unique_id, effective_connection
 from .constants import CONF_CONNECTION, CONF_REGISTER_SET, DOMAIN, REGISTER_SET_DEFAULT
 from .coordinator import HeliosCoordinator
 from .device_info import get_entity_prefix
+from .helpers.connection import (
+    connection_in_use,
+    connection_unique_id,
+    effective_connection,
+)
+from .helpers.softboost import SoftBoostController
 from .schema import SERVICE_WRITE_VALUE_SCHEMA
-from .softboost import SoftBoostController
 
 try:
     from ._local_dev_overrides import DEVELOPER_MODE

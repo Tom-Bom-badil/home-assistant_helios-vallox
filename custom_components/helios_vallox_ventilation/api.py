@@ -32,7 +32,7 @@ try:
         FANSPEEDS,
         COMPONENT_FAULTS
     )
-    from .overrides import REGISTER_OVERRIDES, build_register_map
+    from .constants.overrides import REGISTER_OVERRIDES, build_register_map
 except ImportError:
     from constants import ( # Shell / CLI for testing
         CONF_REGISTER_SET,
@@ -43,7 +43,7 @@ except ImportError:
         FANSPEEDS,
         COMPONENT_FAULTS
     )
-    from overrides import REGISTER_OVERRIDES, build_register_map
+    from constants.overrides import REGISTER_OVERRIDES, build_register_map
 
 
 # CONSTS (seconds)

@@ -10,7 +10,6 @@ from custom_components.helios_vallox_ventilation import (
     number,
     select,
     sensor,
-    softboost,
 )
 from custom_components.helios_vallox_ventilation.api import HeliosBase
 from custom_components.helios_vallox_ventilation.coordinator import HeliosCoordinator
@@ -19,6 +18,7 @@ from custom_components.helios_vallox_ventilation.device_info import (
     build_entity_id,
 )
 from custom_components.helios_vallox_ventilation.fan import HeliosValloxFan
+from custom_components.helios_vallox_ventilation.helpers import softboost
 
 
 @pytest.fixture

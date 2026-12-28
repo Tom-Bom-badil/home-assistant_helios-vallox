@@ -32,9 +32,6 @@ from custom_components.helios_vallox_ventilation import (
     config_flow as cf,
 )
 from custom_components.helios_vallox_ventilation.api import HeliosBase
-from custom_components.helios_vallox_ventilation.connection import (
-    effective_connection,
-)
 from custom_components.helios_vallox_ventilation.constants import (
     CONF_REGISTER_SET,
     CUSTOM_MODEL,
@@ -46,6 +43,9 @@ from custom_components.helios_vallox_ventilation.constants import (
     REGISTERS_AND_COILS,
 )
 from custom_components.helios_vallox_ventilation.device_info import build_device_info
+from custom_components.helios_vallox_ventilation.helpers.connection import (
+    effective_connection,
+)
 from custom_components.helios_vallox_ventilation.sensor import HeliosConfigurationSensor
 
 BASE_MODEL = "Helios EC300 Pro"

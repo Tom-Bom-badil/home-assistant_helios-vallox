@@ -46,7 +46,7 @@ depending on the platform. Neither script installs the integration into
 your running Home Assistant, changes a config entry, connects to a real
 ventilation unit, or commits/pushes anything.
 
-The HA Core version is pinned in `requirements-test-core.txt` as a
+The HA Core version is pinned in `tests/requirements-test-core.txt` as a
 reproducible test baseline. Update the pin deliberately when testing newer
 Core releases.
 
