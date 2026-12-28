@@ -77,6 +77,9 @@ class HeliosSensor(CoordinatorEntity, SensorEntity):
         self._attr_native_unit_of_measurement = sensor_def.get("unit")
         self._attr_device_class = sensor_def.get("device_class")
         self._attr_state_class = sensor_def.get("state_class")
+        self._attr_suggested_display_precision = sensor_def.get(
+            "suggested_display_precision"
+        )
         self._attr_icon = sensor_def.get("icon")
         if sensor_def.get("device_class") == "enum":
             self._attr_options = sensor_def.get("options", [])

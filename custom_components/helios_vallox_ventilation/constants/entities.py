@@ -8,6 +8,7 @@ SENSOR_ENTITIES = [
         "unit": "°C",
         "device_class": "temperature",
         "state_class": "measurement",
+        "suggested_display_precision": 1,
         "icon": "mdi:thermometer",
     },
     {
@@ -15,6 +16,7 @@ SENSOR_ENTITIES = [
         "unit": "°C",
         "device_class": "temperature",
         "state_class": "measurement",
+        "suggested_display_precision": 1,
         "icon": "mdi:thermometer",
     },
     {
@@ -22,6 +24,7 @@ SENSOR_ENTITIES = [
         "unit": "°C",
         "device_class": "temperature",
         "state_class": "measurement",
+        "suggested_display_precision": 1,
         "icon": "mdi:thermometer",
     },
     {
@@ -29,6 +32,7 @@ SENSOR_ENTITIES = [
         "unit": "°C",
         "device_class": "temperature",
         "state_class": "measurement",
+        "suggested_display_precision": 1,
         "icon": "mdi:thermometer",
     },
     {
@@ -141,27 +145,30 @@ SENSOR_ENTITIES = [
     },
     {
         "key": "temperature_reduction",
+        "description": "Heat recovery - temperature reduction of outgoing air",
         "unit": "°C",
         "device_class": "temperature",
         "state_class": "measurement",
+        "suggested_display_precision": 1,
         "icon": "mdi:thermometer",
-        "description": "Heat recovery - temperature reduction of outgoing air",
     },
     {
         "key": "temperature_gain",
+        "description": "Heat recovery - temperature gain of incoming air",
         "unit": "°C",
         "device_class": "temperature",
         "state_class": "measurement",
+        "suggested_display_precision": 1,
         "icon": "mdi:thermometer",
-        "description": "Heat recovery - temperature gain of incoming air",
     },
     {
         "key": "temperature_balance",
+        "description": "Difference temperature gain - temperature reduction",
         "unit": "°C",
         "device_class": "temperature",
         "state_class": "measurement",
+        "suggested_display_precision": 1,
         "icon": "mdi:thermometer",
-        "description": "Difference temperature gain - temperature reduction",
     },
     {
         "key": "efficiency",

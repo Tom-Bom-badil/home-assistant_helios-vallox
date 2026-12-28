@@ -107,3 +107,13 @@ def test_flow_translation_parity():
         json.loads((COMPONENT / "translations/en.json").read_text(encoding="utf-8"))
         == strings
     )
+
+
+def test_precise_temperature_table():
+    original = BUS["NTC5K_TEMPERATURES"]
+    precise = BUS["NTC5K_TEMPERATURES_PRECISE"]
+    assert len(precise) == 256
+    assert [round(value) for value in precise] == list(original)
+    assert all(value == round(value, 1) for value in precise)
+    assert all(a < b for a, b in zip(precise[:247], precise[1:248], strict=True))
+    assert list(precise[247:]) == [100.0] * 9

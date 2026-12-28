@@ -40,7 +40,7 @@ from custom_components.helios_vallox_ventilation.constants import (
     CUSTOM_MODEL,
     DEVICE_PRESETS,
     DOMAIN,
-    NTC5K_TEMPERATURES,
+    NTC5K_TEMPERATURES_PRECISE,
     REGISTER_SET_ALTERNATIVE_TEMPERATURE_REGISTERS as ALTERNATIVE,
     REGISTER_SET_DEFAULT as DEFAULT,
     REGISTERS_AND_COILS,
@@ -498,7 +498,7 @@ def test_register_mapping_and_reads(register_set, expected):
     api._sendTelegram = MagicMock(return_value=True)
     api._receiveTelegram = MagicMock(return_value=160)
     for name, address in zip(keys, expected, strict=True):
-        assert api.readSingleValue(name) == {name: NTC5K_TEMPERATURES[160]}
+        assert api.readSingleValue(name) == {name: NTC5K_TEMPERATURES_PRECISE[160]}
         assert api._sendTelegram.call_args.args[2:] == (0, address)
         assert api._receiveTelegram.call_args.args[2] == address
         assert api._registers_and_coils[name] == {**original[name], "varid": address}

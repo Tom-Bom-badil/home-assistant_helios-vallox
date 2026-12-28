@@ -27,6 +27,7 @@ try:
         CONF_REGISTER_SET,
         REGISTER_SET_DEFAULT,
         NTC5K_TEMPERATURES,
+        NTC5K_TEMPERATURES_PRECISE,
         BUS_ADDRESSES,
         FANSPEEDS,
         COMPONENT_FAULTS
@@ -37,6 +38,7 @@ except ImportError:
         CONF_REGISTER_SET,
         REGISTER_SET_DEFAULT,
         NTC5K_TEMPERATURES,
+        NTC5K_TEMPERATURES_PRECISE,
         BUS_ADDRESSES,
         FANSPEEDS,
         COMPONENT_FAULTS
@@ -306,10 +308,11 @@ class HeliosBase:
             temperature_gain = round(supply_air - outdoor_air, 1)
             temperature_balance = round(temperature_gain - temperature_reduction, 1)
             efficiency = 100
-            delta = extract_air - outdoor_air
-            if delta != 0:  # prevent div/0 if temeperatures are the same
-                efficiency = (temperature_gain / delta ) * 100
-                efficiency = int(max(0, min(efficiency, 100))) # limit to 0..100
+            # Calculate efficiency using integer tenths of a degree.
+            delta = round((extract_air - outdoor_air) * 10)
+            if delta != 0:  # prevent division by zero
+                gain = round(temperature_gain * 10)
+                efficiency = max(0, min(gain * 100 // delta, 100))
             all_values.update({
                 'temperature_reduction': temperature_reduction,
                 'temperature_gain': temperature_gain,
