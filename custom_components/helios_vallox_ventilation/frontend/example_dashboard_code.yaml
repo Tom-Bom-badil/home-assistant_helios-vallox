@@ -1,6 +1,6 @@
 title: Ventilation
-path: vent-2026-12-1
-separator_line: "--------------------------------------------------------------------"
+path: vent-2027-01.1
+separator_line: --------------------------------------------------------------------
 type: sections
 header: {}
 badges: []
@@ -1718,13 +1718,13 @@ sections:
               [[[ 
                 const v = Number(entity.state);
                 if (isNaN(v)) return '–';
-                return `${Math.round(v)} °C`;
+                return `${v.toFixed(1)} °C`;
               ]]]
             tap_action:
               action: more-info
             style:
               left: 10%
-              top: 91%
+              top: 90%
             styles:
               card:
                 - background: transparent
@@ -1732,9 +1732,9 @@ sections:
                 - border-radius: 0
                 - padding: 0
               state:
-                - font-size: 1.2em
+                - font-size: 1em
                 - font-style: bold
-                - font-weight: 700
+                - font-weight: 300
                 - color: white
                 - justify-self: start
                 - align-self: end
@@ -1751,13 +1751,13 @@ sections:
               [[[ 
                 const v = Number(entity.state);
                 if (isNaN(v)) return '–';
-                return `${Math.round(v)} °C`;
+                return `${v.toFixed(1)} °C`;
               ]]]
             tap_action:
               action: more-info
             style:
-              left: 88%
-              top: 91%
+              left: 87%
+              top: 90%
             styles:
               card:
                 - background: transparent
@@ -1765,9 +1765,9 @@ sections:
                 - border-radius: 0
                 - padding: 0
               state:
-                - font-size: 1.2em
+                - font-size: 1em
                 - font-style: bold
-                - font-weight: 700
+                - font-weight: 300
                 - color: white
                 - justify-self: end
                 - align-self: end
@@ -1784,7 +1784,7 @@ sections:
               [[[ 
                 const v = Number(entity.state);
                 if (isNaN(v)) return '–';
-                return `${Math.round(v)} °C`;
+                return `${v.toFixed(1)} °C`;
               ]]]
             tap_action:
               action: more-info
@@ -1798,9 +1798,9 @@ sections:
                 - border-radius: 0
                 - padding: 0
               state:
-                - font-size: 1.2em
+                - font-size: 1em
                 - font-style: bold
-                - font-weight: 700
+                - font-weight: 300
                 - color: white
                 - justify-self: start
                 - align-self: end
@@ -1817,12 +1817,12 @@ sections:
               [[[ 
                 const v = Number(entity.state);
                 if (isNaN(v)) return '–';
-                return `${Math.round(v)} °C`;
+                return `${v.toFixed(1)} °C`;
               ]]]
             tap_action:
               action: more-info
             style:
-              left: 88%
+              left: 87%
               top: 10%
             styles:
               card:
@@ -1831,9 +1831,9 @@ sections:
                 - border-radius: 0
                 - padding: 0
               state:
-                - font-size: 1.2em
+                - font-size: 1em
                 - font-style: bold
-                - font-weight: 700
+                - font-weight: 300
                 - color: white
                 - justify-self: end
                 - align-self: end
@@ -1858,10 +1858,10 @@ sections:
                 } catch (e) {}
                 const v = Number(entity.state);
                 if (isNaN(v)) return '–';
-                const r = Math.round(v);
-                if (r > 0) return `${label}:<br/>∆T = +${r} °C`;
-                if (r < 0) return `${label}:<br/>∆T = ${r} °C`;
-                return `${label}:<br/>∆T = ±0 °C`;
+                const r = v.toFixed(1);
+                if (v > 0) return `${label}:<br/>∆T = +${r} °C`;
+                if (v < 0) return `${label}:<br/>∆T = ${r} °C`;
+                return `${label}:<br/>∆T = ±0.0 °C`;
               ]]]
             tap_action:
               action: more-info
